@@ -37,9 +37,9 @@ PRODUCT_CODE = "gv"
 
 # Oeffentlicher Pruefschluessel (32 Byte, base64url). Der geheime Gegenpart
 # liegt nur in der Cloudflare-Funktion und in Bitwarden.
-# TODO v3.2.0: vor dem Release durch den echten Schluessel ersetzen
-# (tools/gv2_keys.py genkey). Bis dahin ist kein GV2-Schluessel gueltig.
-PUBLIC_KEY_B64 = ""
+# Erzeugt 17.11.2026 mit tools/gv2_keys.py genkey. Wechsel nur mit neuem
+# Add-on-Release -- alle bis dahin ausgegebenen GV2-Schluessel wuerden ungueltig.
+PUBLIC_KEY_B64 = "HYwik8Bpk03uatZcBC8zh81MJlev1gyq3VdCHmUit3E"
 
 # Lizenzdienst fuer das nachsichtige Mitzaehlen (Cloudflare-Funktion).
 LICENSE_SERVICE_URL = "https://derregner.info/api/lizenz"
