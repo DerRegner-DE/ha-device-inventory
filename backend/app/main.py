@@ -11,6 +11,7 @@ import os
 import platform
 import re
 import time
+import uuid
 from collections import deque
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -22,6 +23,7 @@ from pydantic import BaseModel
 
 from app.config import settings
 from app.database import init_db
+from app import license_v2
 from app.routers import devices, photos, documents, sync, export, import_data, ha_proxy, categories, snapshots, attachments, history
 from app.routers import settings as settings_router
 from app.services.device_sync import sync_ha_areas
@@ -501,6 +503,27 @@ async def ls_activate(body: LicenseKeyBody):
     if not key:
         return {"valid": False, "tier": "free", "features": [], "error": "Empty key"}
 
+    # v3.2.0: GV2-Schluessel und bekannte LS-Bestandsschluessel offline.
+    offline = license_v2.offline_license(key)
+    if offline is not None:
+        license_data = _read_license_file()
+        same_key = license_v2.normalize(license_data.get("key", "")) == license_v2.normalize(key)
+        instance_id = (license_data.get("instance_id") if same_key else None) or uuid.uuid4().hex
+        allowed, reason = await license_v2.register_activation(key, instance_id)
+        if not allowed:
+            return {
+                "valid": False, "tier": "free", "features": [],
+                "error": f"Activation limit reached ({license_v2.ACTIVATION_LIMIT} installations). "
+                         "Remove the license on another installation first.",
+            }
+        result = {**offline, "instance_id": instance_id}
+        license_data.update({
+            "key": key, "type": offline["source"], "instance_id": instance_id,
+            "cached_validation": result, "activation_check": reason,
+        })
+        _write_license_file(license_data)
+        return result
+
     try:
         async with aiohttp.ClientSession() as session:
             async with session.post(
@@ -556,6 +579,16 @@ async def ls_validate(body: LicenseKeyBody):
     license_data = _read_license_file()
     cached = license_data.get("cached_validation")
 
+    # v3.2.0: bekannte Schluessel ohne Netz pruefen -- kein LS-Aufruf mehr.
+    # Bestandsinstallationen wechseln dabei still auf den Offline-Weg.
+    offline = license_v2.offline_license(key)
+    if offline is not None:
+        result = {**offline, "instance_id": license_data.get("instance_id", "")}
+        if license_data.get("type") != offline["source"] or cached != result:
+            license_data.update({"type": offline["source"], "cached_validation": result})
+            _write_license_file(license_data)
+        return result
+
     try:
         async with aiohttp.ClientSession() as session:
             payload = {"license_key": key}
@@ -601,6 +634,13 @@ async def ls_deactivate(body: LicenseKeyBody):
 
     if not key or not instance_id:
         return {"deactivated": False, "error": "No active instance"}
+
+    # v3.2.0: Offline-Schluessel -- Platz beim Lizenzdienst freigeben
+    # (best effort), lokal immer entfernen.
+    if license_v2.offline_license(key) is not None:
+        await license_v2.release_activation(key, instance_id)
+        _write_license_file({})
+        return {"deactivated": True}
 
     try:
         async with aiohttp.ClientSession() as session:

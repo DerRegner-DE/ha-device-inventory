@@ -2,6 +2,15 @@
 
 ## 3.2.0 (in Arbeit, noch nicht veroeffentlicht)
 
+### Wichtig: Lizenz funktioniert kuenftig ohne Lemon Squeezy
+
+Unser bisheriger Zahlungsanbieter Lemon Squeezy stellt den Betrieb zum 31.03.2027 ein. Damit Ihre Pro-Lizenz davon nicht abhaengt, prueft die Geraeteverwaltung Schluessel ab 3.2.0 selbst, ohne Internet:
+
+- **Bereits gekaufte Schluessel gelten weiter.** Sie muessen nichts tun — nach dem Update ist Pro wie gewohnt freigeschaltet, auch nach dem 31.03.2027 und auch bei einer Neuinstallation.
+- Neue Schluessel (beginnen mit `GV2-`) werden beim Kauf automatisch per Mail verschickt und auf der Bestaetigungsseite angezeigt.
+- Ein Schluessel gilt weiterhin fuer bis zu drei Installationen. Beim Eintragen meldet sich die Geraeteverwaltung einmal kurz bei unserem Lizenzdienst; ist er nicht erreichbar, wird trotzdem freigeschaltet.
+- Der Link *Pro kaufen* fuehrt jetzt auf derregner.info.
+
 ### Neu: Folge-Import aus Home Assistant laesst entfernte Geraete draussen (GitHub #28)
 
 Ein weiterer Import holte bisher alles wieder herein, was man nach dem ersten Import bewusst geloescht hatte. Ab 3.2.0 merkt sich die Geraeteverwaltung solche Geraete:

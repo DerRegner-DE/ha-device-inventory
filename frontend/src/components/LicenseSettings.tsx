@@ -9,8 +9,12 @@ import { useLicense } from "../license/useLicense";
 import { t } from "../i18n";
 import { useLanguage } from "../i18n";
 
-export const LS_CHECKOUT_URL =
-  "https://derregner.lemonsqueezy.com/checkout/buy/43a72d0b-6948-4ade-909b-6ec216678904";
+// v3.2.0: eigene, feste Kaufadresse statt Lemon-Squeezy-Link (LS schliesst
+// zum 31.03.2027). Die Website leitet auf den jeweiligen Zahlungsanbieter
+// weiter (derzeit Stripe Managed Payments) -- ein Anbieterwechsel braucht so
+// kein Add-on-Update. TODO vor Release: Weiterleitung auf derregner.info
+// einrichten (nur mit Go von Matthias).
+export const LS_CHECKOUT_URL = "https://derregner.info/kaufen/geraeteverwaltung";
 
 export function LicenseSettings() {
   useLanguage();

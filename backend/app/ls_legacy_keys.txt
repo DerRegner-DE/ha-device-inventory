@@ -1,0 +1,10 @@
+# SHA-256 der Lizenzschluessel, die ueber Lemon Squeezy verkauft wurden (Grossbuchstaben).
+# Diese Schluessel gelten ab 3.2.0 offline weiter. Erzeugt mit: python tools/gv2_keys.py legacy <export>
+# UNVOLLSTAENDIG (17.11.2026): nur Orders 32689532-32689537 aus den Verkaufsmails.
+# Vor dem Release mit dem vollstaendigen LS-Dashboard-Export neu erzeugen.
+6d4842fd75cce906c9a10e8e448d4f17eed5b29a9ed73ee5bccb1ca7e5e34b27
+9ba1fa034f34216a4f9bd1db67ddda96c62ff4ded0adc5150cc2578afa6c5298
+688611582a85e6b049095cc0532edf72ce032756fc8bd044f2846dd96c612f2e
+855fd73c946e6625c659e15232a60856aa558f84ac45bc300be70e8243bcef6b
+bf03e4c48c929a66834dd175cfe4ebe1c929571038fd14fac89baec7fb5e29db
+7df01bc247f0c10bb05cf50cadf177988176c28748fd7c97cb97d409238c58f1
