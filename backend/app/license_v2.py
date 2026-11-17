@@ -42,7 +42,8 @@ PRODUCT_CODE = "gv"
 PUBLIC_KEY_B64 = "HYwik8Bpk03uatZcBC8zh81MJlev1gyq3VdCHmUit3E"
 
 # Lizenzdienst fuer das nachsichtige Mitzaehlen (Cloudflare-Funktion).
-LICENSE_SERVICE_URL = "https://derregner.info/api/lizenz"
+# Eigenes Pages-Projekt, bewusst getrennt von derregner.info (Entscheidung 17.11.2026).
+LICENSE_SERVICE_URL = "https://geraeteverwaltung-lizenz.pages.dev/api/lizenz"
 ACTIVATION_LIMIT = 3
 
 ALL_PRO_FEATURES = [

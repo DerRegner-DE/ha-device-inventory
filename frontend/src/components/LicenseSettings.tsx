@@ -10,11 +10,10 @@ import { t } from "../i18n";
 import { useLanguage } from "../i18n";
 
 // v3.2.0: eigene, feste Kaufadresse statt Lemon-Squeezy-Link (LS schliesst
-// zum 31.03.2027). Die Website leitet auf den jeweiligen Zahlungsanbieter
-// weiter (derzeit Stripe Managed Payments) -- ein Anbieterwechsel braucht so
-// kein Add-on-Update. TODO vor Release: Weiterleitung auf derregner.info
-// einrichten (nur mit Go von Matthias).
-export const LS_CHECKOUT_URL = "https://derregner.info/kaufen/geraeteverwaltung";
+// zum 31.03.2027). Das Pages-Projekt "geraeteverwaltung-lizenz" leitet auf den
+// jeweiligen Zahlungsanbieter weiter -- ein Anbieterwechsel braucht so kein
+// Add-on-Update. Bewusst NICHT derregner.info (dort nur Makler-Themen).
+export const LS_CHECKOUT_URL = "https://geraeteverwaltung-lizenz.pages.dev/kaufen";
 
 export function LicenseSettings() {
   useLanguage();
