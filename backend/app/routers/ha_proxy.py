@@ -40,7 +40,8 @@ def _progress_cb(stage: str, current: int, total: int) -> None:
     _IMPORT_STATE["total"] = total
 
 
-async def _run_import_task() -> None:
+async def _run_import_task(selected_ids: list[str] | None = None,
+                           decline_unselected: bool = False) -> None:
     _IMPORT_STATE.update({
         "running": True,
         "stage": "starting",
@@ -52,7 +53,11 @@ async def _run_import_task() -> None:
         "error": None,
     })
     try:
-        result = await import_ha_devices(progress_cb=_progress_cb)
+        result = await import_ha_devices(
+            progress_cb=_progress_cb,
+            selected_ids=selected_ids,
+            decline_unselected=decline_unselected,
+        )
         _IMPORT_STATE.update({
             "running": False,
             "stage": "done" if result.get("status") != "error" else "error",
@@ -149,8 +154,53 @@ async def update_ha_device_area(device_id: str, body: AreaUpdateRequest):
         raise HTTPException(status_code=502, detail=str(e))
 
 
+class ImportBody(BaseModel):
+    """v3.2.0 (GitHub #28): Auswahl aus der Vorschau. Ohne Body (oder mit
+    ``selected_ids = None``) importiert der Knopf wie bisher alles Neue --
+    nur Ausgeschlossenes bleibt draussen."""
+    selected_ids: Optional[list[str]] = None
+    decline_unselected: bool = False
+
+
+class ExclusionLiftBody(BaseModel):
+    """``ha_device_ids = None`` hebt alle Ausschluesse auf (ausser Geraeten,
+    die noch im Papierkorb liegen)."""
+    ha_device_ids: Optional[list[str]] = None
+
+
+@router.post("/import-preview")
+async def import_preview():
+    """v3.2.0 (GitHub #28): Was wuerde ein Import neu anlegen? Schreibt nichts."""
+    if _IMPORT_STATE["running"]:
+        raise HTTPException(status_code=409, detail="Ein Import laeuft bereits.")
+    result = await import_ha_devices(dry_run=True)
+    if result.get("status") == "error":
+        raise HTTPException(status_code=502, detail=result.get("message", "HA nicht erreichbar"))
+    return result
+
+
+@router.get("/import-exclusions")
+def get_import_exclusions():
+    from app.database import get_db
+    from app.services import import_exclusions
+
+    with get_db() as conn:
+        items = import_exclusions.list_exclusions(conn)
+    return {"items": items, "total": len(items)}
+
+
+@router.post("/import-exclusions/lift")
+def lift_import_exclusions(body: ExclusionLiftBody):
+    from app.database import get_db
+    from app.services import import_exclusions
+
+    with get_db() as conn:
+        lifted = import_exclusions.lift(conn, body.ha_device_ids)
+    return {"lifted": lifted}
+
+
 @router.post("/import-devices")
-async def import_devices_from_ha():
+async def import_devices_from_ha(body: Optional[ImportBody] = None):
     """Start a background HA-device import.
 
     v2.5.3: runs asynchronously so large setups don't hit the HA Ingress
@@ -164,8 +214,9 @@ async def import_devices_from_ha():
             "message": "Ein Import laeuft bereits.",
             "state": _IMPORT_STATE,
         }
+    body = body or ImportBody()
     # Fire-and-forget; the task writes its progress into _IMPORT_STATE.
-    asyncio.create_task(_run_import_task())
+    asyncio.create_task(_run_import_task(body.selected_ids, body.decline_unselected))
     # Give the task a tick to move out of "idle" so the first poll sees "starting".
     await asyncio.sleep(0)
     return {

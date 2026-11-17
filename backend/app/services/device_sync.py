@@ -208,6 +208,9 @@ def _apply_device_change(conn, uuid: str, action: str, payload: dict | None) -> 
             "UPDATE devices SET deleted_at = datetime('now'), sync_version = sync_version + 1 WHERE uuid = ?",
             (uuid,)
         )
+        # v3.2.0 (GitHub #28): Loeschen aus der App laeuft ueber die Sync-Queue.
+        from app.services import import_exclusions
+        import_exclusions.exclude_devices(conn, [uuid])
 
 
 def _apply_photo_change(conn, uuid: str, action: str, payload: dict | None) -> None:

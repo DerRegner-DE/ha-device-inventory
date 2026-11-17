@@ -294,6 +294,11 @@ def _migrate_db(conn: sqlite3.Connection) -> None:
     """)
     conn.execute("CREATE INDEX IF NOT EXISTS idx_device_aliases_uuid ON device_aliases(device_uuid)")
 
+    # v3.2.0 (Roadmap Nr. 32, GitHub #28): bewusst entfernte HA-Geraete vom
+    # Folge-Import ausschliessen.
+    from app.services import import_exclusions
+    import_exclusions.migrate(conn)
+
 
 def init_db() -> None:
     _ensure_dirs()

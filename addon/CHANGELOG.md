@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.0 (in Arbeit, noch nicht veroeffentlicht)
+
+### Neu: Folge-Import aus Home Assistant laesst entfernte Geraete draussen (GitHub #28)
+
+Ein weiterer Import holte bisher alles wieder herein, was man nach dem ersten Import bewusst geloescht hatte. Ab 3.2.0 merkt sich die Geraeteverwaltung solche Geraete:
+
+- Ein Geraet, das Sie einzeln oder per Auswahl loeschen, wird beim naechsten Import uebersprungen, solange es im Papierkorb liegt. Stellen Sie es wieder her, gilt es wieder als normales Geraet.
+- Loeschen Sie es endgueltig (von Hand oder automatisch nach 30 Tagen), bleibt es ausgeschlossen, bis Sie das in den Einstellungen aufheben.
+- *Alle Geraete in den Papierkorb* und der Excel-Import mit *Ersetzen* schliessen nichts aus — danach koennen Sie wie gewohnt frisch importieren.
+- Geraete, die beim Update auf 3.2.0 schon im Papierkorb liegen, werden einmalig als ausgeschlossen uebernommen.
+
 ## 3.1.1
 
 Kleines Update auf Hinweis aus GitHub #25: Der Import aus Home Assistant war fuer neue Nutzer schwer zu finden, und gesperrte Pro-Knoepfe wirkten klickbar.

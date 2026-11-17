@@ -939,6 +939,10 @@ def _is_non_physical_device(device: dict, entities: list[dict],
 
 async def import_ha_devices(
     progress_cb: "callable | None" = None,
+    *,
+    selected_ids: "set[str] | list[str] | None" = None,
+    decline_unselected: bool = False,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     """
     Import all HA devices into the Geräteverwaltung database.
@@ -955,7 +959,19 @@ async def import_ha_devices(
     large setups (388 devices) came from a purely synchronous call that
     blocked the HTTP response past the HA Ingress timeout — this decouples
     the long work from the HTTP request.
+
+    v3.2.0 (Roadmap Nr. 32, GitHub #28):
+    - HA-Geraete aus ``import_exclusions`` (bewusst geloescht oder in der
+      Vorschau abgewaehlt) werden uebersprungen (``skipped_excluded``).
+    - ``dry_run=True`` schreibt nichts und liefert unter ``candidates`` die
+      Geraete, die ein Import neu anlegen wuerde -- fuer die Vorschau.
+    - ``selected_ids``: nur diese HA-IDs neu anlegen. Mit
+      ``decline_unselected=True`` werden die nicht angehakten Kandidaten
+      ausgeschlossen, damit sie beim naechsten Import nicht wieder auftauchen.
     """
+    from app.services import import_exclusions
+
+    selected = set(selected_ids) if selected_ids is not None else None
     def _report(stage: str, current: int = 0, total: int = 0) -> None:
         if progress_cb:
             try:
@@ -1007,6 +1023,7 @@ async def import_ha_devices(
             ).fetchall()
         )
         alias_rows = conn.execute("SELECT ha_device_id, device_uuid FROM device_aliases").fetchall()
+        excluded = import_exclusions.excluded_ids(conn)
     existing_ids = {d["ha_device_id"] for d in existing}
     existing_by_ha_id = {d["ha_device_id"]: d for d in existing}
     # v3.1.0 (Roadmap Nr. 12): bekannte Zweit-IDs nicht erneut anlegen.
@@ -1053,6 +1070,10 @@ async def import_ha_devices(
     skipped_duplicates = 0
     skipped_no_name = 0
     skipped_non_physical = 0
+    skipped_excluded = 0
+    skipped_unselected = 0
+    declined = 0
+    candidates: list[dict] = []
     errors: list[dict] = []
 
     total = len(ha_devices)
@@ -1079,6 +1100,11 @@ async def import_ha_devices(
                     skipped_no_name += 1
                     continue
 
+                # v3.2.0 (GitHub #28): bewusst entfernt -> draussen lassen.
+                if device_id in excluded and device_id not in existing_ids:
+                    skipped_excluded += 1
+                    continue
+
                 # v3.1.0 (Roadmap Nr. 12): Zwilling eines Geraets, das schon im
                 # Inventar steht -> nur als Alias vermerken.
                 if device_id in alias_of and device_id not in existing_ids:
@@ -1086,6 +1112,9 @@ async def import_ha_devices(
                     target_uuid = imported_by_ha_id.get(primary_id) or (
                         existing_by_ha_id.get(primary_id) or {}
                     ).get("uuid")
+                    if target_uuid and dry_run:
+                        aliased += 1
+                        continue
                     if target_uuid:
                         conn.execute(
                             "INSERT OR IGNORE INTO device_aliases (device_uuid, ha_device_id, integration) "
@@ -1103,8 +1132,8 @@ async def import_ha_devices(
                     # und MAC nachgetragen -- nur leere Felder, Handeingaben
                     # bleiben unangetastet.
                     row = existing_by_ha_id.get(device_id)
-                    if row is None:
-                        continue  # bekannter Alias
+                    if row is None or dry_run:
+                        continue  # bekannter Alias bzw. Vorschau schreibt nichts
                     serial, mac = _device_identity(dev)
                     felder: dict[str, str] = {}
                     if serial and not row.get("seriennummer"):
@@ -1189,6 +1218,27 @@ async def import_ha_devices(
 
                 serial, mac = _device_identity(dev)
 
+                # v3.2.0 (GitHub #28): Vorschau und Auswahl.
+                if dry_run:
+                    candidates.append({
+                        "ha_device_id": str(device_id),
+                        "bezeichnung": str(name),
+                        "typ": str(device_type),
+                        "hersteller": str(manufacturer) if manufacturer else None,
+                        "modell": str(model) if model else None,
+                        "standort_name": str(area_name) if area_name else None,
+                        "integration": str(integration_domain) if integration_domain else None,
+                    })
+                    imported_by_ha_id[str(device_id)] = "(vorschau)"
+                    continue
+                if selected is not None and str(device_id) not in selected:
+                    skipped_unselected += 1
+                    if decline_unselected:
+                        import_exclusions.decline(conn, str(device_id), str(name))
+                        excluded.add(str(device_id))
+                        declined += 1
+                    continue
+
                 # Build device record
                 uuid = uuid4().hex
                 conn.execute(
@@ -1234,6 +1284,21 @@ async def import_ha_devices(
                     "error_type": type(e).__name__,
                     "error": str(e),
                 })
+
+    if dry_run:
+        candidates.sort(key=lambda c: ((c["standort_name"] or "~").lower(), c["bezeichnung"].lower()))
+        return {
+            "status": "ok",
+            "dry_run": True,
+            "candidates": candidates,
+            "skipped_duplicates": skipped_duplicates,
+            "skipped_excluded": skipped_excluded,
+            "aliased_twins": aliased,
+            "skipped_no_name": skipped_no_name,
+            "skipped_non_physical": skipped_non_physical,
+            "error_count": len(errors),
+            "total_ha_devices": total,
+        }
 
     # v2.5.0: Second pass — populate ``parent_uuid`` using HA's ``via_device_id``.
     # HA sets via_device_id on sub-devices (e.g. Shelly channels point to the
@@ -1310,6 +1375,9 @@ async def import_ha_devices(
         "aliased_twins": aliased,
         "skipped_no_name": skipped_no_name,
         "skipped_non_physical": skipped_non_physical,
+        "skipped_excluded": skipped_excluded,
+        "skipped_unselected": skipped_unselected,
+        "declined": declined,
         "parent_links": linked_parents,
         "parent_links_removed": unlinked_parents,
         "errors": errors[:20],  # cap at 20 entries so response stays reasonable

@@ -16,6 +16,7 @@ from app.services.mqtt_discovery import publish_device, remove_device as mqtt_re
 from app.services.snapshots import create_snapshot
 from app.services.history import log_changes
 from app.services.merge import find_duplicates, merge_devices
+from app.services import import_exclusions
 from app.routers.documents import normalize_link_url
 
 router = APIRouter(prefix="/devices", tags=["devices"])
@@ -270,6 +271,8 @@ def delete_device(uuid: str, background_tasks: BackgroundTasks):
         )
         if cursor.rowcount == 0:
             raise HTTPException(status_code=404, detail="Device not found")
+        # v3.2.0 (GitHub #28): bewusst geloescht -> nicht wieder importieren.
+        import_exclusions.exclude_devices(conn, [uuid])
 
         # Soft-delete associated photos
         conn.execute(
@@ -337,6 +340,7 @@ def bulk_restore_devices(body: BulkRestoreBody):
             f"AND deleted_at IS NOT NULL",
             body.uuids,
         )
+        import_exclusions.release_restored(conn, body.uuids)
         # Restore the photos of every restored device.
         conn.execute(
             f"UPDATE photos SET deleted_at = NULL WHERE device_id IN "
@@ -365,6 +369,7 @@ def restore_device(uuid: str):
             "updated_at = datetime('now') WHERE uuid = ?",
             (uuid,),
         )
+        import_exclusions.release_restored(conn, [uuid])
         # Restore photos that were soft-deleted around the same time.
         # Matching on device_id is enough — photos can only be deleted via
         # their device, so any deleted photo of this device belongs to it.
@@ -400,6 +405,8 @@ def _purge_devices(conn, ids: list[int]) -> list:
     for table in ("photos", "documents", "attachments"):
         conn.execute(f"DELETE FROM {table} WHERE device_id IN ({ph})", ids)
     if uuids:
+        # v3.2.0 (GitHub #28): Ausschluss bleibt nach dem endgueltigen Loeschen.
+        import_exclusions.mark_purged(conn, uuids)
         uph = ", ".join(["?"] * len(uuids))
         conn.execute(f"DELETE FROM device_aliases WHERE device_uuid IN ({uph})", uuids)
     conn.execute(f"DELETE FROM devices WHERE id IN ({ph})", ids)
@@ -555,6 +562,7 @@ def bulk_delete_devices(body: BulkDeleteBody):
             f"WHERE uuid IN ({placeholders}) AND deleted_at IS NULL",
             body.uuids,
         )
+        import_exclusions.exclude_devices(conn, body.uuids)
         # Soft-delete photos
         conn.execute(
             f"UPDATE photos SET deleted_at = datetime('now') "
