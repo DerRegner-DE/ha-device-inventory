@@ -9,7 +9,7 @@ Unser bisheriger Zahlungsanbieter Lemon Squeezy stellt den Betrieb zum 31.03.202
 - **Bereits gekaufte Schluessel gelten weiter.** Sie muessen nichts tun — nach dem Update ist Pro wie gewohnt freigeschaltet, auch nach dem 31.03.2027 und auch bei einer Neuinstallation.
 - Neue Schluessel (beginnen mit `GV2-`) werden beim Kauf automatisch per Mail verschickt und auf der Bestaetigungsseite angezeigt.
 - Ein Schluessel gilt weiterhin fuer bis zu drei Installationen. Beim Eintragen meldet sich die Geraeteverwaltung einmal kurz bei unserem Lizenzdienst; ist er nicht erreichbar, wird trotzdem freigeschaltet.
-- Der Link *Pro kaufen* fuehrt jetzt auf derregner.info.
+- Der Link *Pro kaufen* fuehrt jetzt auf eine feste eigene Adresse, die zum jeweiligen Zahlungsanbieter weiterleitet.
 
 ### Neu: Folge-Import aus Home Assistant laesst entfernte Geraete draussen (GitHub #28)
 
