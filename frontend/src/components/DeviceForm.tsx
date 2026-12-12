@@ -377,6 +377,23 @@ export function DeviceForm({ device }: DeviceFormProps) {
       sync_version: (device?.sync_version ?? 0) + 1,
     };
 
+    // v3.2.0: Beim Bearbeiten geleerte Felder als ``null`` senden. Mit
+    // ``undefined`` fielen sie beim Versand (JSON) weg, das Backend
+    // (``exclude_unset``) liess den alten Wert stehen: lokal leer, auf dem
+    // Server, im Export und in HA weiter der alte Wert -- nach "Cache leeren"
+    // war er wieder da. Nur Felder, die vorher einen Wert hatten; unveraenderte
+    // leere Felder bleiben weg und erzeugen keinen Verlaufseintrag.
+    if (isEdit && device) {
+      for (const key of Object.keys(form) as (keyof typeof form)[]) {
+        if (key === "typ" || key === "bezeichnung") continue;
+        const before = (device as any)[key];
+        const now = (deviceData as any)[key];
+        if ((now === undefined || now === "") && before !== undefined && before !== null && before !== "") {
+          (deviceData as any)[key] = null;
+        }
+      }
+    }
+
     // ``put()`` ersetzt den lokalen Datensatz vollstaendig. ``deviceData`` wird
     // oben Feld fuer Feld aufgebaut und kennt ``parent_uuid``, ``reviewed``,
     // ``nr`` und ``photos`` nicht — ohne den Spread waeren sie nach jedem

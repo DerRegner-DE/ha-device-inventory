@@ -32,6 +32,10 @@ Wer seine Geraete schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inven
 - Ist eine Nummer trotzdem doppelt vergeben (Excel-Import, Wiederherstellen aus dem Papierkorb), zeigt die Detailseite einen Hinweis. Der Import aus Home Assistant ueberschreibt die Nummer nie.
 - Das Feld ist auch ohne Pro-Lizenz nutzbar.
 
+### Behoben: Geleerte Felder blieben auf dem Server stehen
+
+Wer beim Bearbeiten eines Geraets ein Feld leerte (z. B. Seriennummer, Modell oder Anmerkungen), sah es danach leer — auf dem Server blieb aber der alte Wert. PDF- und Excel-Export und die Angaben in Home Assistant zeigten weiter den alten Inhalt, und nach *Cache leeren* tauchte er auch in der App wieder auf. Geleerte Felder werden jetzt wirklich geloescht, und die Aenderung steht in der Aenderungshistorie. Wurde ein Feld frueher schon so „geleert", steht der alte Wert noch auf dem Server: einmal *Einstellungen → Cache leeren*, dann erscheint er wieder und laesst sich jetzt richtig loeschen.
+
 ## 3.1.1
 
 Kleines Update auf Hinweis aus GitHub #25: Der Import aus Home Assistant war fuer neue Nutzer schwer zu finden, und gesperrte Pro-Knoepfe wirkten klickbar.

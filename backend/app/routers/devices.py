@@ -224,6 +224,12 @@ def create_device(body: DeviceCreate, background_tasks: BackgroundTasks):
 @router.put("/{uuid}", response_model=Device)
 def update_device(uuid: str, body: DeviceUpdate, background_tasks: BackgroundTasks):
     update_data = body.model_dump(exclude_unset=True)
+    # v3.2.0: null leert ein Feld (das Formular schickt geleerte Felder so).
+    # Typ und Bezeichnung sind Pflicht (NOT NULL) -- ein null dort ignorieren
+    # statt mit 500 an der Datenbank zu scheitern.
+    for pflicht in ("typ", "bezeichnung"):
+        if pflicht in update_data and not (update_data[pflicht] or "").strip():
+            del update_data[pflicht]
     if not update_data:
         # Empty payloads happen when the sync queue contains items whose
         # deltas were already applied (or the client saved without changing
