@@ -24,7 +24,7 @@
 
 ---
 
-![Geräteverwaltung Dashboard — 530 devices, multiple integrations, breakdown by type, network and warranty status](docs/screenshots/de_dashboard_v2.6.png)
+![Geräteverwaltung Dashboard — breakdown by type, network, power source and warranty status, top locations and manufacturers (demo data)](docs/screenshots/de_dashboard.png)
 
 ---
 
@@ -859,9 +859,15 @@ Cada dispositivo también puede registrar:
 |:---------:|:------------:|:--------------:|
 | ![Dashboard](docs/screenshots/de_dashboard.png) | ![Geräte](docs/screenshots/de_geraete.png) | ![Settings](docs/screenshots/de_einstellungen.png) |
 
-| Neues Gerät | Formular ausgefüllt | Kamera |
+| Neues Gerät | Gerät bearbeiten (Inventarnummer, Sachgesamtheit) | Gerätedetails mit Übergabe-Angaben |
 |:---------:|:----------:|:------------:|
-| ![Form](docs/screenshots/de_formular.png) | ![Filled](docs/screenshots/de_formular_ausgefuellt.png) | ![Camera](docs/screenshots/de_kamera.png) |
+| ![Form](docs/screenshots/de_formular.png) | ![Edit](docs/screenshots/de_formular_ausgefuellt.png) | ![Detail](docs/screenshots/de_detail.png) |
+
+| PDF / Excel-Export |
+|:---------:|
+| ![Export](docs/screenshots/de_export.png) |
+
+*Screenshots: Version 3.2.0 mit Demo-Daten.*
 
 ---
 
