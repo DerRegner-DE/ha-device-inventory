@@ -58,6 +58,8 @@ FIELD_LABELS_EN: dict[str, str] = {
     # v3.2.0 (Forum #93)
     "inventarnummer": "Inventory No.",
     "sachgesamtheit": "Asset group",
+    # v3.2.0 (Roadmap Nr. 26)
+    "fest_verbaut": "Fixed install",
 }
 
 FIELD_LABELS_DE: dict[str, str] = {
@@ -90,10 +92,11 @@ FIELD_LABELS_DE: dict[str, str] = {
     "schalter_gebrueckt_hinweis": "Hinweis Schalter",
     "inventarnummer": "Inventarnr.",
     "sachgesamtheit": "Sachgesamtheit",
+    "fest_verbaut": "Fest verbaut",
 }
 
 # Felder, die sprachneutral als yes/no gespeichert werden.
-YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt", "sachgesamtheit"}
+YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt", "sachgesamtheit", "fest_verbaut"}
 
 # v3.0.0: stored language-neutrally as yes/no.
 OHNE_HA_LABELS_EN: dict[str, str] = {"yes": "Yes", "no": "No"}
@@ -137,6 +140,7 @@ FIELD_WEIGHTS: dict[str, float] = {
     "schalter_gebrueckt_hinweis": 3.0,
     "inventarnummer": 1.8,
     "sachgesamtheit": 1.8,
+    "fest_verbaut": 1.5,
 }
 
 DEFAULT_FIELDS: list[str] = [
@@ -287,15 +291,27 @@ def export_devices_to_pdf(
     # Kopfzeile kleiner setzen als die Daten, damit lange Beschriftungen
     # ("Hinweis ohne HA") ohne Kuerzung in die Spalte passen.
     pdf.set_font("Helvetica", "B", 6)
-    headers = [_fit(pdf, h, w) for h, w in zip(headers, col_widths)]
+    # v3.2.0: Beschriftungen aus zwei Woertern ("Fest verbaut", "Schalter
+    # gebrueckt") brechen in schmalen Spalten auf zwei Zeilen um, statt als
+    # "Schalter ." abgeschnitten zu werden.
+    headers = [_wrap_header(pdf, h, w) for h, w in zip(headers, col_widths)]
+    header_h = 7.0 if any(len(h) > 1 for h in headers) else 6.0
 
     def _draw_header() -> None:
         pdf.set_font("Helvetica", "B", 6)
         pdf.set_fill_color(31, 78, 121)
         pdf.set_text_color(255)
-        for i, h in enumerate(headers):
-            pdf.cell(col_widths[i], 6, h, border=1, fill=True, align="C")
-        pdf.ln()
+        y = pdf.get_y()
+        for i, lines in enumerate(headers):
+            x = pdf.get_x()
+            pdf.cell(col_widths[i], header_h, "" if len(lines) > 1 else lines[0],
+                     border=1, fill=True, align="C")
+            if len(lines) > 1:
+                for k, line in enumerate(lines):
+                    pdf.set_xy(x, y + 0.9 + k * 2.6)
+                    pdf.cell(col_widths[i], 2.6, line, align="C")
+                pdf.set_xy(x + col_widths[i], y)
+        pdf.ln(header_h)
 
     _draw_header()
 
@@ -467,6 +483,23 @@ def _render_image_appendix(pdf: FPDF, images: list, de: bool) -> None:
 def _safe_text(text: str) -> str:
     """Remove characters not supported by Latin-1 (e.g. emojis)."""
     return "".join(c for c in text if ord(c) < 256)
+
+
+def _wrap_header(pdf: FPDF, label: str, width_mm: float) -> list[str]:
+    """Spaltenkopf als eine Zeile, wenn er passt, sonst an einem Leerzeichen
+    auf zwei Zeilen verteilt. Erst was dann noch zu lang ist, wird gekuerzt."""
+    label = _safe_text(label or "")
+    usable = width_mm - 1.6
+    if pdf.get_string_width(label) <= usable or " " not in label:
+        return [_fit(pdf, label, width_mm)]
+    words = label.split(" ")
+    # Den Umbruch waehlen, bei dem die laengere Zeile am kuerzesten ist.
+    best = min(
+        range(1, len(words)),
+        key=lambda k: max(pdf.get_string_width(" ".join(words[:k])),
+                          pdf.get_string_width(" ".join(words[k:]))),
+    )
+    return [_fit(pdf, " ".join(words[:best]), width_mm), _fit(pdf, " ".join(words[best:]), width_mm)]
 
 
 def _fit(pdf: FPDF, text: str, width_mm: float) -> str:

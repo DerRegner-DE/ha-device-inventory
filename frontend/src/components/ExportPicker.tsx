@@ -19,6 +19,8 @@ const ALL_FIELDS: string[] = [
   "ohne_ha", "ohne_ha_hinweis", "external_url",
   // v3.1.0 (Roadmap Nr. 19)
   "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
+  // v3.2.0 (Roadmap Nr. 26)
+  "fest_verbaut",
 ];
 
 // v3.1.0 (Roadmap Nr. 16): "standort" = Etage > Standort > Name, flache Liste.
@@ -149,6 +151,15 @@ export function ExportPicker({ onClose }: Props) {
     setActivePreset(null);
   };
 
+  // v3.2.0: die aktive Vorlage hervorheben. Sie war gespeichert, aber im
+  // Dialog nicht zu erkennen.
+  const presetClass = (name: string) =>
+    `px-3 py-1.5 rounded-lg text-xs border ${
+      activePreset === name
+        ? "bg-[#1F4E79] border-[#1F4E79] text-white"
+        : "border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+    }`;
+
   const applyPreset = (name: "all" | string) => {
     if (name === "all") setSelected(new Set(ALL_FIELDS));
     else if (presets[name]) setSelected(new Set(presets[name]));
@@ -206,7 +217,8 @@ export function ExportPicker({ onClose }: Props) {
             <div class="flex gap-2 flex-wrap">
               <button
                 onClick={() => applyPreset("all")}
-                class="px-3 py-1.5 rounded-lg text-xs border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+                aria-pressed={activePreset === "all"}
+                class={presetClass("all")}
               >
                 {t("exportPicker.preset.all")}
               </button>
@@ -214,7 +226,8 @@ export function ExportPicker({ onClose }: Props) {
                 <button
                   key={name}
                   onClick={() => applyPreset(name)}
-                  class="px-3 py-1.5 rounded-lg text-xs border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+                  aria-pressed={activePreset === name}
+                  class={presetClass(name)}
                 >
                   {t(`exportPicker.preset.${name}`) || name}
                 </button>

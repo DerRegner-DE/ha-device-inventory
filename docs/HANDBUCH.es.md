@@ -13,18 +13,20 @@ Este manual describe la instalación y el uso de la Gestión de Dispositivos y r
 3. [Free y Pro](#free-y-pro)
 4. [Inicio rápido en 5 pasos](#inicio-rápido-en-5-pasos)
 5. [Registrar dispositivos](#registrar-dispositivos)
-6. [Importar desde Home Assistant](#importar-desde-home-assistant)
-7. [Integración con Home Assistant (MQTT-Discovery)](#integración-con-home-assistant-mqtt-discovery)
-8. [Dispositivos multicanal (Parent-Child)](#dispositivos-multicanal-parent-child)
-9. [Fusionar dispositivos duplicados](#fusionar-dispositivos-duplicados)
-10. [Seguro & herencia — los flujos de trabajo típicos](#seguro--herencia--los-flujos-de-trabajo-típicos)
-11. [Importar Excel](#importar-excel)
-12. [Filtro, búsqueda y orden](#filtro-búsqueda-y-orden)
-13. [Papelera & instantáneas de la base de datos](#papelera--instantáneas-de-la-base-de-datos)
-14. [Preguntas frecuentes (FAQ)](#preguntas-frecuentes-faq)
-15. [Solución de problemas](#solución-de-problemas)
-16. [Protección de datos y aspectos legales](#protección-de-datos-y-aspectos-legales)
-17. [Soporte y contacto](#soporte-y-contacto)
+6. [Documentar instalaciones de la casa sin Home Assistant](#documentar-instalaciones-de-la-casa-sin-home-assistant)
+7. [Importar desde Home Assistant](#importar-desde-home-assistant)
+8. [Integración con Home Assistant (MQTT-Discovery)](#integración-con-home-assistant-mqtt-discovery)
+9. [Dispositivos multicanal (Parent-Child)](#dispositivos-multicanal-parent-child)
+10. [Fusionar dispositivos duplicados](#fusionar-dispositivos-duplicados)
+11. [Seguro & herencia — los flujos de trabajo típicos](#seguro--herencia--los-flujos-de-trabajo-típicos)
+12. [Importar Excel](#importar-excel)
+13. [Filtro, búsqueda y orden](#filtro-búsqueda-y-orden)
+14. [Estado de revisión: revisado, en seguimiento, datos que faltan](#estado-de-revisión-revisado-en-seguimiento-datos-que-faltan)
+15. [Papelera & instantáneas de la base de datos](#papelera--instantáneas-de-la-base-de-datos)
+16. [Preguntas frecuentes (FAQ)](#preguntas-frecuentes-faq)
+17. [Solución de problemas](#solución-de-problemas)
+18. [Protección de datos y aspectos legales](#protección-de-datos-y-aspectos-legales)
+19. [Soporte y contacto](#soporte-y-contacto)
 
 ---
 
@@ -73,6 +75,7 @@ Las funciones básicas son gratuitas; las funciones avanzadas se desbloquean con
 | Registrar dispositivos a mano, todas las secciones básicas del formulario | hasta 50 | ilimitados |
 | Idiomas | Inglés | Alemán, inglés, español, francés, ruso |
 | Panel, búsqueda, filtros, orden, «Solo principales», modo sin conexión, barra lateral, modo oscuro | ✓ | ✓ |
+| Estado de revisión: marcar «revisado» y «en seguimiento», filtrar por ello, resumen de datos que faltan; lista agrupada por estancia (desde 3.2.0) | ✓ | ✓ |
 | Categorías propias, exportación JSON | ✓ | ✓ |
 | Fusionar dispositivos duplicados, limpiar autoimportaciones | ✓ | ✓ |
 | Papelera, instantáneas de la base de datos, historial de cambios | ✓ | ✓ |
@@ -85,6 +88,7 @@ Las funciones básicas son gratuitas; las funciones avanzadas se desbloquean con
 | Subir, enlazar y borrar documentos | — | ✓ |
 | Añadir y borrar fotos de instalación | — | ✓ |
 | Editar los campos de traspaso («¿Funciona sin Home Assistant?», «¿Interruptor de pared puenteado?», «Enlace externo») | — | ✓ |
+| Editar «¿Instalación fija?» y filtrar por ello; se rellena al importar de HA (desde 3.2.0) | — | ✓ |
 | Edición en lote (*Seleccionar*) | — | ✓ |
 | Activar MQTT, «Probar conexión MQTT», «Sincronizar todos los dispositivos ahora» (y con ello los sensores en HA y el enlace *Visitar*) | — | ✓ |
 
@@ -94,7 +98,7 @@ Sin licencia, los botones Pro aparecen en gris, llevan el añadido «(Pro)» y n
 
 **Comprar:** mediante el enlace del README del repositorio de GitHub; la clave llega por correo electrónico con la confirmación de compra. Una clave vale para hasta tres instalaciones y no caduca.
 
-**Activar:** *Ajustes → Licencia*, introduzca la clave en el campo *Clave de licencia*, **Activar**. Las funciones Pro quedan disponibles al instante. Al activar y de vez en cuando después, el complemento comprueba la clave con el proveedor de pagos Lemon Squeezy; sin Internet sigue valiendo la última comprobación correcta.
+**Activar:** *Ajustes → Licencia*, introduzca la clave en el campo *Clave de licencia*, **Activar**. Las funciones Pro quedan disponibles al instante. Desde la 3.2.0 el complemento comprueba la clave por sí mismo y no necesita Internet para ello; las claves compradas antes siguen valiendo sin cambios. Al introducir la clave, el complemento contacta una vez con nuestro servicio de licencias para poder contar las tres instalaciones; si no está accesible, Pro se activa igualmente.
 
 Si tras la compra no llega ningún correo: revise la carpeta de spam; si no, escriba a support@derregner.info.
 
@@ -109,6 +113,12 @@ Si tras la compra no llega ningún correo: revise la carpeta de spam; si no, esc
 5. **Complete los primeros dispositivos**: toque un dispositivo de la lista, luego *Editar*, e introduzca como mínimo *Fecha de Compra* y *Garantía hasta*, y el precio de compra en *Notas*. Con Pro, añada una foto y fotos de instalación y suba los comprobantes como documentos: listo para la documentación del seguro.
 
 ![Ajustes con idioma, importación de Home Assistant y categorías (interfaz en alemán)](screenshots/de_einstellungen.png)
+
+### Tras la actualización a 3.2.0
+
+1. **Abra la app una vez en cada navegador en el que haya marcado dispositivos como revisados.** Hasta la 3.1.1 la marca verde solo se guardaba en ese navegador. Al abrirla por primera vez, la app transfiere una sola vez las marcas existentes al servidor; después valen en todos los dispositivos.
+2. *Ajustes → Recategorizar dispositivos → Vista previa y selección* (Pro): añade «Instalación fija» a los dispositivos importados (vea el capítulo «Traspaso a otra persona»). Revise la vista previa, desmarque los errores y aplique.
+3. **Si antes usó la edición en lote** (*Seleccionar → Cambiar tipo* o *Cambiar integración*): hasta la 3.1.1 esos cambios no llegaban al servidor y solo existían en el navegador; la exportación y otros dispositivos seguían mostrando el estado anterior. *Ajustes → Limpiar caché* muestra lo que tiene el servidor; repita la edición en lote si hace falta.
 
 ### Tras la actualización a 3.1.0
 
@@ -131,7 +141,7 @@ Los dispositivos nuevos se crean con **Añadir** en la barra inferior; los exist
 | Red y Energía | Red, Alimentación, Dirección IP, Dirección MAC |
 | Detalles | Número de Serie, AIN / Nº Artículo, Fecha de Compra, Garantía hasta |
 | Home Assistant | Integración, Entity ID, Device ID |
-| Notas | Función, Notas, «¿Funciona sin Home Assistant?», «¿Interruptor de pared puenteado?», Enlace externo (editar los tres últimos: Pro) |
+| Notas | Función, Notas, «¿Funciona sin Home Assistant?», «¿Interruptor de pared puenteado?», «¿Instalación fija?» (desde 3.2.0), Enlace externo (editar los cuatro últimos: Pro) |
 
 Al editar se añaden debajo **Fotos de instalación** (Pro; con descripción, p. ej. «detrás de la cubierta, arriba a la izquierda») y **Documentos** (Pro; factura, manual: como archivo o enlace). En la parte superior del formulario se puede tomar una foto del dispositivo (Pro) con el icono de la cámara o elegirla desde un archivo. Sin Pro siguen visibles las imágenes, documentos y datos de traspaso existentes; el formulario muestra entonces el aviso «Editar los campos de traspaso es una función Pro. Los datos existentes siguen visibles.» o «Añadir o borrar fotos de instalación es una función Pro.». Cada cambio queda en el *Historial de cambios* de la página de detalle y se puede revertir allí de forma individual.
 
@@ -167,6 +177,22 @@ Con Pro se pueden tomar fotos directamente y escanear códigos QR y de barras. U
 
 ---
 
+## Documentar instalaciones de la casa sin Home Assistant
+
+No todo lo que conviene documentar en una casa está conectado a Home Assistant: fotovoltaica e inversor, batería, bomba de calor, cargador de coche, calefacción de piscina, router y red. Precisamente estas instalaciones son caras y tienen garantías largas y contratos de mantenimiento, y quien se haga cargo de la casa debe saber dónde está la documentación. La Gestión de Dispositivos las lleva como dispositivos creados a mano junto a los importados. Funciona sin Pro (hasta 50 dispositivos) y sin ninguna importación.
+
+1. **Crear categorías** (una vez): en *Ajustes → Gestionar categorías* añada categorías propias como «Fotovoltaica», «Batería», «Bomba de calor» o «Cargador». Después están disponibles en el formulario y como pestañas de filtro sobre la lista.
+2. **Crear el dispositivo** con **Añadir**: el tipo y el nombre son obligatorios. También conviene indicar fabricante, modelo, número de serie, ubicación, *Fecha de Compra* y *Garantía hasta*.
+3. **Anotar en «Notas» lo que un tercero debe saber:** en *Función*, para qué sirve la instalación; en *Notas*, instalador, contrato de mantenimiento, número de contador y dónde está la carpeta con la documentación. Las contraseñas no van ahí: basta indicar dónde están (gestor de contraseñas).
+4. **Con Pro:** ponga *¿Funciona sin Home Assistant?* en *Sí, funciona sin HA* si la instalación funciona de forma autónoma, *¿Instalación fija?* en *Sí, instalación fija*, indique en *Enlace externo* el portal del fabricante o el manual, suba factura, acta de puesta en marcha y ficha técnica como documentos y haga una foto de la placa de características.
+5. **Salida:** las plantillas *Carpeta de emergencia* y *Herencia* de la exportación PDF/Excel (Pro) incluyen estos dispositivos como todos los demás.
+
+Si una instalación consta de varias partes (inversor, batería, contador), cree cada parte por separado. Si las partes llevan el mismo número en su inventario, marque en cada una la casilla **Conjunto de bienes** (vea «Número de inventario y conjunto de bienes»).
+
+Si más adelante la instalación se conecta a Home Assistant, la importación la crea como dispositivo nuevo. En la página de detalle, **Fusionar con otro dispositivo …** une ambas entradas: se conservan los datos del dispositivo destino y los campos vacíos se completan con la otra entrada.
+
+---
+
 ## Importar desde Home Assistant
 
 *Pro. Vista previa y lista de exclusiones nuevas en la 3.2.0.* En *Ajustes → Importar Home Assistant → Importar dispositivos HA*, la Gestión de Dispositivos adopta los dispositivos de Home Assistant: nombre, fabricante, modelo, firmware, estancia y planta, integración, red, número de serie, dirección MAC y alimentación, en la medida en que Home Assistant los conozca. En instalaciones grandes la importación se ejecuta en segundo plano con barra de progreso.
@@ -180,6 +206,8 @@ El botón abre primero la vista previa. Muestra solo los dispositivos que la imp
 3. **Importar N** inicia la importación. Si no hay nada nuevo, el botón dice **Solo actualizar existentes**.
 
 La importación actualiza siempre los dispositivos existentes: rellena número de serie y dirección MAC en campos vacíos y vuelve a establecer la asignación de los subdispositivos (vea [Dispositivos multicanal](#dispositivos-multicanal-parent-child)). Los valores introducidos a mano en esos campos se mantienen y el número de inventario nunca se sobrescribe. El resultado aparece bajo el botón.
+
+![Vista previa de la importación: dispositivos nuevos por estancia, desmarcables (interfaz en alemán)](screenshots/de_import_vorschau.png)
 
 ### Los dispositivos retirados a propósito se quedan fuera
 
@@ -361,11 +389,13 @@ Los detalles de red (MAC, IP, firmware, integración) se excluyen a propósito d
 
 *Nuevo en 3.0.0.* El caso de fondo: algún día otra persona estará frente a la instalación: familiares, un electricista, un comprador. Esa persona no conoce Home Assistant ni la historia de la casa.
 
-Para ello hay tres campos por dispositivo, al final del formulario de edición, en *Notas*. Se editan con Pro; los datos existentes siguen visibles también sin licencia.
+Para ello hay cuatro campos por dispositivo, al final del formulario de edición, en *Notas*. Se editan con Pro; los datos existentes siguen visibles también sin licencia.
 
 **«¿Funciona sin Home Assistant?»** — tres opciones: *Desconocido* (valor por defecto, no se muestra nada), *Sí, funciona sin HA*, *No, necesita HA*. Con *Sí* o *No* aparece debajo un campo de nota para el texto en claro: «interruptor directo en la pared», «el termostato se ajusta en el aparato», «sin HA no se puede manejar».
 
 **«¿Interruptor de pared puenteado?»** (*nuevo en 3.1.0*) — el punto más importante para el desmontaje: si para este dispositivo se puenteó un interruptor de luz, la lámpara deja de funcionar tras retirarlo. Tres opciones (*Desconocido*, *Sí, interruptor puenteado o desacoplado*, *No*) y un campo de nota: qué interruptor, qué caja, o qué ajuste, porque a menudo no hay nada conectado de otra forma, sino que el actuador está reconfigurado (p. ej. Shelly en modo «detached»). Aparece en la página de detalle bajo el título «Interruptor de pared». En el mismo recuadro figuran «Dependencia de Home Assistant» (el dato de «¿Funciona sin Home Assistant?») y «Enlace externo».
+
+**«¿Instalación fija?»** (*nuevo en 3.2.0*): ¿el dispositivo está fijo en la pared, la caja o el cuadro (actuador empotrado, interruptor de pared, enchufe empotrado, actuador de persiana)? Entonces se queda en la casa al mudarse y desmontarlo es trabajo de electricista; un adaptador enchufable o una lámpara se van con usted. Tres opciones: *Desconocido*, *Sí, instalación fija*, *No, enchufable o suelto*. La importación de Home Assistant rellena el campo: los dispositivos de los tipos Enchufe, Interruptor, Actuador/Relé y Persiana reciben *Sí*, salvo que funcionen con pila o batería (un pulsador inalámbrico solo va pegado a la pared). La app solo rellena campos vacíos y nunca pone *No* por su cuenta. El valor es una propuesta: en un adaptador enchufable detectado como Actuador/Relé no es correcto; cámbielo a *No*. Para los dispositivos ya existentes, *Ajustes → Recategorizar dispositivos → Vista previa y selección* añade el valor. En la página de detalle aparece en el recuadro de los datos de traspaso, y la lista se puede filtrar por él (*Instalación fija: todos*).
 
 **«Enlace externo»** — una referencia a otro sistema: el documento en Paperless-ngx, la página del manual del fabricante, una entrada en su propio wiki. El enlace aparece en la página de detalle y se abre en una ventana nueva. Basta con un nombre como `paperless.local/x`; `https://` se añade automáticamente.
 
@@ -375,6 +405,7 @@ La plantilla de exportación **«Desmontaje/electricista»** (*Exportar PDF / Ex
 
 - Nº, Tipo, Nombre, Fabricante, Modelo
 - Ubicación, Planta
+- Instalación fija (desde 3.2.0)
 - Red, Alimentación
 - Funciona sin HA + nota
 - Interruptor puenteado + nota
@@ -385,16 +416,16 @@ A propósito **sin** números de serie, datos de compra ni garantía: es la list
 
 La columna *Integración* se excluye desde la 3.0.0: `fritz` o `bosch_shc` son datos internos de Home Assistant y no le dicen nada a un técnico.
 
-La plantilla **«Carpeta de emergencia»** (*nuevo en 3.1.0*) es la carpeta para el cuadro eléctrico: para el electricista, el vecino o el agente que los familiares llaman en una emergencia. Contiene dispositivo, planta y ubicación, fabricante, modelo, número de serie, alimentación, funciona-sin-HA, interruptores puenteados, fecha de compra, garantía, enlace al manual, función y notas. Sin detalles de red. Las contraseñas no deben figurar: la app no guarda ninguna por principio; basta con una nota en el campo Notas indicando dónde están las credenciales (gestor de contraseñas, carpeta).
+La plantilla **«Carpeta de emergencia»** (*nuevo en 3.1.0*) es la carpeta para el cuadro eléctrico: para el electricista, el vecino o el agente que los familiares llaman en una emergencia. Contiene dispositivo, planta y ubicación, fabricante, modelo, número de serie, alimentación, funciona-sin-HA, interruptores puenteados, fecha de compra, garantía, enlace al manual, función y notas. Sin detalles de red. Las contraseñas no deben figurar: la app no guarda ninguna por principio; basta con una nota en el campo Notas indicando dónde están las credenciales (gestor de contraseñas, carpeta). Desde la 3.2.0 incluye también «Instalación fija».
 
 **Todas las plantillas comparadas:**
 
 | Plantilla | Para quién | Contiene |
 |---|---|---|
 | Seguro | Tramitador en caso de siniestro | Dispositivo, número de serie, fecha de compra, garantía, ubicación, enlace a la factura |
-| Desmontaje/electricista | Técnico in situ | Dispositivo, ubicación, red, alimentación, funciona-sin-HA, interruptores puenteados, enlace; sin datos de compra |
+| Desmontaje/electricista | Técnico in situ | Dispositivo, ubicación, red, alimentación, funciona-sin-HA, interruptores puenteados, enlace; sin datos de compra, instalación fija (desde 3.2.0) |
 | Herencia | Familiares | Dispositivo, número de serie, fecha de compra, garantía, ubicación, funciona-sin-HA, enlace |
-| Carpeta de emergencia | Ayudante al que llaman los familiares | Dispositivo, ubicación, número de serie, alimentación, funciona-sin-HA, interruptores puenteados, fecha de compra, garantía, enlace |
+| Carpeta de emergencia | Ayudante al que llaman los familiares | Dispositivo, ubicación, número de serie, alimentación, funciona-sin-HA, interruptores puenteados, fecha de compra, garantía, enlace, instalación fija (desde 3.2.0) |
 
 En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, unas diez páginas para 300 dispositivos. Las páginas de detalle por dispositivo aparecen con **Todos los campos** (también en *Plantillas*) o si compone los campos a mano. Desde la 3.1.0 la app guarda su selección de campos en el servidor, por lo que también vale en el móvil o tras borrar los datos del navegador.
 
@@ -421,11 +452,48 @@ En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, 
 - **Vista previa de foto**: si un dispositivo tiene foto, la lista la muestra como miniatura (desde la 3.1.0).
 - Los **gráficos de anillo** y las **listas Top 10** del panel se pueden pulsar: un clic en la barra de un fabricante aplica un filtro por fabricante y salta a la lista de dispositivos.
 - Los **chips de filtro** sobre la lista (p. ej. «Por Fabricante (Top 10): BOSCH ×») muestran el filtro activo; la X lo quita.
-- **Orden**: desplegable a la derecha. Opciones: Editados recientemente (por defecto), Nombre A→Z/Z→A, Tipo, Fabricante, Ubicación, Número de inventario (desde 3.2.0; «0002» antes de «0010», dispositivos sin número al final), Garantía pronto a vencer (vencimiento más próximo primero). La selección se mantiene durante la sesión.
+- **Orden**: desplegable a la derecha. Opciones: Editados recientemente (por defecto), Nombre A→Z/Z→A, Tipo, Fabricante, Ubicación, Número de inventario (desde 3.2.0; «0002» antes de «0010», dispositivos sin número al final), Garantía pronto a vencer (vencimiento más próximo primero). La selección se mantiene durante la sesión. Con **Ubicación (agrupado)**, la lista muestra desde la 3.2.0 encabezados por estancia con el número de dispositivos; los que no tienen estancia aparecen al final en «Sin estancia».
 - **Interruptor «Solo principales»**: oculta los hijos (consulte el capítulo Multicanal).
-- **Edición en lote** (Pro): con **Seleccionar** sobre la lista, marque varios dispositivos y cambie juntos el tipo o la integración, o bórrelos. Sin Pro, el botón aparece atenuado y lleva el añadido «(Pro)».
+- **Edición en lote** (Pro): con **Seleccionar** sobre la lista marque varios dispositivos y elija *Cambiar tipo*, *Cambiar integración* o, desde la 3.2.0, **Marcar**: marcar como revisado o sin revisar, poner o quitar el seguimiento, fijar «Instalación fija» en sí, no o desconocido. **Eliminar** mueve la selección a la papelera. Sin Pro el botón aparece en gris con el añadido «(Pro)». Corregido en 3.2.0: los cambios de tipo e integración hechos en lote llegan ahora al servidor (vea «Tras la actualización a 3.2.0»).
+- **Estado de revisión** (desde 3.2.0): el desplegable *Revisión: todos* sobre la lista muestra solo *Sin revisar*, *Revisados* o *En seguimiento* (vea el capítulo «Estado de revisión»).
+- **Instalación fija** (desde 3.2.0, Pro): el desplegable *Instalación fija: todos* contiguo filtra por sí, no o desconocido.
+- **Restablecer filtros**, bajo una lista vacía, quita todos los filtros a la vez.
 
 ![Lista de dispositivos ordenada por número de inventario (interfaz en alemán)](screenshots/de_geraete.png)
+
+![Lista agrupada por ubicación, con marcas de revisado y de seguimiento (interfaz en alemán)](screenshots/de_geraete_raum.png)
+
+---
+
+## Estado de revisión: revisado, en seguimiento, datos que faltan
+
+*Nuevo en 3.2.0.* Tras una importación, la lista tiene enseguida de 200 a 400 dispositivos. El estado de revisión muestra hasta dónde ha llegado y qué falta todavía. Las marcas y los filtros son gratuitos; los tres datos de traspaso solo cuentan con Pro, porque solo se pueden introducir con Pro.
+
+### Revisado y «En seguimiento»
+
+- **Revisado:** el círculo de la esquina inferior izquierda de cada tarjeta marca el dispositivo (marca verde); un segundo clic la quita. En la página de detalle el mismo interruptor aparece como **Revisado** o **Sin revisar** bajo el nombre. Revisado significa: este dispositivo está repasado, tal como está.
+- **En seguimiento:** el interruptor **Mantener en seguimiento** contiguo marca los dispositivos que quiere vigilar: garantía a punto de vencer, pila floja, falta el justificante. En la lista el dispositivo lleva entonces un triángulo de aviso amarillo tras el nombre.
+- Desde la 3.2.0 ambas marcas se **guardan en el servidor** y son iguales en todos los dispositivos y navegadores. Hasta la 3.1.1 la marca solo existía en el navegador correspondiente; la app transfiere las marcas existentes una vez al abrirla (vea «Tras la actualización a 3.2.0»).
+- Las marcas no aparecen en el historial de cambios: son notas de trabajo, no datos del dispositivo.
+- Para muchos dispositivos a la vez: **Seleccionar** → **Marcar** (Pro).
+
+### Resumen en el panel
+
+La sección **Estado de revisión** del panel muestra:
+
+- el progreso («25 de 46 dispositivos revisados») con una barra,
+- los botones **Sin revisar: N** y **En seguimiento: N**: un clic abre la lista con exactamente esos dispositivos,
+- debajo, los **datos que faltan**: estancia, fabricante, modelo, número de serie, fecha de compra y, con Pro, «¿Funciona sin HA?», «¿Instalación fija?» y «¿Interruptor puenteado?» (este último solo en Interruptor, Bombilla, Actuador/Relé y Interruptor/Pulsador). Un clic en una fila filtra la lista por los dispositivos a los que les falta ese dato; el filtro aparece como etiqueta «Falta: …» sobre la lista.
+
+Solo se cuentan los dispositivos **sin revisar**. Si marca un dispositivo aunque le falte el número de serie, ha decidido que está bien así: deja de aparecer en el resumen.
+
+![Estado de revisión en el panel (interfaz en alemán)](screenshots/de_pflegestand.png)
+
+### Aviso en la página de detalle
+
+Mientras un dispositivo no esté revisado, su página de detalle muestra un recuadro discontinuo **«Pendiente: …»** con los datos que faltan. Complételos con **Editar**, o marque el dispositivo como revisado y el aviso desaparece.
+
+**Procedimiento habitual tras una importación:** ponga la lista en *Sin revisar*, ordene por *Ubicación (agrupado)* y recórrala estancia por estancia: completar datos, marcar, poner en seguimiento lo dudoso.
 
 ---
 
@@ -474,6 +542,10 @@ Error hasta la v2.5.3 (fpdf2 + cabecera personalizada + salto de página de mult
 ### «¿Dónde se guarda la clave de licencia? ¿Qué ocurre al actualizar el complemento?»
 
 La licencia se guarda en la carpeta de datos del complemento como `license.json` (gestionada por HA). Las actualizaciones del complemento la conservan. Reinstalar = hay que volver a introducirla.
+
+### «A otros usuarios no les aparece la Gestión de Dispositivos en la barra lateral.»
+
+Home Assistant solo muestra los complementos en la barra lateral a los usuarios con derechos de administrador; es el valor predeterminado de Home Assistant para los complementos (`panel_admin`), no un ajuste de la Gestión de Dispositivos. Los usuarios sin derechos de administrador no ven la entrada. Si quiere compartir la lista sin convertir a alguien en administrador, use la exportación PDF/Excel (Pro) o la exportación JSON.
 
 ### «¿Qué idiomas?»
 
@@ -531,7 +603,7 @@ Error hasta la v2.5.2: la importación duraba más que el tiempo de espera HTTP 
 
 **Dónde están los datos:** todos los datos de dispositivos, fotos, fotos de instalación y documentos permanecen en su instalación de Home Assistant (directorio de datos del complemento). Para el modo sin conexión, el navegador de cada dispositivo con el que abra la app guarda además los datos de dispositivos y la foto del dispositivo. Las fotos de instalación y los documentos solo están en el servidor, no en el navegador. La app no contiene seguimiento ni herramientas de análisis.
 
-**Qué envía el complemento al exterior:** solo la clave de licencia junto con el identificador de instalación al proveedor de pagos Lemon Squeezy, al activarla y para la comprobación ocasional. Los datos de dispositivos solo salen de su instalación si usted mismo exporta, envía un informe de diagnóstico o publica dispositivos por MQTT en su propio broker.
+**Qué envía el complemento al exterior:** desde la 3.2.0 el complemento comprueba la clave de licencia por sí mismo. Al activar y desactivar envía una suma de comprobación de la clave (no la clave) y un identificador de instalación aleatorio a nuestro servicio de licencias (`geraeteverwaltung-lizenz.pages.dev`, alojado en Cloudflare) para poder contar las tres instalaciones por clave. Solo las claves compradas en Lemon Squeezy antes de la 3.2.0 que el complemento aún no conoce se siguen consultando allí, como máximo hasta que Lemon Squeezy cese su actividad el 31.03.2027. Los datos de dispositivos solo salen de su instalación si usted mismo exporta, envía un informe de diagnóstico o publica dispositivos por MQTT en su propio broker.
 
 **Garantía:** el software se proporciona sin garantía; rigen las condiciones de licencia del repositorio de GitHub.
 

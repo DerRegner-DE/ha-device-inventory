@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "preact/hooks";
 import { getPendingCount, syncPendingQueue, syncFromServer } from "../api/client";
+import { pushLocalReviewedOnce } from "../utils/care";
 
 export function useOnline() {
   const [online, setOnline] = useState(navigator.onLine);
@@ -13,6 +14,9 @@ export function useOnline() {
   const fullSync = useCallback(async () => {
     // First push pending local changes
     await syncPendingQueue();
+    // v3.2.0: einmalig die bisher nur lokal gespeicherten Geprueft-Haekchen
+    // nachreichen, bevor der Abgleich sie ueberschreiben kann.
+    await pushLocalReviewedOnce();
     // Then pull from server
     await syncFromServer();
     // Update pending count

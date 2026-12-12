@@ -30,6 +30,7 @@ FILLABLE_FIELDS = (
     "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
     # v3.2.0 (Forum #93): nur uebernommen, wenn das Ziel keine eigene hat.
     "inventarnummer", "sachgesamtheit",
+    "fest_verbaut",
 )
 
 _HEX = re.compile(r"[^0-9a-f]")

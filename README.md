@@ -30,6 +30,8 @@
 
 ## What's new
 
+**v3.2** — Tidying up after the import, and a license that no longer depends on a payment provider. A further import no longer brings back devices you removed: a preview lists what is new, you uncheck what you don't want, and *Excluded from import* shows what stays out. The new **review status** shows how far you are with 200–400 imported devices — tick devices off as reviewed, keep some in focus, and see on the dashboard which details are still missing. *Permanently installed?* joins the handover fields (prefilled for sockets, wall switches, actuators and shutters), the device list groups by room, and you can enter your own **inventory numbers** with leading zeros. Bulk editing now actually reaches the server, and the license is verified offline — existing keys keep working after Lemon Squeezy shuts down.
+
 **v3.1** (October 2026) — Duplicates and a smarter import. Since HA 2026.8, Home Assistant often creates several entries for one device — a Shelly via its own integration and again via the FRITZ!Box. The import now merges these twins automatically, *Settings → Possible duplicates* lists the ones already imported, and *Merge with another device …* on the detail page handles the rest by hand. The auto-categorisation was reworked from the ground up: HA device classes never actually reached it before, so smoke detectors, plugs and TVs are now recognised properly, and routers (FRITZ!Box/UPnP) are no longer treated as parent devices. A new per-device field *Wall switch bridged?* and a new export template **Emergency folder** cover the fuse-box binder; exports can be sorted by floor › location › name and carry images in the PDF. The import now brings serial number, MAC address and power source along, and the device list shows a photo thumbnail. Devices published via MQTT get a *Visit* link on their HA device page that opens them directly in the app (needs MQTT; a dedicated HA user for the Mosquitto broker is only needed if the Supervisor does not supply the MQTT credentials — see the manual). *Import Excel* reads the add-on's own Excel export back in, matching columns by their heading, and either adds the devices or replaces the existing ones (snapshot first). Without a Pro license the Pro features are now actually locked — languages other than English, HA import and recategorization, Excel import/export and PDF export, camera, scanner and device photo, installation photos and documents, the handover fields, bulk edit and switching MQTT on — while existing photos, documents and entries stay visible and MQTT can still be switched off and cleaned up. Deleted devices now stay in the trash for 30 days and are then removed automatically (a snapshot is taken first); *Empty trash* clears it by hand, and *Create snapshot now* under *Settings → Database snapshots* takes a snapshot on demand.
 
 **v3.0** (September 2026) — Handover documentation. Three new per-device fields answer the question "what happens to this house when someone else takes over": *Works without Home Assistant?* (yes / no / unknown), a free-text note on how to operate it without HA, and an external link into another system — the invoice in Paperless-ngx, the manufacturer's manual page. A new export template **Removal/electrician** produces the list you hand to a tradesperson: location, wiring, power source, works-without-HA — deliberately without serial numbers or purchase data. All three export templates were re-cut to carry only what their reader actually needs.
@@ -74,6 +76,7 @@ Most smart home users have dozens or even hundreds of devices spread across thei
 - **Rental property management** -- Document equipment in rental units separately from your own home. Know exactly what belongs where when tenants move in or out.
 - **Handover and estate planning** -- Print the inventory with your own notes and leave it for whoever takes the system over: family, an electrician, a buyer. Each device records whether its basic function survives without Home Assistant, and the "Removal/electrician" export preset produces exactly that sheet -- location, network, power, and what stops working when the box comes off the wall.
 - **Tax documentation** -- Track business equipment with purchase dates and costs for tax reporting.
+- **House installations without Home Assistant** -- PV system, battery storage, heat pump, wallbox, router: create them by hand with your own categories and keep warranty, maintenance contract and paperwork location in one place. Works in the free version, no HA import needed.
 - **Quick setup with HA import** -- Instead of manually entering 200+ devices, import your entire Home Assistant device registry with one click. Device types, manufacturers, and models are detected automatically.
 - **Multi-device access** -- View and edit your inventory from your phone, tablet, or desktop. Changes sync automatically within 30 seconds.
 - **Offline capable** -- Works without internet. Add devices in the basement with no Wi-Fi signal, and everything syncs when you are back online.
@@ -110,6 +113,10 @@ Most smart home users have dozens or even hundreds of devices spread across thei
 | Trash with automatic cleanup after 30 days | Yes | Yes |
 | Database snapshots (automatic and by hand) | Yes | Yes |
 | "Wall switch bridged?" per device | -- | **Yes** |
+| "Permanently installed?" per device, with filter and export column | -- | **Yes** |
+| Follow-up import with preview and "Excluded from import" list | -- | **Yes** |
+| Review status: "reviewed" and "in focus" markers, filters, overview of missing details | Yes | Yes |
+| Device list grouped by room | Yes | Yes |
 | Export template Emergency folder, sort by floor/location, images in PDF | -- | **Yes** |
 | "Visit" link from the HA device page back into the app (via MQTT) | -- | **Yes** |
 
@@ -236,6 +243,7 @@ Die meisten Smart-Home-Nutzer haben Dutzende oder sogar Hunderte von Geräten im
 - **Mietobjektverwaltung** -- Geräte in Mietwohnungen getrennt vom eigenen Zuhause dokumentieren. Immer wissen, was wo gehört.
 - **Übergabe und Nachlass** -- Die Geräteliste mit eigenen Notizen ausdrucken und dem hinterlassen, der die Anlage später übernimmt: Angehörige, Elektriker, Käufer. Pro Gerät lässt sich festhalten, ob die Grundfunktion auch ohne Home Assistant erhalten bleibt; das Export-Preset „Rückbau/Elektriker" erzeugt genau dieses Blatt -- Standort, Netzwerk, Stromversorgung und was ausfällt, wenn das Gerät von der Wand kommt.
 - **Steuerliche Erfassung** -- Betriebliche Geräte mit Kaufdatum und Kosten für die Steuererklärung erfassen.
+- **Hausanlagen ohne Home Assistant** -- PV-Anlage, Batteriespeicher, Wärmepumpe, Wallbox, Router: von Hand mit eigenen Kategorien anlegen und Garantie, Wartungsvertrag und Ablageort der Unterlagen an einer Stelle führen. Geht in der kostenlosen Version, ganz ohne HA-Import.
 - **Schnell-Setup per HA-Import** -- Statt 200+ Geräte manuell einzutragen, das gesamte Home-Assistant-Geräteregister per Klick importieren. Typen, Hersteller und Modelle werden automatisch erkannt.
 - **Mehrgerätezugriff** -- Inventar vom Handy, Tablet oder Desktop abrufen und bearbeiten. Änderungen werden innerhalb von 30 Sekunden synchronisiert.
 - **Offline-fähig** -- Funktioniert ohne Internet. Geräte im Keller ohne WLAN-Signal erfassen, Sync erfolgt automatisch wenn die Verbindung wiederhergestellt ist.
@@ -272,6 +280,10 @@ Die meisten Smart-Home-Nutzer haben Dutzende oder sogar Hunderte von Geräten im
 | Papierkorb mit automatischem Leeren nach 30 Tagen | Ja | Ja |
 | Datenbank-Schnappschüsse (automatisch und von Hand) | Ja | Ja |
 | „Wandschalter überbrückt?" pro Gerät | -- | **Ja** |
+| „Fest verbaut?" pro Gerät, mit Filter und Exportspalte | -- | **Ja** |
+| Folge-Import mit Vorschau und Liste „Vom Import ausgeschlossen" | -- | **Ja** |
+| Pflegestand: Marker „geprüft" und „im Fokus", Filter, Übersicht fehlender Angaben | Ja | Ja |
+| Geräteliste nach Raum gruppiert | Ja | Ja |
 | Export-Vorlage Notfallmappe, Sortierung nach Etage/Standort, Bilder im PDF | -- | **Ja** |
 | „Besuchen"-Link von der HA-Geräteseite zurück in die App (über MQTT) | -- | **Ja** |
 
@@ -397,6 +409,7 @@ La plupart des utilisateurs de maison connectée possèdent des dizaines, voire 
 - **Vue de maintenance** -- Versions firmware, adresses IP, adresses MAC, types réseau et intégrations en un coup d'œil. Fini les recherches dans les pages d'administration du routeur.
 - **Gestion locative** -- Documentez les équipements des locations séparément de votre domicile. Sachez exactement ce qui appartient à quoi lors des entrées et sorties de locataires.
 - **Documentation fiscale** -- Suivez les équipements professionnels avec dates d'achat et coûts pour la déclaration d'impôts.
+- **Installations de la maison sans Home Assistant** -- photovoltaïque, batterie de stockage, pompe à chaleur, borne de recharge, routeur : créez-les à la main avec vos propres catégories et regroupez garantie, contrat d'entretien et emplacement des documents. Fonctionne dans la version gratuite, sans import HA.
 - **Configuration rapide via import HA** -- Importez tout votre registre d'appareils Home Assistant en un clic. Types, fabricants et modèles sont détectés automatiquement.
 - **Accès multi-appareils** -- Consultez et modifiez votre inventaire depuis votre téléphone, tablette ou bureau. Les modifications se synchronisent en 30 secondes.
 - **Hors ligne** -- Fonctionne sans internet. Ajoutez des appareils dans la cave sans signal Wi-Fi, tout se synchronise automatiquement à la reconnexion.
@@ -433,6 +446,10 @@ La plupart des utilisateurs de maison connectée possèdent des dizaines, voire 
 | Corbeille avec vidage automatique après 30 jours | Oui | Oui |
 | Instantanés de la base de données (automatiques et manuels) | Oui | Oui |
 | « Interrupteur mural ponté ? » par appareil | -- | **Oui** |
+| « Installation fixe ? » par appareil, avec filtre et colonne d'export | -- | **Oui** |
+| Import de suivi avec aperçu et liste « Exclus de l'import » | -- | **Oui** |
+| État de suivi : marqueurs « vérifié » et « à surveiller », filtres, aperçu des informations manquantes | Oui | Oui |
+| Liste des appareils regroupée par pièce | Oui | Oui |
 | Modèle d'export Dossier d’urgence, tri par étage/emplacement, images dans le PDF | -- | **Oui** |
 | Lien depuis la page appareil de HA vers l'application (via MQTT) | -- | **Oui** |
 
@@ -558,6 +575,7 @@ La mayoría de los usuarios de hogares inteligentes tienen docenas o incluso cie
 - **Vista de mantenimiento** -- Versiones de firmware, direcciones IP, MAC, tipos de red e integraciones de un vistazo. Sin más búsquedas en páginas de administración del router.
 - **Gestión de alquileres** -- Documenta los equipos de propiedades de alquiler por separado. Sabe exactamente qué pertenece a dónde en entradas y salidas de inquilinos.
 - **Documentación fiscal** -- Registra equipos de negocio con fechas de compra y costes para la declaración de impuestos.
+- **Instalaciones de la casa sin Home Assistant** -- fotovoltaica, batería, bomba de calor, cargador de coche, router: créelas a mano con categorías propias y reúna garantía, contrato de mantenimiento y ubicación de la documentación. Funciona en la versión gratuita, sin importar de HA.
 - **Configuración rápida con importación HA** -- Importa todo tu registro de dispositivos de Home Assistant con un clic. Tipos, fabricantes y modelos se detectan automáticamente.
 - **Acceso multidispositivo** -- Consulta y edita tu inventario desde el móvil, tableta o escritorio. Los cambios se sincronizan en 30 segundos.
 - **Sin conexión** -- Funciona sin internet. Añade dispositivos en cualquier lugar y se sincronizan automáticamente al reconectarse.
@@ -594,6 +612,10 @@ La mayoría de los usuarios de hogares inteligentes tienen docenas o incluso cie
 | Papelera con vaciado automático a los 30 días | Sí | Sí |
 | Instantáneas de la base de datos (automáticas y manuales) | Sí | Sí |
 | «¿Interruptor de pared puenteado?» por dispositivo | -- | **Sí** |
+| «¿Instalación fija?» por dispositivo, con filtro y columna de exportación | -- | **Sí** |
+| Importación de seguimiento con vista previa y lista «Excluidos de la importación» | -- | **Sí** |
+| Estado de revisión: marcas «revisado» y «en seguimiento», filtros, resumen de datos que faltan | Sí | Sí |
+| Lista de dispositivos agrupada por estancia | Sí | Sí |
 | Plantilla de exportación Carpeta de emergencia, orden por planta/ubicación, imágenes en el PDF | -- | **Sí** |
 | Enlace desde la página del dispositivo en HA de vuelta a la app (vía MQTT) | -- | **Sí** |
 
@@ -719,6 +741,7 @@ Cada dispositivo también puede registrar:
 - **Обзор обслуживания** -- Версии прошивок, IP-адреса, MAC-адреса, типы сетей и интеграции -- всё с первого взгляда. Больше не нужно искать в настройках роутера.
 - **Управление арендой** -- Документируйте оборудование арендуемого жилья отдельно от своего дома. Всегда знайте, что где находится при заселении и выселении жильцов.
 - **Налоговая документация** -- Учёт рабочего оборудования с датами покупки и стоимостью для налоговой декларации.
+- **Домашние системы без Home Assistant** -- солнечная станция, накопитель, тепловой насос, зарядная станция, маршрутизатор: создайте их вручную со своими категориями и храните в одном месте гарантию, договор обслуживания и место хранения документов. Работает в бесплатной версии, без импорта из HA.
 - **Быстрая настройка через импорт HA** -- Импортируйте весь реестр устройств Home Assistant одним нажатием. Типы, производители и модели определяются автоматически.
 - **Доступ с нескольких устройств** -- Просматривайте и редактируйте инвентарь с телефона, планшета или ПК. Изменения синхронизируются в течение 30 секунд.
 - **Работа офлайн** -- Работает без интернета. Добавляйте устройства где угодно, синхронизация произойдёт автоматически при восстановлении соединения.
@@ -755,6 +778,10 @@ Cada dispositivo también puede registrar:
 | Корзина с автоматической очисткой через 30 дней | Да | Да |
 | Снимки базы данных (автоматически и вручную) | Да | Да |
 | «Настенный выключатель перемкнут?» для каждого устройства | -- | **Да** |
+| «Стационарный монтаж?» для каждого устройства, с фильтром и столбцом экспорта | -- | **Да** |
+| Повторный импорт с предпросмотром и списком «Исключены из импорта» | -- | **Да** |
+| Состояние проверки: отметки «проверено» и «в фокусе», фильтры, обзор недостающих данных | Да | Да |
+| Список устройств по комнатам | Да | Да |
 | Шаблон экспорта Аварийная папка, сортировка по этажу/месту, изображения в PDF | -- | **Да** |
 | Ссылка со страницы устройства в HA обратно в приложение (через MQTT) | -- | **Да** |
 
@@ -872,6 +899,10 @@ Cada dispositivo también puede registrar:
 | Neues Gerät | Gerät bearbeiten (Inventarnummer, Sachgesamtheit) | Gerätedetails mit Übergabe-Angaben |
 |:---------:|:----------:|:------------:|
 | ![Form](docs/screenshots/de_formular.png) | ![Edit](docs/screenshots/de_formular_ausgefuellt.png) | ![Detail](docs/screenshots/de_detail.png) |
+
+| Pflegestand auf der Startseite | Geräteliste nach Raum gruppiert | Import-Vorschau |
+|:---------:|:----------:|:------------:|
+| ![Pflegestand](docs/screenshots/de_pflegestand.png) | ![Räume](docs/screenshots/de_geraete_raum.png) | ![Import](docs/screenshots/de_import_vorschau.png) |
 
 | PDF / Excel-Export |
 |:---------:|

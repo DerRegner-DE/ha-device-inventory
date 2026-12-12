@@ -37,7 +37,9 @@ CREATE TABLE IF NOT EXISTS devices (
     schalter_gebrueckt_hinweis TEXT,
     inventarnummer TEXT,
     sachgesamtheit TEXT,
+    fest_verbaut TEXT,
     reviewed INTEGER NOT NULL DEFAULT 0,
+    focus INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
     deleted_at TEXT,
@@ -279,11 +281,19 @@ def _migrate_db(conn: sqlite3.Connection) -> None:
     # fuehrende Nullen wie "0001" erhalten bleiben) und die Ausnahme
     # "Sachgesamtheit" ('yes' | 'no' | NULL): Geraete, die zusammen ein
     # Inventargut bilden, duerfen dieselbe Nummer tragen.
+    # v3.2.0 (Roadmap Nr. 26): fest_verbaut - 'yes' | 'no' | NULL. Steckdose,
+    # Lichtschalter, UP-Aktor bleiben beim Auszug im Haus und brauchen beim
+    # Rueckbau einen Elektriker; ein Zwischenstecker nicht.
     for col in ("external_url", "ohne_ha", "ohne_ha_hinweis",
                 "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
-                "inventarnummer", "sachgesamtheit"):
+                "inventarnummer", "sachgesamtheit", "fest_verbaut"):
         if col not in cols:
             conn.execute(f"ALTER TABLE devices ADD COLUMN {col} TEXT")
+
+    # v3.2.0 (Roadmap Nr. 9): Marker "im Fokus behalten" neben dem
+    # Geprueft-Haekchen (``reviewed``, seit v2.1.0 in der Tabelle).
+    if "focus" not in cols:
+        conn.execute("ALTER TABLE devices ADD COLUMN focus INTEGER NOT NULL DEFAULT 0")
 
     # v3.1.0 (Roadmap Nr. 12/15): weitere HA-Geraete-IDs desselben physischen
     # Geraets. Seit HA 2026.8 legt z. B. die FRITZ!Box-Integration fuer einen

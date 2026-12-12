@@ -494,7 +494,7 @@ async def _load_recategorize_context(uuids: Optional[list[str]]):
     bridge_networks = build_mqtt_bridge_networks(ha_devices)
 
     query = (
-        "SELECT uuid, ha_device_id, typ, netzwerk, stromversorgung, bezeichnung, hersteller, modell "
+        "SELECT uuid, ha_device_id, typ, netzwerk, stromversorgung, fest_verbaut, bezeichnung, hersteller, modell "
         "FROM devices WHERE ha_device_id IS NOT NULL AND deleted_at IS NULL"
     )
     params: list = []
@@ -544,6 +544,20 @@ def _classify_power(row: dict, ha_device_map: dict, entity_map: dict,
     return _guess_power_source(entity_map.get(row["ha_device_id"], []), integration_domain)
 
 
+def _classify_fest_verbaut(row: dict, new_type: Optional[str], new_power: Optional[str]) -> Optional[str]:
+    """Roadmap Nr. 26: "fest verbaut" fuer Bestandsgeraete vorbelegen.
+
+    Nur wenn das Feld leer ist (eine Angabe von Hand gilt immer) und nur mit
+    "yes". Massgeblich sind der Typ und die Stromversorgung, wie sie NACH dem
+    Zuordnen dastehen.
+    """
+    from app.services.ha_import import guess_fest_verbaut
+
+    if row.get("fest_verbaut"):
+        return None
+    return guess_fest_verbaut(new_type or row.get("typ"), new_power or row.get("stromversorgung"))
+
+
 def _classify_row(row: dict, ha_device_map: dict, entity_map: dict,
                   config_entry_domains: dict) -> tuple[Optional[str], str] | None:
     """Evaluate a single inventory row. Returns ``(new_type, evidence)`` or
@@ -587,7 +601,8 @@ async def recategorize_preview(body: Optional[RecategorizeBody] = None):
         # Bestandsinstallationen nicht zu reparieren.
         network_changed = bool(new_network) and new_network != row.get("netzwerk")
         new_power = _classify_power(row, ha_device_map, entity_map, config_entry_domains)
-        if type_changed or network_changed or new_power:
+        new_fest = _classify_fest_verbaut(row, new_type, new_power)
+        if type_changed or network_changed or new_power or new_fest:
             changes.append({
                 "uuid": row["uuid"],
                 "bezeichnung": row["bezeichnung"],
@@ -598,6 +613,7 @@ async def recategorize_preview(body: Optional[RecategorizeBody] = None):
                 "old_network": row.get("netzwerk"),
                 "new_network": new_network if network_changed else None,
                 "new_power": new_power,
+                "new_fest_verbaut": new_fest,
                 "evidence": evidence,
             })
         else:
@@ -660,6 +676,9 @@ async def recategorize_apply(body: RecategorizeApplyBody):
             new_power = _classify_power(row, ha_device_map, entity_map, config_entry_domains)
             if new_power:
                 felder["stromversorgung"] = new_power
+            new_fest = _classify_fest_verbaut(row, new_type, new_power)
+            if new_fest:
+                felder["fest_verbaut"] = new_fest
             if not felder:
                 continue  # nothing to do
             from app.services.history import log_changes  # local import, avoid startup-time coupling
@@ -722,6 +741,9 @@ async def recategorize_ha_devices(body: Optional[RecategorizeBody] = None):
             new_power = _classify_power(row, ha_device_map, entity_map, config_entry_domains)
             if new_power:
                 felder["stromversorgung"] = new_power
+            new_fest = _classify_fest_verbaut(row, new_type, new_power)
+            if new_fest:
+                felder["fest_verbaut"] = new_fest
             if felder:
                 from app.services.history import log_changes
                 sets = ", ".join(f"{k} = ?" for k in felder)
@@ -745,6 +767,7 @@ async def recategorize_ha_devices(body: Optional[RecategorizeBody] = None):
                         "old_network": row.get("netzwerk"),
                         "new_network": felder.get("netzwerk"),
                         "new_power": felder.get("stromversorgung"),
+                        "new_fest_verbaut": felder.get("fest_verbaut"),
                         "evidence": evidence,
                     })
             else:

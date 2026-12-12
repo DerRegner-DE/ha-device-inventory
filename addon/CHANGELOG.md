@@ -35,6 +35,42 @@ Wer seine Geraete schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inven
 - Ist eine Nummer trotzdem doppelt vergeben (Excel-Import, Wiederherstellen aus dem Papierkorb), zeigt die Detailseite einen Hinweis. Der Import aus Home Assistant ueberschreibt die Nummer nie.
 - Pro-Funktion. Ohne Lizenz bleibt es bei der laufenden Nummerierung; bereits eingetragene Nummern bleiben sichtbar, lassen sich aber nicht aendern, und die Sortierung nach Inventarnummer steht nicht zur Verfuegung.
 
+### Neu: Pflegestand — geprueft, im Fokus, fehlende Angaben
+
+Nach einem Import stehen schnell 200 bis 400 Geraete in der Liste. Der Pflegestand zeigt, wie weit Sie mit dem Durchsehen sind:
+
+- **Geprueft-Haekchen am Server.** Das gruene Haekchen an der Geraetekarte gab es schon, es stand aber nur im jeweiligen Browser. Ab 3.2.0 ist es auf dem Server gespeichert und gilt auf jedem Geraet. Vorhandene Haekchen uebernimmt die App beim ersten Oeffnen einmalig — dazu die App einmal in jedem Browser oeffnen, in dem Sie bisher abgehakt haben.
+- **Im Fokus behalten.** Neuer Marker auf der Detailseite fuer Geraete, die Sie im Auge behalten wollen. In der Liste traegt das Geraet dann ein gelbes Warndreieck.
+- **Filter** ueber der Geraeteliste: ungeprueft, geprueft, im Fokus.
+- **Uebersicht auf der Startseite:** Fortschritt („25 von 46 Geraeten geprueft") und die fehlenden Angaben je Feld — Raum, Hersteller, Modell, Seriennummer, Anschaffungsdatum, mit Pro auch die Uebergabe-Angaben. Ein Klick auf eine Zeile zeigt die betroffenen Geraete. Gezaehlt werden nur ungepruefte Geraete.
+- **Hinweis auf der Detailseite:** „Noch offen: …" nennt, was dem Geraet fehlt, solange es nicht abgehakt ist.
+- **Sammelbearbeitung** (Pro): neuer Knopf *Markieren* setzt geprueft, Fokus und „Fest verbaut" fuer die Auswahl.
+
+Marker, Filter und Uebersicht sind kostenlos.
+
+### Neu: „Fest verbaut?" und Geraeteliste nach Raum
+
+- Neues Uebergabe-Feld **„Fest verbaut?"** (ja / nein / unbekannt, Pro): Sitzt das Geraet fest in Wand, Dose oder Verteilung, bleibt es beim Auszug im Haus, und der Ausbau ist Elektrikerarbeit.
+- Der Import aus Home Assistant belegt das Feld vor: Steckdose, Lichtschalter, Aktor/Relais und Rollladen bekommen „ja", sofern sie nicht mit Batterie oder Akku laufen. Nur leere Felder, nie „nein". Fuer vorhandene Geraete traegt *Geraete neu kategorisieren → Vorschau & gezielt zuordnen* die Vorbelegung nach. Die Vorbelegung ist ein Vorschlag — bei Zwischensteckern bitte auf „nein" stellen.
+- Filter *Fest verbaut: ja / nein / unbekannt* ueber der Geraeteliste, Anzeige auf der Detailseite, Aenderungshistorie, Excel-Import.
+- Die Export-Vorlagen *Rueckbau/Elektriker* und *Notfallmappe* enthalten die Spalte „Fest verbaut". Wer eine der Vorlagen schon gewaehlt hatte, klickt sie im Export-Dialog einmal neu an.
+- **Geraeteliste nach Raum:** Die Sortierung *Standort (gruppiert)* zeigt Raum-Ueberschriften mit der Zahl der Geraete; Geraete ohne Raum stehen am Ende.
+
+### Neu im Handbuch: Hausanlagen ohne Home Assistant
+
+Neues Kapitel fuer alles, was im Haus dokumentiert gehoert, aber nicht an Home Assistant haengt: PV-Anlage, Batteriespeicher, Waermepumpe, Wallbox, Router. Schritt fuer Schritt mit eigenen Kategorien, von Hand angelegten Geraeten und den Uebergabe-Angaben — geht auch in der kostenlosen Version. Dazu in den Haeufigen Fragen: Die Geraeteverwaltung erscheint in der Seitenleiste nur bei Benutzern mit Administratorrechten (Voreinstellung von Home Assistant fuer Add-ons).
+
+### Verbessert: Export
+
+- Im PDF brechen Spaltenkoepfe aus zwei Woertern auf zwei Zeilen um („Schalter gebrueckt", „Ohne HA nutzbar", „Fest verbaut"), statt abgeschnitten zu werden.
+- Der Export-Dialog hebt die gewaehlte Vorlage hervor.
+
+### Behoben: Sammelbearbeitung kam nicht am Server an
+
+Wer in der Geraeteliste ueber *Auswaehlen* den Typ oder die Integration mehrerer Geraete aenderte, sah die Aenderung in der Liste — der Server hat sie aber nie erhalten. PDF- und Excel-Export, andere Browser und die Angaben in Home Assistant zeigten weiter den alten Stand. Die Sammelbearbeitung speichert jetzt auf dem Server; lehnt der Server ab, bleibt die Liste unveraendert und zeigt eine Meldung.
+
+Fuer aeltere Faelle: *Einstellungen → Cache leeren* zeigt, was der Server hat. Die Sammelbearbeitung dann bei Bedarf wiederholen.
+
 ### Behoben: Sortierung der Geraeteliste hinkte einen Schritt hinterher
 
 Beim Umschalten der Sortierung zeigte die Geraeteliste oft noch die vorherige Reihenfolge; erst ein Neuladen half. Die Liste sortiert jetzt sofort richtig.

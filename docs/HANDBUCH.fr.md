@@ -13,18 +13,20 @@ Ce manuel décrit l'installation et l'utilisation de la Gestion des Appareils et
 3. [Free et Pro](#free-et-pro)
 4. [Démarrage rapide en 5 étapes](#démarrage-rapide-en-5-étapes)
 5. [Enregistrer des appareils](#enregistrer-des-appareils)
-6. [Import depuis Home Assistant](#import-depuis-home-assistant)
-7. [Intégration Home Assistant (MQTT-Discovery)](#intégration-home-assistant-mqtt-discovery)
-8. [Appareils multicanaux (parent-enfant)](#appareils-multicanaux-parent-enfant)
-9. [Fusionner les appareils en double](#fusionner-les-appareils-en-double)
-10. [Documentation d'assurance & succession — les workflows types](#documentation-dassurance--succession--les-workflows-types)
-11. [Importer Excel](#importer-excel)
-12. [Filtres, recherche et tri](#filtres-recherche-et-tri)
-13. [Corbeille & instantanés de la base de données](#corbeille--instantanés-de-la-base-de-données)
-14. [Questions fréquentes (FAQ)](#questions-fréquentes-faq)
-15. [Résolution des problèmes](#résolution-des-problèmes)
-16. [Protection des données et mentions légales](#protection-des-données-et-mentions-légales)
-17. [Support et contact](#support-et-contact)
+6. [Documenter les installations de la maison sans Home Assistant](#documenter-les-installations-de-la-maison-sans-home-assistant)
+7. [Import depuis Home Assistant](#import-depuis-home-assistant)
+8. [Intégration Home Assistant (MQTT-Discovery)](#intégration-home-assistant-mqtt-discovery)
+9. [Appareils multicanaux (parent-enfant)](#appareils-multicanaux-parent-enfant)
+10. [Fusionner les appareils en double](#fusionner-les-appareils-en-double)
+11. [Documentation d'assurance & succession — les workflows types](#documentation-dassurance--succession--les-workflows-types)
+12. [Importer Excel](#importer-excel)
+13. [Filtres, recherche et tri](#filtres-recherche-et-tri)
+14. [État de suivi : vérifié, à surveiller, informations manquantes](#état-de-suivi--vérifié-à-surveiller-informations-manquantes)
+15. [Corbeille & instantanés de la base de données](#corbeille--instantanés-de-la-base-de-données)
+16. [Questions fréquentes (FAQ)](#questions-fréquentes-faq)
+17. [Résolution des problèmes](#résolution-des-problèmes)
+18. [Protection des données et mentions légales](#protection-des-données-et-mentions-légales)
+19. [Support et contact](#support-et-contact)
 
 ---
 
@@ -73,6 +75,7 @@ Les fonctions de base sont gratuites ; les fonctions avancées sont débloquée
 | Enregistrer des appareils à la main, toutes les sections de base du formulaire | jusqu'à 50 | illimités |
 | Langues | anglais | allemand, anglais, espagnol, français, russe |
 | Tableau de bord, recherche, filtres, tri, « Parents uniquement », mode hors ligne, barre latérale, mode sombre | ✓ | ✓ |
+| État de suivi : marquer « vérifié » et « à surveiller », filtrer, aperçu des informations manquantes ; liste regroupée par pièce (depuis 3.2.0) | ✓ | ✓ |
 | Catégories personnalisées, export JSON | ✓ | ✓ |
 | Fusionner les appareils en double, nettoyer les auto-imports | ✓ | ✓ |
 | Corbeille, instantanés de la base de données, historique des modifications | ✓ | ✓ |
@@ -85,6 +88,7 @@ Les fonctions de base sont gratuites ; les fonctions avancées sont débloquée
 | Téléverser, lier et supprimer des documents | — | ✓ |
 | Ajouter et supprimer des photos d'installation | — | ✓ |
 | Modifier les champs de remise (« Fonctionne sans Home Assistant ? », « Interrupteur mural ponté ? », « Lien externe ») | — | ✓ |
+| Modifier « Installation fixe ? » et filtrer ; prérempli par l'import HA (depuis 3.2.0) | — | ✓ |
 | Édition en masse (*Sélectionner*) | — | ✓ |
 | Activer MQTT, « Tester la connexion MQTT », « Synchroniser tous les appareils maintenant » (et donc les capteurs dans HA et le lien *Visiter*) | — | ✓ |
 
@@ -94,7 +98,7 @@ Sans licence, les boutons Pro sont grisés, portent la mention « (Pro) » et ne
 
 **Acheter :** via le lien dans le README du dépôt GitHub ; la clé arrive par e-mail avec la confirmation d'achat. Une clé est valable pour trois installations au maximum et n'expire pas.
 
-**Activer :** *Paramètres → Licence*, saisissez la clé dans le champ *Clé de licence*, cliquez sur **Activer**. Les fonctions Pro sont immédiatement disponibles. Lors de l'activation, puis de temps en temps, le module complémentaire vérifie la clé auprès du prestataire de paiement Lemon Squeezy ; sans Internet, la dernière vérification réussie reste valable.
+**Activer :** *Paramètres → Licence*, saisissez la clé dans le champ *Clé de licence*, cliquez sur **Activer**. Les fonctions Pro sont immédiatement disponibles. Depuis 3.2.0, le module complémentaire vérifie la clé lui-même, sans Internet ; les clés achetées auparavant restent valables sans changement. Lors de la saisie, le module contacte une fois notre service de licences afin de compter les trois installations — s'il est injoignable, Pro est activé quand même.
 
 Si vous ne recevez pas d'e-mail après l'achat : vérifiez le dossier spam, sinon écrivez à support@derregner.info.
 
@@ -109,6 +113,12 @@ Si vous ne recevez pas d'e-mail après l'achat : vérifiez le dossier spam, sin
 5. **Compléter les premiers appareils** : touchez un appareil dans la liste, puis *Modifier*, et saisissez au moins *Date d'Achat* et *Garantie jusqu'au*, et le prix d'achat sous *Remarques*. Avec Pro, ajoutez une photo et des photos d'installation et téléversez les justificatifs comme documents — prêt pour la documentation d'assurance.
 
 ![Paramètres avec langue, import Home Assistant et catégories (interface en allemand)](screenshots/de_einstellungen.png)
+
+### Après la mise à jour vers 3.2.0
+
+1. **Ouvrez l'application une fois dans chaque navigateur où vous avez coché des appareils comme vérifiés.** Jusqu'à 3.1.1, la coche verte n'était enregistrée que dans ce navigateur. À la première ouverture, l'application transfère une seule fois les coches existantes vers le serveur ; elles valent ensuite sur tous les appareils.
+2. *Paramètres → Recatégoriser les appareils → Aperçu et sélection* (Pro) — complète « Installation fixe » pour les appareils importés (voir le chapitre « Remise à une autre personne »). Consultez l'aperçu, décochez les erreurs, appliquez.
+3. **Si vous utilisiez la modification groupée** (*Sélectionner → Changer le type* ou *Changer l'intégration*) : jusqu'à 3.1.1, ces modifications n'arrivaient pas au serveur et n'existaient que dans le navigateur — l'export et les autres appareils affichaient toujours l'ancien état. *Paramètres → Vider le cache* montre ce que contient le serveur ; répétez la modification groupée si nécessaire.
 
 ### Après la mise à jour vers 3.1.0
 
@@ -131,7 +141,7 @@ Ajoutez de nouveaux appareils via **Ajouter** dans la barre inférieure, modifie
 | Réseau & Alimentation | Réseau, Alimentation, Adresse IP, Adresse MAC |
 | Détails | Numéro de Série, AIN / N° Article, Date d'Achat, Garantie jusqu'au |
 | Home Assistant | Intégration, Entity ID, Device ID |
-| Notes | Fonction, Remarques, « Fonctionne sans Home Assistant ? », « Interrupteur mural ponté ? », Lien externe (modification des trois derniers : Pro) |
+| Notes | Fonction, Remarques, « Fonctionne sans Home Assistant ? », « Interrupteur mural ponté ? », « Installation fixe ? » (depuis 3.2.0), Lien externe (modification des quatre derniers : Pro) |
 
 En mode modification, les sections **Photos d'installation** (Pro ; avec légende, p. ex. « derrière le cache en haut à gauche ») et **Documents** (Pro ; facture, notice — sous forme de fichier ou de lien) s'ajoutent en dessous. Une photo de l'appareil (Pro) peut être prise en haut du formulaire via l'icône de caméra ou sélectionnée comme fichier. Sans Pro, les photos, documents et informations de remise existants restent visibles ; le formulaire affiche alors la mention « La modification des champs de remise est une fonction Pro. Les données existantes restent visibles. » ou « Ajouter ou supprimer des photos d’installation est une fonction Pro. » Chaque modification est enregistrée dans l'*Historique des modifications* de la page de détail et peut y être annulée individuellement.
 
@@ -167,6 +177,22 @@ Avec Pro, vous pouvez prendre des photos directement et scanner des codes QR/cod
 
 ---
 
+## Documenter les installations de la maison sans Home Assistant
+
+Tout ce qui mérite d'être documenté dans une maison n'est pas relié à Home Assistant : photovoltaïque et onduleur, batterie de stockage, pompe à chaleur, borne de recharge, chauffage de piscine, routeur et réseau. Ces installations sont justement coûteuses, avec de longues garanties et des contrats d'entretien — et celui qui reprend la maison doit savoir où se trouvent les documents. La Gestion des Appareils les tient comme appareils créés à la main à côté des appareils importés. Cela fonctionne sans Pro (jusqu'à 50 appareils) et sans aucun import.
+
+1. **Créer des catégories** (une fois) : sous *Paramètres → Gérer les catégories*, ajoutez vos propres catégories comme « Photovoltaïque », « Batterie de stockage », « Pompe à chaleur » ou « Borne de recharge ». Elles sont ensuite proposées dans le formulaire et comme onglets de filtre au-dessus de la liste.
+2. **Créer l'appareil** via **Ajouter** : le type et la désignation sont obligatoires. Fabricant, modèle, numéro de série, emplacement, *Date d'Achat* et *Garantie jusqu'au* sont également utiles.
+3. **Consigner sous « Notes » ce qu'un tiers doit savoir :** dans *Fonction*, à quoi sert l'installation ; dans *Remarques*, l'installateur, le contrat d'entretien, le numéro de compteur et l'endroit où se trouve le classeur de documents. Les mots de passe n'y ont pas leur place — une indication de l'endroit où ils sont conservés (gestionnaire de mots de passe) suffit.
+4. **Avec Pro :** réglez *Fonctionne sans Home Assistant ?* sur *Oui, fonctionne sans HA* si l'installation fonctionne de façon autonome, *Installation fixe ?* sur *Oui, installation fixe*, saisissez sous *Lien externe* le portail du fabricant ou la notice, téléversez facture, procès-verbal de mise en service et fiche technique comme documents et photographiez la plaque signalétique.
+5. **Sortie :** les modèles *Dossier d’urgence* et *Succession* de l'export PDF/Excel (Pro) contiennent ces appareils comme tous les autres.
+
+Si une installation comporte plusieurs éléments (onduleur, batterie, compteur), créez chaque élément séparément. Si les éléments portent le même numéro dans votre inventaire, cochez **Ensemble de biens** pour chacun (voir « Numéro d'inventaire et ensemble de biens »).
+
+Si une installation est finalement reliée à Home Assistant plus tard, l'import la crée comme nouvel appareil. Sur la page de détail, **Fusionner avec un autre appareil …** réunit les deux entrées : les informations de l'appareil cible sont conservées, les champs vides sont complétés à partir de l'autre entrée.
+
+---
+
 ## Import depuis Home Assistant
 
 *Pro. Aperçu et liste d'exclusions nouveaux en 3.2.0.* Sous *Paramètres → Import Home Assistant → Importer appareils HA*, la Gestion des Appareils reprend les appareils de Home Assistant : nom, fabricant, modèle, firmware, pièce et étage, intégration, réseau, numéro de série, adresse MAC et alimentation, dans la mesure où Home Assistant les connaît. Sur les grandes installations, l'import tourne en arrière-plan avec une barre de progression.
@@ -180,6 +206,8 @@ Le bouton ouvre d'abord l'aperçu. Il ne montre que les appareils que l'import *
 3. **Importer N** lance l'import. S'il n'y a rien de nouveau, le bouton s'appelle **Mettre à jour l'existant seulement**.
 
 L'import met toujours à jour les appareils existants : il complète numéro de série et adresse MAC dans les champs vides et redéfinit le rattachement des sous-appareils (voir [Appareils multicanaux](#appareils-multicanaux-parent-enfant)). Les valeurs saisies à la main dans ces champs restent, le numéro d'inventaire n'est jamais écrasé. Le résultat s'affiche sous le bouton.
+
+![Aperçu de l'import : nouveaux appareils par pièce, décochables (interface en allemand)](screenshots/de_import_vorschau.png)
 
 ### Les appareils retirés volontairement restent dehors
 
@@ -361,11 +389,13 @@ Les détails réseau (MAC, IP, firmware, intégration) n'y figurent volontaireme
 
 *Nouveau dans 3.0.0.* Le cas de figure : un jour, quelqu'un d'autre se retrouve devant l'installation — des proches, un électricien, un acheteur. Cette personne ne connaît ni Home Assistant ni l'historique de la maison.
 
-Pour cela, chaque appareil dispose de trois champs, tout en bas du formulaire de modification, sous *Notes*. Leur modification nécessite Pro ; les informations existantes restent visibles même sans licence.
+Pour cela, chaque appareil dispose de quatre champs, tout en bas du formulaire de modification, sous *Notes*. Leur modification nécessite Pro ; les informations existantes restent visibles même sans licence.
 
 **« Fonctionne sans Home Assistant ? »** — trois possibilités : *Inconnu* (par défaut, rien n'est exporté), *Oui, fonctionne sans HA*, *Non, nécessite HA*. Avec *Oui* ou *Non*, un champ de remarque apparaît en dessous pour une explication en clair : « interrupteur directement au mur », « thermostat réglable sur l'appareil », « impossible à utiliser sans HA ».
 
 **« Interrupteur mural ponté ? »** (*nouveau dans 3.1.0*) — le point le plus important pour le démontage : si un interrupteur a été ponté pour cet appareil, la lampe ne fonctionne plus après le démontage. Trois possibilités (*Inconnu*, *Oui, interrupteur ponté ou découplé*, *Non*) et un champ de remarque : quel interrupteur, quelle boîte — ou quel réglage, car souvent rien n'est câblé différemment, c'est l'actionneur qui a été reconfiguré (p. ex. Shelly en mode « detached »). Apparaît sur la page de détail sous le titre « Interrupteur mural ». Le même encadré contient « Dépendance à Home Assistant » (l'information issue de « Fonctionne sans Home Assistant ? ») et « Lien externe ».
+
+**« Installation fixe ? »** (*nouveau en 3.2.0*) — l'appareil est-il fixé dans un mur, une boîte ou le tableau (actionneur encastré, interrupteur mural, prise encastrée, actionneur de volet) ? Il reste alors dans la maison au déménagement, et son démontage relève de l'électricien ; un adaptateur enfichable ou une lampe vous suit. Trois possibilités : *Inconnu*, *Oui, installation fixe*, *Non, enfichable ou mobile*. L'import depuis Home Assistant préremplit le champ : les appareils des types Prise, Interrupteur, Actionneur/Relais et Volet roulant reçoivent *Oui*, sauf s'ils fonctionnent sur pile ou batterie (un bouton sans fil est seulement collé au mur). L'application ne remplit que les champs vides et n'inscrit jamais *Non* d'elle-même. Le préremplissage est une proposition — pour un adaptateur enfichable reconnu comme Actionneur/Relais, il est faux ; mettez alors *Non*. Pour les appareils déjà présents, *Paramètres → Recatégoriser les appareils → Aperçu et sélection* ajoute le préremplissage. Sur la page de détail, l'information figure dans l'encadré des informations de remise, et la liste peut être filtrée (*Installation fixe : tous*).
 
 **« Lien externe »** — un renvoi vers un autre système : le document dans Paperless-ngx, la page du manuel du fabricant, une entrée dans votre wiki. Le lien figure sur la page de détail et s'ouvre dans une nouvelle fenêtre. Un simple nom comme `paperless.local/x` suffit, `https://` est ajouté automatiquement.
 
@@ -375,6 +405,7 @@ Le modèle d'export **« Démontage/électricien »** (*Exporter PDF / Excel..
 
 - N°, Type, Désignation, Fabricant, Modèle
 - Emplacement, Étage
+- Installation fixe (depuis 3.2.0)
 - Réseau, Alimentation
 - Fonctionne sans HA + remarque
 - Interrupteur ponté + remarque
@@ -385,16 +416,16 @@ Volontairement **sans** numéros de série, dates d'achat ni garantie : c'est l
 
 La colonne *Intégration* n'y figure plus depuis 3.0.0 — `fritz` ou `bosch_shc` sont des éléments internes de Home Assistant et ne disent rien à un artisan.
 
-Le modèle **« Dossier d’urgence »** (*nouveau dans 3.1.0*) est le dossier pour le tableau électrique — pour l'électricien, le voisin ou l'agent immobilier que les proches appellent en cas d'urgence : appareil, étage et emplacement, fabricant, modèle, numéro de série, alimentation, fonctionne-sans-HA, interrupteurs pontés, date d'achat, garantie, lien vers la notice, fonction et remarques. Sans détails réseau. Les mots de passe n'y ont pas leur place — l'application n'en enregistre jamais ; une remarque indiquant où se trouvent les identifiants (gestionnaire de mots de passe, classeur) suffit.
+Le modèle **« Dossier d’urgence »** (*nouveau dans 3.1.0*) est le dossier pour le tableau électrique — pour l'électricien, le voisin ou l'agent immobilier que les proches appellent en cas d'urgence : appareil, étage et emplacement, fabricant, modèle, numéro de série, alimentation, fonctionne-sans-HA, interrupteurs pontés, date d'achat, garantie, lien vers la notice, fonction et remarques. Sans détails réseau. Les mots de passe n'y ont pas leur place — l'application n'en enregistre jamais ; une remarque indiquant où se trouvent les identifiants (gestionnaire de mots de passe, classeur) suffit. Depuis 3.2.0, il contient aussi « Installation fixe ».
 
 **Tous les modèles comparés :**
 
 | Modèle | Pour qui | Contenu |
 |---|---|---|
 | Assurance | Gestionnaire de sinistre | Appareil, numéro de série, date d'achat, garantie, emplacement, lien vers la facture |
-| Démontage/électricien | Artisan sur place | Appareil, emplacement, réseau, alimentation, fonctionne-sans-HA, interrupteurs pontés, lien — sans données d'achat |
+| Démontage/électricien | Artisan sur place | Appareil, emplacement, réseau, alimentation, fonctionne-sans-HA, interrupteurs pontés, lien — sans données d'achat, installation fixe (depuis 3.2.0) |
 | Succession | Proches | Appareil, numéro de série, date d'achat, garantie, emplacement, fonctionne-sans-HA, lien |
-| Dossier d’urgence | Personne appelée par les proches | Appareil, emplacement, numéro de série, alimentation, fonctionne-sans-HA, interrupteurs pontés, date d'achat, garantie, lien |
+| Dossier d’urgence | Personne appelée par les proches | Appareil, emplacement, numéro de série, alimentation, fonctionne-sans-HA, interrupteurs pontés, date d'achat, garantie, lien, installation fixe (depuis 3.2.0) |
 
 En PDF, ces quatre modèles produisent un tableau compact au format paysage, environ dix pages pour 300 appareils. Les pages de détail par appareil existent avec **Tous les champs** (également sous *Modèles*) ou si vous composez les champs à la main. Depuis 3.1.0, l'application mémorise votre sélection de champs sur le serveur — elle s'applique donc aussi sur le smartphone ou après l'effacement des données du navigateur.
 
@@ -421,11 +452,48 @@ En PDF, ces quatre modèles produisent un tableau compact au format paysage, env
 - **Aperçu photo** : si un appareil a une photo, la liste l'affiche sous forme de petite vignette (depuis 3.1.0).
 - Les **graphiques en anneau** et les **listes Top 10** du tableau de bord sont cliquables — un clic sur une barre de fabricant définit un filtre par fabricant et ouvre la liste des appareils.
 - Les **puces de filtre** au-dessus de la liste (p. ex. « Par Fabricant (Top 10) : BOSCH × ») indiquent le filtre actif, le X le supprime.
-- **Tri** : liste déroulante à droite. Options : Modifiés récemment (par défaut), Nom A→Z/Z→A, Type, Fabricant, Emplacement, Numéro d'inventaire (depuis 3.2.0 ; « 0002 » avant « 0010 », appareils sans numéro à la fin), Garantie bientôt expirée (expiration la plus proche en premier). Le choix est conservé pendant la session.
+- **Tri** : liste déroulante à droite. Options : Modifiés récemment (par défaut), Nom A→Z/Z→A, Type, Fabricant, Emplacement, Numéro d'inventaire (depuis 3.2.0 ; « 0002 » avant « 0010 », appareils sans numéro à la fin), Garantie bientôt expirée (expiration la plus proche en premier). Le choix est conservé pendant la session. Avec **Emplacement (groupé)**, la liste affiche depuis 3.2.0 des titres par pièce avec le nombre d'appareils ; les appareils sans pièce figurent à la fin sous « Sans pièce ».
 - **Bouton « Parents uniquement »** : masque les enfants (voir le chapitre sur les appareils multicanaux).
-- **Édition en masse** (Pro) : avec **Sélectionner** au-dessus de la liste, marquez plusieurs appareils pour modifier ensemble leur type ou leur intégration, ou pour les supprimer. Sans Pro, le bouton est grisé et porte la mention « (Pro) ».
+- **Modification groupée** (Pro) : avec **Sélectionner** au-dessus de la liste, cochez plusieurs appareils et choisissez *Changer le type*, *Changer l'intégration* ou — depuis 3.2.0 — **Marquer** : marquer comme vérifié ou non vérifié, mettre ou retirer de la surveillance, régler « Installation fixe » sur oui, non ou inconnu. **Supprimer** envoie la sélection à la corbeille. Sans Pro, le bouton est grisé et porte la mention « (Pro) ». Corrigé en 3.2.0 : les changements de type et d'intégration faits en groupe arrivent désormais au serveur (voir « Après la mise à jour vers 3.2.0 »).
+- **État de suivi** (depuis 3.2.0) : la liste déroulante *Suivi : tous* au-dessus de la liste n'affiche que *Non vérifiés*, *Vérifiés* ou *À surveiller* (voir le chapitre « État de suivi »).
+- **Installation fixe** (depuis 3.2.0, Pro) : la liste déroulante *Installation fixe : tous* voisine filtre par oui, non ou inconnu.
+- **Réinitialiser les filtres**, sous une liste vide, supprime tous les filtres d'un coup.
 
 ![Liste des appareils triée par numéro d'inventaire (interface en allemand)](screenshots/de_geraete.png)
+
+![Liste regroupée par emplacement, avec coches de vérification et marqueur de surveillance (interface en allemand)](screenshots/de_geraete_raum.png)
+
+---
+
+## État de suivi : vérifié, à surveiller, informations manquantes
+
+*Nouveau en 3.2.0.* Après un import, la liste compte vite 200 à 400 appareils. L'état de suivi montre où vous en êtes et ce qui manque encore. Les marqueurs et les filtres sont gratuits ; les trois informations de remise ne comptent qu'avec Pro, car elles ne se saisissent qu'avec Pro.
+
+### Vérifié et « À surveiller »
+
+- **Vérifié :** le cercle en bas à gauche de chaque carte coche l'appareil (coche verte) ; un second clic retire la coche. Sur la page de détail, le même interrupteur apparaît comme **Vérifié** ou **Non vérifié** sous le nom. Vérifié signifie : cet appareil a été passé en revue, tel qu'il est.
+- **À surveiller :** l'interrupteur **Garder à l'œil** voisin marque les appareils que vous voulez garder à l'œil — garantie qui expire, pile faible, justificatif manquant. Dans la liste, l'appareil porte alors un triangle d'avertissement jaune après son nom.
+- Depuis 3.2.0, les deux marqueurs sont **enregistrés sur le serveur** et donc identiques sur tous les appareils et navigateurs. Jusqu'à 3.1.1, la coche n'existait que dans le navigateur concerné ; l'application transfère les coches existantes une fois à la première ouverture (voir « Après la mise à jour vers 3.2.0 »).
+- Les marqueurs n'apparaissent pas dans l'historique des modifications — ce sont des notes de travail, pas des données d'appareil.
+- Pour beaucoup d'appareils à la fois : **Sélectionner** → **Marquer** (Pro).
+
+### Aperçu sur le tableau de bord
+
+La section **État de suivi** du tableau de bord affiche :
+
+- la progression (« 25 appareils vérifiés sur 46 ») avec une barre,
+- les boutons **Non vérifiés : N** et **À surveiller : N** — un clic ouvre la liste avec exactement ces appareils,
+- en dessous, les **informations manquantes** : pièce, fabricant, modèle, numéro de série, date d'achat et — avec Pro — « Fonctionne sans HA ? », « Installation fixe ? » et « Interrupteur ponté ? » (ce dernier uniquement pour Interrupteur, Ampoule, Actionneur/Relais et Interrupteur/Bouton). Un clic sur une ligne filtre la liste sur les appareils auxquels cette information manque ; le filtre apparaît alors comme étiquette « Manque : … » au-dessus de la liste.
+
+Seuls les appareils **non vérifiés** sont comptés. Si vous cochez un appareil alors que son numéro de série manque, vous avez décidé qu'il est bien ainsi — il n'apparaît plus dans l'aperçu.
+
+![État de suivi sur le tableau de bord (interface en allemand)](screenshots/de_pflegestand.png)
+
+### Avis sur la page de détail
+
+Tant qu'un appareil n'est pas vérifié, sa page de détail affiche un encadré en pointillés **« Reste à renseigner : … »** avec les informations manquantes. Renseignez-les via **Modifier** — ou marquez l'appareil comme vérifié et l'avis disparaît.
+
+**Déroulement habituel après un import :** réglez la liste sur *Non vérifiés*, triez par *Emplacement (groupé)* et parcourez-la pièce par pièce : compléter, cocher, mettre sous surveillance ce qui est incertain.
 
 ---
 
@@ -474,6 +542,10 @@ Bug jusqu'à v2.5.3 (fpdf2 + en-tête personnalisé + saut de page multi_cell). 
 ### « Où la clé de licence est-elle stockée ? Que se passe-t-il lors d'une mise à jour du module complémentaire ? »
 
 La licence est enregistrée dans le dossier de données du module complémentaire sous `license.json` (géré par HA). Les mises à jour du module complémentaire la conservent. Réinstallation = nouvelle saisie nécessaire.
+
+### « La Gestion des Appareils n'apparaît pas dans la barre latérale des autres utilisateurs. »
+
+Home Assistant n'affiche les modules complémentaires dans la barre latérale qu'aux utilisateurs disposant des droits d'administrateur ; c'est le réglage par défaut de Home Assistant pour les modules complémentaires (`panel_admin`), pas un réglage de la Gestion des Appareils. Les utilisateurs sans droits d'administrateur ne voient pas l'entrée. Pour transmettre la liste sans faire de quelqu'un un administrateur, utilisez l'export PDF/Excel (Pro) ou l'export JSON.
 
 ### « Quelles langues ? »
 
@@ -531,7 +603,7 @@ Bug jusqu'à v2.5.2 — l'import durait plus longtemps que le délai d'attente H
 
 **Où se trouvent les données :** toutes les données des appareils, photos, photos d'installation et documents restent dans votre installation Home Assistant (répertoire de données du module complémentaire). Pour le mode hors ligne, le navigateur de chaque appareil avec lequel vous ouvrez l'application enregistre en plus les données des appareils et la photo de l'appareil. Les photos d'installation et les documents se trouvent uniquement sur le serveur, pas dans le navigateur. L'application ne contient ni suivi ni outils d'analyse.
 
-**Ce que le module complémentaire envoie à l'extérieur :** uniquement la clé de licence avec l'identifiant d'installation au prestataire de paiement Lemon Squeezy — lors de l'activation et pour la vérification occasionnelle. Les données des appareils ne quittent votre installation que si vous exportez vous-même, envoyez un rapport de diagnostic ou publiez des appareils via MQTT sur votre propre broker.
+**Ce que le module complémentaire envoie à l'extérieur :** depuis 3.2.0, le module vérifie lui-même la clé de licence. Lors de l'activation et de la désactivation, il envoie une somme de contrôle de la clé (pas la clé elle-même) et un identifiant d'installation aléatoire à notre service de licences (`geraeteverwaltung-lizenz.pages.dev`, hébergé chez Cloudflare) afin de compter les trois installations par clé. Seules les clés achetées chez Lemon Squeezy avant 3.2.0 et que le module ne connaît pas encore y sont toujours vérifiées — au plus tard jusqu'à l'arrêt de Lemon Squeezy le 31.03.2027. Les données des appareils ne quittent votre installation que si vous exportez vous-même, envoyez un rapport de diagnostic ou publiez des appareils via MQTT sur votre propre broker.
 
 **Garantie :** le logiciel est fourni sans garantie ; les conditions de licence du dépôt GitHub font foi.
 

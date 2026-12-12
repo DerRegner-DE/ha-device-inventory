@@ -43,6 +43,13 @@ class DeviceBase(BaseModel):
     # v3.2.0 (Forum #93): eigene Inventarnummer, Text wegen fuehrender Nullen
     inventarnummer: str | None = None
     sachgesamtheit: str | None = None  # 'yes' | 'no' | None
+    # v3.2.0 (Roadmap Nr. 26): fest verbaut (Steckdose, Lichtschalter, UP-Aktor)
+    fest_verbaut: str | None = None  # 'yes' | 'no' | None (unbekannt)
+    # v3.2.0 (Roadmap Nr. 9): Pflegestand. ``reviewed`` gab es seit v2.1.0 nur
+    # in der Tabelle und im Browser -- die API kannte das Feld nicht, das
+    # Haekchen kam deshalb nie am Server an.
+    reviewed: int | None = None  # 0 | 1
+    focus: int | None = None  # 0 | 1, "im Fokus behalten"
 
 
 class DeviceCreate(DeviceBase):
@@ -80,6 +87,9 @@ class DeviceUpdate(BaseModel):
     schalter_gebrueckt_hinweis: str | None = None
     inventarnummer: str | None = None
     sachgesamtheit: str | None = None
+    fest_verbaut: str | None = None
+    reviewed: int | None = None
+    focus: int | None = None
 
 
 class Device(DeviceBase):

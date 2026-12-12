@@ -1,6 +1,10 @@
 import { useState, useEffect } from "preact/hooks";
 import { liveQuery } from "dexie";
 import { db, type Device } from "../db/schema";
+import { isMissing, missingFields, type MissingKey } from "../utils/care";
+
+export type CareFilter = "unreviewed" | "reviewed" | "focus";
+export type FestFilter = "yes" | "no" | "unknown";
 
 export type WarrantyStatus = "ok" | "warning" | "expired" | "none";
 
@@ -44,6 +48,14 @@ export function useDevices(
      * Shelly/Tuya groups collapse to the parent only. Children remain reachable
      * via the parent's detail page. */
     parentsOnly?: boolean;
+    /** v3.2.0 (Roadmap Nr. 9): Pflegestand. */
+    care?: CareFilter;
+    /** v3.2.0 (Roadmap Nr. 26): fest verbaut ja / nein / unbekannt. */
+    festVerbaut?: FestFilter;
+    /** v3.2.0: nur Geraete, denen diese Angabe fehlt ("any" = irgendeine). */
+    missing?: MissingKey | "any";
+    /** Uebergabe-Angaben zaehlen nur mit Pro als fehlend. */
+    pro?: boolean;
   }
 ) {
   const [devices, setDevices] = useState<Device[]>([]);
@@ -103,6 +115,23 @@ export function useDevices(
         );
       }
 
+      if (filter?.care === "reviewed") result = result.filter((d) => d.reviewed === 1);
+      else if (filter?.care === "unreviewed") result = result.filter((d) => d.reviewed !== 1);
+      else if (filter?.care === "focus") result = result.filter((d) => d.focus === 1);
+      if (filter?.festVerbaut) {
+        const want = filter.festVerbaut;
+        result = result.filter((d) =>
+          want === "unknown" ? !d.fest_verbaut : d.fest_verbaut === want,
+        );
+      }
+      if (filter?.missing) {
+        const key = filter.missing;
+        const pro = !!filter.pro;
+        result = result.filter((d) =>
+          key === "any" ? missingFields(d, pro).length > 0 : isMissing(d, key),
+        );
+      }
+
       if (filter?.search) {
         const q = filter.search.toLowerCase();
         result = result.filter(
@@ -139,9 +168,13 @@ export function useDevices(
           case "hersteller_asc":
             return str(a.hersteller).localeCompare(str(b.hersteller))
               || str(a.bezeichnung).localeCompare(str(b.bezeichnung));
-          case "standort_asc":
-            return str(a.standort_name).localeCompare(str(b.standort_name))
-              || str(a.bezeichnung).localeCompare(str(b.bezeichnung));
+          case "standort_asc": {
+            // v3.2.0 (Roadmap Nr. 26): die Liste zeigt hier Raum-Ueberschriften.
+            // Geraete ohne Raum stehen am Ende statt am Anfang.
+            const ar = str(a.standort_name), br = str(b.standort_name);
+            if (!ar !== !br) return ar ? -1 : 1;
+            return ar.localeCompare(br) || str(a.bezeichnung).localeCompare(str(b.bezeichnung));
+          }
           case "inventarnummer_asc": {
             // v3.2.0: "0002" vor "0010" vor "A-01"; Geraete ohne Nummer ans Ende.
             const an = (a.inventarnummer || "").trim();
@@ -186,6 +219,10 @@ export function useDevices(
     filter?.search,
     filter?.sort,
     filter?.parentsOnly,
+    filter?.care,
+    filter?.festVerbaut,
+    filter?.missing,
+    filter?.pro,
   ]);
 
   return { devices, loading };

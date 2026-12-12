@@ -13,18 +13,20 @@ Dieses Handbuch beschreibt Einrichtung und Bedienung der Geräteverwaltung und b
 3. [Free und Pro](#free-und-pro)
 4. [Schnellstart in 5 Schritten](#schnellstart-in-5-schritten)
 5. [Geräte erfassen](#geräte-erfassen)
-6. [Import aus Home Assistant](#import-aus-home-assistant)
-7. [Home Assistant Integration (MQTT-Discovery)](#home-assistant-integration-mqtt-discovery)
-8. [Multi-Channel-Geräte (Parent-Child)](#multi-channel-geräte-parent-child)
-9. [Doppelte Geräte zusammenführen](#doppelte-geräte-zusammenführen)
-10. [Versicherungs-Doku & Nachlass — die typischen Workflows](#versicherungs-doku--nachlass--die-typischen-workflows)
-11. [Excel importieren](#excel-importieren)
-12. [Filter, Suche und Sortierung](#filter-suche-und-sortierung)
-13. [Papierkorb & Datenbank-Schnappschüsse](#papierkorb--datenbank-schnappschüsse)
-14. [Häufige Fragen (FAQ)](#häufige-fragen-faq)
-15. [Probleme beheben](#probleme-beheben)
-16. [Datenschutz und Rechtliches](#datenschutz-und-rechtliches)
-17. [Support und Kontakt](#support-und-kontakt)
+6. [Hausanlagen ohne Home Assistant dokumentieren](#hausanlagen-ohne-home-assistant-dokumentieren)
+7. [Import aus Home Assistant](#import-aus-home-assistant)
+8. [Home Assistant Integration (MQTT-Discovery)](#home-assistant-integration-mqtt-discovery)
+9. [Multi-Channel-Geräte (Parent-Child)](#multi-channel-geräte-parent-child)
+10. [Doppelte Geräte zusammenführen](#doppelte-geräte-zusammenführen)
+11. [Versicherungs-Doku & Nachlass — die typischen Workflows](#versicherungs-doku--nachlass--die-typischen-workflows)
+12. [Excel importieren](#excel-importieren)
+13. [Filter, Suche und Sortierung](#filter-suche-und-sortierung)
+14. [Pflegestand: geprüft, im Fokus, fehlende Angaben](#pflegestand-geprüft-im-fokus-fehlende-angaben)
+15. [Papierkorb & Datenbank-Schnappschüsse](#papierkorb--datenbank-schnappschüsse)
+16. [Häufige Fragen (FAQ)](#häufige-fragen-faq)
+17. [Probleme beheben](#probleme-beheben)
+18. [Datenschutz und Rechtliches](#datenschutz-und-rechtliches)
+19. [Support und Kontakt](#support-und-kontakt)
 
 ---
 
@@ -73,6 +75,7 @@ Die Grundfunktionen sind kostenlos; erweiterte Funktionen schaltet ein einmalig 
 | Geräte von Hand erfassen, alle Grundbereiche des Formulars | bis 50 | unbegrenzt |
 | Sprachen | Englisch | Deutsch, Englisch, Spanisch, Französisch, Russisch |
 | Dashboard, Suche, Filter, Sortierung, „Nur Hauptgeräte", Offline-Betrieb, Seitenleiste, Dunkelmodus | ✓ | ✓ |
+| Pflegestand: „geprüft“ und „im Fokus“ markieren, danach filtern, Übersicht fehlender Angaben; Geräteliste nach Raum gruppiert (seit 3.2.0) | ✓ | ✓ |
 | Eigene Kategorien, JSON-Export | ✓ | ✓ |
 | Doppelte Geräte zusammenführen, Self-Imports aufräumen | ✓ | ✓ |
 | Papierkorb, Datenbank-Schnappschüsse, Änderungshistorie | ✓ | ✓ |
@@ -85,6 +88,7 @@ Die Grundfunktionen sind kostenlos; erweiterte Funktionen schaltet ein einmalig 
 | Dokumente hochladen, verlinken, löschen | — | ✓ |
 | Einbauort-Bilder hinzufügen und löschen | — | ✓ |
 | Übergabe-Felder bearbeiten („Funktioniert ohne Home Assistant?", „Wandschalter überbrückt?", „Externer Link") | — | ✓ |
+| „Fest verbaut?“ bearbeiten und danach filtern; Vorbelegung beim HA-Import (seit 3.2.0) | — | ✓ |
 | Sammelbearbeitung (*Auswählen*) | — | ✓ |
 | MQTT einschalten, „MQTT-Verbindung testen", „Alle Geräte jetzt synchronisieren" (damit die Sensoren in HA und der *Besuchen*-Link) | — | ✓ |
 
@@ -94,7 +98,7 @@ Ohne Lizenz sind Pro-Knöpfe ausgegraut, tragen den Zusatz „(Pro)" und reagier
 
 **Kaufen:** über den Link im README des GitHub-Repositorys; der Schlüssel kommt mit der Kaufbestätigung per E-Mail. Ein Schlüssel gilt für bis zu drei Installationen und läuft nicht ab.
 
-**Aktivieren:** *Einstellungen → Lizenz*, Schlüssel in das Feld *Lizenzschlüssel* eintragen, **Aktivieren**. Die Pro-Funktionen sind sofort frei. Beim Aktivieren und gelegentlich danach prüft das Add-on den Schlüssel beim Zahlungsanbieter Lemon Squeezy; ohne Internet gilt die zuletzt erfolgreiche Prüfung weiter.
+**Aktivieren:** *Einstellungen → Lizenz*, Schlüssel in das Feld *Lizenzschlüssel* eintragen, **Aktivieren**. Die Pro-Funktionen sind sofort frei. Seit 3.2.0 prüft das Add-on den Schlüssel selbst und braucht dafür kein Internet; früher gekaufte Schlüssel gelten unverändert weiter. Beim Eintragen meldet sich das Add-on einmal kurz bei unserem Lizenzdienst, damit die drei Installationen gezählt werden können — ist er nicht erreichbar, wird trotzdem freigeschaltet.
 
 Kommt nach dem Kauf keine E-Mail an: Spam-Ordner prüfen, sonst an support@derregner.info schreiben.
 
@@ -109,6 +113,12 @@ Kommt nach dem Kauf keine E-Mail an: Spam-Ordner prüfen, sonst an support@derre
 5. **Erste Geräte ergänzen**: Ein Gerät in der Liste antippen, dann *Bearbeiten*, und mindestens *Anschaffungsdatum* und *Garantie bis* eintragen, den Kaufpreis unter *Anmerkungen*. Mit Pro Foto und Einbauort-Bilder ergänzen und Belege als Dokumente hochladen — fertig für Versicherungs-Doku.
 
 ![Einstellungen mit Sprache, Home-Assistant-Import und Kategorien](screenshots/de_einstellungen.png)
+
+### Nach dem Update auf 3.2.0
+
+1. **Die App einmal in jedem Browser öffnen, in dem Sie bisher Geräte als geprüft abgehakt haben.** Das grüne Häkchen war bis 3.1.1 nur in diesem Browser gespeichert. Beim ersten Öffnen überträgt die App die vorhandenen Häkchen einmalig auf den Server; danach gelten sie auf jedem Gerät.
+2. *Einstellungen → Geräte neu kategorisieren → Vorschau & gezielt zuordnen* (Pro) — trägt bei importierten Geräten „Fest verbaut“ nach (siehe Kapitel „Übergabe an jemand anderen“). Vorschau ansehen, Fehltreffer abwählen, übernehmen.
+3. **Wer früher die Sammelbearbeitung genutzt hat** (*Auswählen → Typ ändern* oder *Integration ändern*): Bis 3.1.1 kamen diese Änderungen nicht auf dem Server an und standen nur im Browser — Export und andere Geräte zeigten weiter den alten Stand. *Einstellungen → Cache leeren* zeigt, was der Server hat; die Sammelbearbeitung dann bei Bedarf wiederholen.
 
 ### Nach dem Update auf 3.1.0
 
@@ -131,7 +141,7 @@ Neue Geräte über **Hinzufügen** in der unteren Leiste, vorhandene über die D
 | Netzwerk & Strom | Netzwerk, Stromversorgung, IP-Adresse, MAC-Adresse |
 | Details | Seriennummer, AIN/Artikelnummer, Anschaffungsdatum, Garantie bis |
 | Home Assistant | Integration, Entity-ID, Device-ID |
-| Notizen | Funktion, Anmerkungen, „Funktioniert ohne Home Assistant?", „Wandschalter überbrückt?", Externer Link (die letzten drei bearbeiten: Pro) |
+| Notizen | Funktion, Anmerkungen, „Funktioniert ohne Home Assistant?“, „Wandschalter überbrückt?“, „Fest verbaut?“ (seit 3.2.0), Externer Link (die letzten vier bearbeiten: Pro) |
 
 Beim Bearbeiten kommen darunter **Einbauort-Bilder** (Pro; mit Beschriftung, z. B. „hinter der Abdeckung oben links") und **Dokumente** (Pro; Rechnung, Anleitung — als Datei oder Link) hinzu. Ein Gerätefoto (Pro) lässt sich oben im Formular über das Kamera-Symbol aufnehmen oder als Datei auswählen. Ohne Pro bleiben vorhandene Bilder, Dokumente und Übergabe-Angaben sichtbar; das Formular zeigt dann den Hinweis „Übergabe-Felder bearbeiten ist eine Pro-Funktion. Vorhandene Angaben bleiben sichtbar." bzw. „Einbauort-Bilder hinzufügen oder löschen ist eine Pro-Funktion." Jede Änderung landet in der *Änderungshistorie* auf der Detailseite und lässt sich dort einzeln zurücknehmen.
 
@@ -167,6 +177,22 @@ Mit Pro lassen sich Fotos direkt aufnehmen und QR-/Barcodes scannen. Eine MAC-Ad
 
 ---
 
+## Hausanlagen ohne Home Assistant dokumentieren
+
+Nicht alles, was im Haus dokumentiert gehört, hängt an Home Assistant: Photovoltaik und Wechselrichter, Batteriespeicher, Wärmepumpe, Wallbox, Poolheizung, Router und Netzwerk. Gerade diese Anlagen sind teuer, haben lange Garantien und Wartungsverträge — und wer das Haus übernimmt, muss wissen, wo die Unterlagen liegen. Die Geräteverwaltung führt sie als von Hand angelegte Geräte neben den importierten. Das geht auch ohne Pro (bis 50 Geräte) und ganz ohne Import.
+
+1. **Kategorien anlegen** (einmalig): Unter *Einstellungen → Kategorien verwalten* eigene Kategorien wie „PV-Anlage“, „Batteriespeicher“, „Wärmepumpe“ oder „Wallbox“ hinzufügen. Sie stehen danach im Formular zur Auswahl und als Filter-Reiter über der Geräteliste.
+2. **Gerät anlegen** über **Hinzufügen**: Gerätetyp und Bezeichnung sind Pflicht. Sinnvoll sind außerdem Hersteller, Modell, Seriennummer, Standort, *Anschaffungsdatum* und *Garantie bis*.
+3. **Unter „Notizen“ festhalten, was ein Fremder wissen muss:** in *Funktion*, wofür die Anlage da ist; in *Anmerkungen* Installateur, Wartungsvertrag, Zählernummer und wo der Ordner mit den Unterlagen steht. Kennwörter gehören nicht hinein — ein Hinweis, wo sie liegen (Passwortmanager), genügt.
+4. **Mit Pro:** *Funktioniert ohne Home Assistant?* auf *Ja, läuft auch ohne HA* stellen, wenn die Anlage autark läuft, *Fest verbaut?* auf *Ja, fest verbaut*, unter *Externer Link* das Herstellerportal oder die Anleitung eintragen, Rechnung, Inbetriebnahmeprotokoll und Datenblatt als Dokumente hochladen und ein Foto des Typenschilds aufnehmen.
+5. **Ausgeben:** Die Vorlagen *Notfallmappe* und *Nachlass* im PDF-/Excel-Export (Pro) enthalten diese Geräte wie alle anderen.
+
+Besteht eine Anlage aus mehreren Teilen (Wechselrichter, Speicher, Zähler), legen Sie jedes Teil einzeln an. Tragen die Teile im Inventar dieselbe Nummer, setzen Sie bei jedem das Häkchen **Sachgesamtheit** (siehe „Inventarnummer und Sachgesamtheit“).
+
+Hängt eine Anlage später doch an Home Assistant, legt der Import sie als neues Gerät an. Auf der Detailseite führt **Mit anderem Gerät zusammenführen …** beide Einträge zusammen: Die Angaben des Zielgeräts bleiben, leere Felder werden aus dem anderen Eintrag ergänzt.
+
+---
+
 ## Import aus Home Assistant
 
 *Pro. Vorschau und Ausschlussliste neu in 3.2.0.* Unter *Einstellungen → Home Assistant Import → HA-Geräte importieren* übernimmt die Geräteverwaltung Geräte aus Home Assistant: Name, Hersteller, Modell, Firmware, Raum und Etage, Integration, Netzwerk, Seriennummer, MAC-Adresse und Stromversorgung, soweit Home Assistant sie kennt. Bei großen Anlagen läuft der Import im Hintergrund mit Fortschrittsanzeige.
@@ -180,6 +206,8 @@ Der Knopf öffnet zuerst die Vorschau. Sie zeigt nur die Geräte, die der Import
 3. **N importieren** startet den Import. Gibt es nichts Neues, heißt der Knopf **Nur vorhandene abgleichen**.
 
 Vorhandene Geräte gleicht der Import in jedem Fall ab: Er trägt Seriennummer und MAC-Adresse in leere Felder nach und setzt die Zuordnung von Untergeräten neu (siehe [Multi-Channel-Geräte](#multi-channel-geräte-parent-child)). Von Hand eingetragene Werte in diesen Feldern bleiben stehen, die Inventarnummer wird nie überschrieben. Das Ergebnis steht unter dem Knopf, z. B. „5 neue Geräte importiert (7 HA-Geräte geprüft) (2 abgewählt und künftig ausgeschlossen)“.
+
+![Import-Vorschau: neue Geräte nach Raum, abwählbar](screenshots/de_import_vorschau.png)
 
 ### Bewusst entfernte Geräte bleiben draußen
 
@@ -361,11 +389,13 @@ Netzwerkdetails (MAC, IP, Firmware, Integration) sind seit 3.0.0 bewusst nicht m
 
 *Neu in 3.0.0.* Der Fall dahinter: Irgendwann steht jemand anderes vor der Anlage — Angehörige, ein Elektriker, ein Käufer. Diese Person kennt weder Home Assistant noch die Historie des Hauses.
 
-Dafür gibt es drei Felder pro Gerät, ganz unten im Bearbeiten-Formular unter *Notizen*. Bearbeiten lassen sie sich mit Pro; vorhandene Angaben bleiben auch ohne Lizenz sichtbar.
+Dafür gibt es vier Felder pro Gerät, ganz unten im Bearbeiten-Formular unter *Notizen*. Bearbeiten lassen sie sich mit Pro; vorhandene Angaben bleiben auch ohne Lizenz sichtbar.
 
 **„Funktioniert ohne Home Assistant?"** — drei Möglichkeiten: *Unbekannt* (Voreinstellung, nichts wird ausgegeben), *Ja, läuft auch ohne HA*, *Nein, braucht HA*. Bei *Ja* oder *Nein* erscheint darunter ein Hinweisfeld für den Klartext: „Schalter direkt an der Wand", „Thermostat lässt sich am Gerät stellen", „ohne HA gar nicht bedienbar".
 
 **„Wandschalter überbrückt?"** (*neu in 3.1.0*) — für den Rückbau der wichtigste Punkt: Wurde für dieses Gerät ein Lichtschalter überbrückt, geht die Lampe nach dem Ausbau sonst nicht mehr. Drei Möglichkeiten (*Unbekannt*, *Ja, Schalter überbrückt bzw. entkoppelt*, *Nein*) und ein Hinweisfeld: welcher Schalter, welche Dose — oder welche Einstellung, denn oft ist gar nichts geklemmt, sondern der Aktor umgestellt (z. B. Shelly im Modus „detached"). Erscheint auf der Detailseite unter der Überschrift „Wandschalter". Im selben Kasten stehen „Abhängigkeit von Home Assistant" (die Angabe aus „Funktioniert ohne Home Assistant?") und „Externer Link".
+
+**„Fest verbaut?“** (*neu in 3.2.0*) — sitzt das Gerät fest in Wand, Dose oder Verteilung (Unterputz-Aktor, Wandschalter, Einbausteckdose, Rollladenaktor)? Dann bleibt es beim Auszug im Haus, und der Ausbau ist Elektrikerarbeit; ein Zwischenstecker oder eine Lampe zieht dagegen mit um. Drei Möglichkeiten: *Unbekannt*, *Ja, fest verbaut*, *Nein, steckbar bzw. lose*. Beim Import aus Home Assistant belegt die App das Feld vor: Geräte der Typen Steckdose, Lichtschalter, Aktor/Relais und Rollladen bekommen *Ja*, sofern sie nicht mit Batterie oder Akku laufen (ein Funktaster klebt nur an der Wand). Die App füllt nur leere Felder und trägt nie von sich aus *Nein* ein. Die Vorbelegung ist ein Vorschlag — bei einem Zwischenstecker, der als Aktor/Relais erkannt wurde, stimmt sie nicht; dort auf *Nein* stellen. Für schon vorhandene Geräte holt *Einstellungen → Geräte neu kategorisieren → Vorschau & gezielt zuordnen* die Vorbelegung nach. Auf der Detailseite steht die Angabe im Kasten mit den Übergabe-Angaben, in der Geräteliste lässt sich danach filtern (*Fest verbaut: alle*).
 
 **„Externer Link"** — ein Verweis in ein anderes System: das Dokument in Paperless-ngx, die Handbuchseite des Herstellers, ein Eintrag im eigenen Wiki. Der Link steht auf der Detailseite und öffnet sich in einem neuen Fenster. Ein bloßer Name wie `paperless.local/x` reicht, `https://` wird automatisch ergänzt.
 
@@ -375,6 +405,7 @@ Die Export-Vorlage **„Rückbau/Elektriker"** (*PDF / Excel exportieren... → 
 
 - Nr, Typ, Bezeichnung, Hersteller, Modell
 - Standort, Etage
+- Fest verbaut (seit 3.2.0)
 - Netzwerk, Stromversorgung
 - Ohne HA nutzbar + Hinweis
 - Wandschalter überbrückt + Hinweis
@@ -385,16 +416,16 @@ Bewusst **ohne** Seriennummern, Kaufdaten und Garantie: Das ist die Liste, die o
 
 Die Spalte *Integration* ist seit 3.0.0 nicht mehr dabei — `fritz` oder `bosch_shc` sind Home-Assistant-Interna und sagen einem Handwerker nichts.
 
-Die Vorlage **„Notfallmappe"** (*neu in 3.1.0*) ist die Mappe für den Zählerschrank — für den Elektriker, Nachbarn oder Makler, den Angehörige im Notfall holen: Gerät, Etage und Standort, Hersteller, Modell, Seriennummer, Stromversorgung, läuft-ohne-HA, überbrückte Schalter, Kaufdatum, Garantie, Link zur Anleitung, Funktion und Anmerkungen. Ohne Netzwerkdetails. Kennwörter gehören nicht hinein — die App speichert grundsätzlich keine; ein Hinweis im Anmerkungsfeld, wo die Zugangsdaten liegen (Passwortmanager, Ordner), genügt.
+Die Vorlage **„Notfallmappe"** (*neu in 3.1.0*) ist die Mappe für den Zählerschrank — für den Elektriker, Nachbarn oder Makler, den Angehörige im Notfall holen: Gerät, Etage und Standort, Hersteller, Modell, Seriennummer, Stromversorgung, läuft-ohne-HA, überbrückte Schalter, Kaufdatum, Garantie, Link zur Anleitung, Funktion und Anmerkungen. Ohne Netzwerkdetails. Kennwörter gehören nicht hinein — die App speichert grundsätzlich keine; ein Hinweis im Anmerkungsfeld, wo die Zugangsdaten liegen (Passwortmanager, Ordner), genügt. Seit 3.2.0 steht auch „Fest verbaut“ darin.
 
 **Alle Vorlagen im Vergleich:**
 
 | Vorlage | Für wen | Enthält |
 |---|---|---|
 | Versicherung | Sachbearbeiter im Schadensfall | Gerät, Seriennummer, Kaufdatum, Garantie, Standort, Link zur Rechnung |
-| Rückbau/Elektriker | Handwerker vor Ort | Gerät, Standort, Netz, Strom, läuft-ohne-HA, überbrückte Schalter, Link — keine Kaufdaten |
+| Rückbau/Elektriker | Handwerker vor Ort | Gerät, Standort, Netz, Strom, läuft-ohne-HA, überbrückte Schalter, Link — keine Kaufdaten, fest verbaut (seit 3.2.0) |
 | Nachlass | Angehörige | Gerät, Seriennummer, Kaufdatum, Garantie, Standort, läuft-ohne-HA, Link |
-| Notfallmappe | Helfer, den Angehörige holen | Gerät, Standort, Seriennummer, Strom, läuft-ohne-HA, überbrückte Schalter, Kaufdatum, Garantie, Link |
+| Notfallmappe | Helfer, den Angehörige holen | Gerät, Standort, Seriennummer, Strom, läuft-ohne-HA, überbrückte Schalter, Kaufdatum, Garantie, Link, fest verbaut (seit 3.2.0) |
 
 Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat heraus, rund zehn Seiten bei 300 Geräten. Detailseiten je Gerät gibt es mit **Alle Felder** (ebenfalls unter *Vorlagen*) oder wenn Sie die Felder von Hand zusammenstellen. Die eigene Feldauswahl merkt sich die App seit 3.1.0 auf dem Server — sie gilt also auch auf dem Handy oder nach dem Löschen der Browserdaten.
 
@@ -421,11 +452,48 @@ Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat herau
 - **Foto-Vorschau**: Hat ein Gerät ein Foto, zeigt die Liste es als kleine Vorschau (seit 3.1.0).
 - **Donut-Charts** und **Top-10-Listen** im Dashboard sind klickbar — der Klick auf einen Hersteller-Balken setzt einen Hersteller-Filter und springt in die Geräteliste.
 - **Filter-Chips** über der Liste (z.B. „Nach Hersteller (Top 10): BOSCH ×") zeigen den aktiven Filter, das X entfernt ihn.
-- **Sortierung**: Dropdown rechts. Optionen: Zuletzt geändert (Default), Name A-Z/Z-A, Typ, Hersteller, Standort, Inventarnummer (seit 3.2.0; „0002“ vor „0010“, Geräte ohne Nummer am Ende), Garantie (am dichtesten Ablauf zuerst). Auswahl ist Session-persistent.
+- **Sortierung**: Dropdown rechts. Optionen: Zuletzt geändert (Default), Name A-Z/Z-A, Typ, Hersteller, Standort, Inventarnummer (seit 3.2.0; „0002“ vor „0010“, Geräte ohne Nummer am Ende), Garantie (am dichtesten Ablauf zuerst). Auswahl ist Session-persistent. Bei **Standort (gruppiert)** zeigt die Liste seit 3.2.0 Raum-Überschriften mit der Zahl der Geräte je Raum; Geräte ohne Raum stehen am Ende unter „Ohne Raum“.
 - **„Nur Hauptgeräte"-Toggle**: blendet Children aus (siehe Kapitel Multi-Channel).
-- **Sammelbearbeitung** (Pro): Mit **Auswählen** über der Liste mehrere Geräte markieren und gemeinsam Typ oder Integration ändern oder sie löschen. Ohne Pro ist der Knopf ausgegraut und trägt den Zusatz „(Pro)".
+- **Sammelbearbeitung** (Pro): Mit **Auswählen** über der Liste mehrere Geräte markieren und gemeinsam *Typ ändern*, *Integration ändern* oder — seit 3.2.0 — **Markieren** wählen: als geprüft oder ungeprüft markieren, in den Fokus nehmen oder daraus entfernen, „Fest verbaut“ auf ja, nein oder unbekannt setzen. **Löschen** verschiebt die Auswahl in den Papierkorb. Ohne Pro ist der Knopf ausgegraut und trägt den Zusatz „(Pro)“. Behoben in 3.2.0: Typ- und Integrationswechsel per Sammelbearbeitung kommen jetzt auf dem Server an (siehe „Nach dem Update auf 3.2.0“).
+- **Pflegestand** (seit 3.2.0): Das Auswahlfeld *Pflegestand: alle* über der Liste zeigt nur *Ungeprüft*, *Geprüft* oder *Im Fokus* (siehe Kapitel „Pflegestand“).
+- **Fest verbaut** (seit 3.2.0, Pro): Das Auswahlfeld *Fest verbaut: alle* daneben filtert nach ja, nein oder unbekannt.
+- **Filter zurücksetzen** unter einer leeren Trefferliste hebt alle Filter auf einmal auf.
 
 ![Geräteliste, nach Inventarnummer sortiert](screenshots/de_geraete.png)
+
+![Geräteliste nach Standort gruppiert, mit Geprüft-Häkchen und Fokus-Marker](screenshots/de_geraete_raum.png)
+
+---
+
+## Pflegestand: geprüft, im Fokus, fehlende Angaben
+
+*Neu in 3.2.0.* Nach einem Import stehen schnell 200 bis 400 Geräte in der Liste. Der Pflegestand zeigt, wie weit Sie mit dem Durchsehen sind und was noch fehlt. Die Marker und Filter sind kostenlos; die drei Übergabe-Angaben zählen nur mit Pro mit, weil sie sich nur mit Pro eintragen lassen.
+
+### Geprüft und „Im Fokus“
+
+- **Geprüft:** Der Kreis unten links an jeder Gerätekarte hakt das Gerät ab (grünes Häkchen); ein zweiter Klick nimmt das Häkchen zurück. Auf der Detailseite steht derselbe Schalter als **Geprüft** bzw. **Ungeprüft** unter dem Namen. Geprüft heißt: Dieses Gerät ist durchgesehen, so wie es ist.
+- **Im Fokus:** Der Schalter **Im Fokus behalten** daneben markiert Geräte, die Sie im Auge behalten wollen — Garantie läuft aus, Batterie schwächelt, Beleg fehlt noch. In der Liste trägt das Gerät dann ein gelbes Warndreieck hinter dem Namen.
+- Beide Marker sind seit 3.2.0 **auf dem Server gespeichert** und damit auf jedem Gerät und in jedem Browser gleich. Bis 3.1.1 stand das Häkchen nur im jeweiligen Browser; vorhandene Häkchen übernimmt die App beim ersten Öffnen einmalig (siehe „Nach dem Update auf 3.2.0“).
+- In der Änderungshistorie erscheinen die Marker nicht — sie sind Arbeitsnotizen, keine Gerätedaten.
+- Für viele Geräte auf einmal: **Auswählen** → **Markieren** (Pro).
+
+### Übersicht auf der Startseite
+
+Der Abschnitt **Pflegestand** auf dem Dashboard zeigt:
+
+- den Fortschritt („25 von 46 Geräten geprüft“) mit Balken,
+- die Knöpfe **Ungeprüft: N** und **Im Fokus: N** — ein Klick öffnet die Geräteliste mit genau diesen Geräten,
+- darunter die **fehlenden Angaben**: Raum, Hersteller, Modell, Seriennummer, Anschaffungsdatum und — mit Pro — „Funktioniert ohne HA?“, „Fest verbaut?“ und „Wandschalter überbrückt?“ (Letzteres nur bei Lichtschalter, Leuchtmittel, Aktor/Relais und Schalter/Taster). Ein Klick auf eine Zeile filtert die Liste auf die Geräte, denen diese Angabe fehlt; der Filter steht dann als Chip „Fehlt: …“ über der Liste.
+
+Gezählt werden dabei nur **ungeprüfte** Geräte. Wer ein Gerät abhakt, obwohl die Seriennummer fehlt, hat entschieden, dass es so in Ordnung ist — es taucht in der Übersicht nicht mehr auf.
+
+![Pflegestand auf der Startseite](screenshots/de_pflegestand.png)
+
+### Hinweis auf der Detailseite
+
+Solange ein Gerät nicht geprüft ist, steht auf seiner Detailseite ein gestrichelter Kasten **„Noch offen: …“** mit den fehlenden Angaben. Über **Bearbeiten** eintragen — oder das Gerät als geprüft markieren, dann verschwindet der Hinweis.
+
+**Typischer Ablauf nach einem Import:** Liste auf *Ungeprüft* stellen, nach *Standort (gruppiert)* sortieren und Raum für Raum durchgehen: Angaben ergänzen, abhaken, Unklares in den Fokus nehmen.
 
 ---
 
@@ -474,6 +542,10 @@ Bug bis v2.5.3 (fpdf2 + Custom Header + multi_cell-Seitenwechsel). Ab v2.6.0 wer
 ### „Wo ist der Lizenzschlüssel hinterlegt? Was passiert beim Add-on-Update?"
 
 Lizenz wird im Add-on-Daten-Ordner als `license.json` gespeichert (von HA gemanaged). Add-on-Updates erhalten ihn. Reinstallation = neue Eingabe nötig.
+
+### „Bei anderen Benutzern fehlt die Geräteverwaltung in der Seitenleiste.“
+
+Home Assistant zeigt Add-ons in der Seitenleiste nur Benutzern mit Administratorrechten; das ist die Voreinstellung von Home Assistant für Add-ons (`panel_admin`), nicht eine Einstellung der Geräteverwaltung. Benutzer ohne Administratorrechte sehen den Eintrag nicht. Wer die Liste weitergeben will, ohne jemanden zum Administrator zu machen, nutzt den PDF-/Excel-Export (Pro) oder den JSON-Export.
 
 ### „Welche Sprachen?"
 
@@ -531,7 +603,7 @@ Bug bis v2.5.2 — der Import lief länger als das HA-Ingress-HTTP-Timeout. Ab v
 
 **Wo die Daten liegen:** Alle Gerätedaten, Fotos, Einbauort-Bilder und Dokumente bleiben in Ihrer Home-Assistant-Installation (Datenverzeichnis des Add-ons). Für den Offline-Betrieb speichert zusätzlich der Browser jedes Geräts, mit dem Sie die App öffnen, die Gerätedaten und das Gerätefoto. Einbauort-Bilder und Dokumente liegen nur auf dem Server, nicht im Browser. Die App enthält kein Tracking und keine Analyse-Werkzeuge.
 
-**Was das Add-on nach außen schickt:** Nur den Lizenzschlüssel samt Installationskennung an den Zahlungsanbieter Lemon Squeezy — beim Aktivieren und zur gelegentlichen Prüfung. Gerätedaten verlassen Ihre Installation nur, wenn Sie selbst exportieren, einen Diagnose-Bericht absenden oder Geräte per MQTT an Ihren eigenen Broker veröffentlichen.
+**Was das Add-on nach außen schickt:** Seit 3.2.0 prüft das Add-on den Lizenzschlüssel selbst. Beim Aktivieren und Deaktivieren schickt es eine Prüfsumme des Schlüssels (nicht den Schlüssel selbst) und eine zufällige Installationskennung an unseren Lizenzdienst (`geraeteverwaltung-lizenz.pages.dev`, betrieben bei Cloudflare), damit die drei Installationen je Schlüssel gezählt werden können. Nur vor 3.2.0 bei Lemon Squeezy gekaufte Schlüssel, die das Add-on noch nicht kennt, fragt es weiterhin dort ab — längstens bis Lemon Squeezy den Betrieb am 31.03.2027 einstellt. Gerätedaten verlassen Ihre Installation nur, wenn Sie selbst exportieren, einen Diagnose-Bericht absenden oder Geräte per MQTT an Ihren eigenen Broker veröffentlichen.
 
 **Gewährleistung:** Die Software wird ohne Gewähr bereitgestellt; maßgeblich sind die Lizenzbedingungen im GitHub-Repository.
 

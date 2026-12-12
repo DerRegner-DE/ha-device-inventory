@@ -75,10 +75,12 @@ FIELD_LABELS: dict[str, str] = {
     # v3.2.0 (Forum #93)
     "inventarnummer": "Inventarnummer",
     "sachgesamtheit": "Sachgesamtheit",
+    # v3.2.0 (Roadmap Nr. 26)
+    "fest_verbaut": "Fest verbaut",
 }
 
 # Felder, die sprachneutral als yes/no gespeichert werden.
-YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt", "sachgesamtheit"}
+YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt", "sachgesamtheit", "fest_verbaut"}
 
 # Als Text formatierte Spalten: Excel macht sonst beim Bearbeiten aus "0001"
 # eine 1, und der Re-Import kennt die Nullen nicht mehr.
@@ -119,6 +121,7 @@ FIELD_WIDTHS: dict[str, int] = {
     "schalter_gebrueckt_hinweis": 34,
     "inventarnummer": 16,
     "sachgesamtheit": 14,
+    "fest_verbaut": 13,
 }
 
 DEFAULT_FIELDS: list[str] = [

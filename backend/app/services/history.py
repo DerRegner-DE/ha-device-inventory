@@ -33,6 +33,9 @@ TRACKED_FIELDS = {
     "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
     # v3.2.0 (Forum #93): Inventarnummer
     "inventarnummer", "sachgesamtheit",
+    # v3.2.0 (Roadmap Nr. 26). Die Pflegestand-Marker (reviewed, focus) sind
+    # Arbeitsnotizen und stehen bewusst nicht in der Historie.
+    "fest_verbaut",
 }
 
 

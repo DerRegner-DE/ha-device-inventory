@@ -5,13 +5,14 @@ import { db, type Photo } from "../db/schema";
 import { getAreaName, getFloorForArea, getDeviceTypeLabel } from "../utils/constants";
 import { t } from "../i18n";
 import { useLanguage } from "../i18n";
-import { apiDelete, apiGet, apiPost, apiPut, getPhotoUrl, getDocuments, getDocumentUrl, deleteDocument, uploadDocument, addDocumentLink, type DocumentItem } from "../api/client";
+import { apiDelete, apiGet, apiPost, getPhotoUrl, getDocuments, getDocumentUrl, deleteDocument, uploadDocument, addDocumentLink, type DocumentItem } from "../api/client";
 import { showUndoToast } from "./UndoToast";
 import { AttachmentsSection } from "./AttachmentsSection";
 import { HistorySection } from "./HistorySection";
 import { MergeDialog } from "./MergeDialog";
 import { hasFeature } from "../license";
 import { localConflicts, type InventoryConflict } from "../utils/inventory";
+import { missingFields, missingLabelKey, setCareFlag } from "../utils/care";
 
 /** Map device integration/type to HA setup URL */
 function getHaSetupUrl(device: { ha_device_id?: string; integration?: string; typ?: string; hersteller?: string }): string | null {
@@ -111,6 +112,11 @@ export function DeviceDetail({ uuid }: DeviceDetailProps) {
   useLanguage();
   const { device, loading } = useDevice(uuid);
   const [reviewedLocal, setReviewedLocal] = useState<number | null>(null);
+  const [focusLocal, setFocusLocal] = useState<number | null>(null);
+  // Nach dem Speichern gilt wieder der Datensatz (auch bei Aenderung von
+  // einem anderen Browser aus).
+  useEffect(() => { setReviewedLocal(null); }, [device?.reviewed]);
+  useEffect(() => { setFocusLocal(null); }, [device?.focus]);
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const blobUrlRef = useRef<string | null>(null);
@@ -185,6 +191,10 @@ export function DeviceDetail({ uuid }: DeviceDetailProps) {
     );
   }
 
+  // v3.2.0 (Roadmap Nr. 9): Pflegestand dieses Geraets
+  const isReviewed = reviewedLocal !== null ? reviewedLocal === 1 : device.reviewed === 1;
+  const isFocus = focusLocal !== null ? focusLocal === 1 : device.focus === 1;
+  const missing = missingFields(device, hasFeature("ha_sync"));
   const floor = device.standort_area_id
     ? getFloorForArea(device.standort_area_id)
     : undefined;
@@ -268,35 +278,52 @@ export function DeviceDetail({ uuid }: DeviceDetailProps) {
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#1F4E79]/10 dark:bg-[#1F4E79]/20 text-[#1F4E79] dark:text-[#7ab5d6]">
               {t(getDeviceTypeLabel(device.typ))}
             </span>
-            {(() => {
-              const isReviewed = reviewedLocal !== null ? reviewedLocal === 1 : (device as any).reviewed === 1;
-              return (
-                <button
-                  onClick={async (e) => {
-                    e.stopPropagation();
-                    const newVal = isReviewed ? 0 : 1;
-                    setReviewedLocal(newVal);
-                    await db.devices.update(device.uuid, { reviewed: newVal } as any);
-                    try {
-                      await apiPut(`/devices/${device.uuid}`, { reviewed: newVal }, "device", device.uuid);
-                    } catch { /* queued offline */ }
-                  }}
-                  class={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
-                    isReviewed
-                      ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
-                      : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-yellow-100 dark:hover:bg-yellow-900/30"
-                  }`}
-                  title={isReviewed ? "Als ungeprüft markieren" : "Als geprüft markieren"}
-                >
-                  {isReviewed ? (
-                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
-                  ) : (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 20 20" stroke="currentColor"><circle cx="10" cy="10" r="7" stroke-width="1.5" /></svg>
-                  )}
-                  {isReviewed ? "✓" : "○"}
-                </button>
-              );
-            })()}
+            {/* v3.2.0 (Roadmap Nr. 9): Pflegestand -- geprueft und "im Fokus
+                behalten". Beides seit 3.2.0 am Server gespeichert. */}
+            <div class="flex flex-wrap gap-1.5 mt-1.5">
+              <button
+                type="button"
+                onClick={async (e) => {
+                  e.stopPropagation();
+                  setReviewedLocal(isReviewed ? 0 : 1);
+                  await setCareFlag(device.uuid, "reviewed", !isReviewed);
+                }}
+                class={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+                  isReviewed
+                    ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
+                    : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-green-50 dark:hover:bg-green-900/20"
+                }`}
+                title={isReviewed ? t("care.markUnreviewed") : t("care.markReviewed")}
+                aria-pressed={isReviewed}
+              >
+                {isReviewed ? (
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                ) : (
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 20 20" stroke="currentColor"><circle cx="10" cy="10" r="7" stroke-width="1.5" /></svg>
+                )}
+                {isReviewed ? t("care.reviewed") : t("care.unreviewed")}
+              </button>
+              <button
+                type="button"
+                onClick={async (e) => {
+                  e.stopPropagation();
+                  setFocusLocal(isFocus ? 0 : 1);
+                  await setCareFlag(device.uuid, "focus", !isFocus);
+                }}
+                class={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+                  isFocus
+                    ? "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400"
+                    : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                }`}
+                title={isFocus ? t("care.unsetFocus") : t("care.setFocus")}
+                aria-pressed={isFocus}
+              >
+                <svg class="w-3.5 h-3.5" fill={isFocus ? "currentColor" : "none"} viewBox="0 0 20 20" stroke="currentColor" stroke-width={isFocus ? 0 : 1.5}>
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92z" clip-rule="evenodd" />
+                </svg>
+                {isFocus ? t("care.focus") : t("care.setFocus")}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -346,8 +373,27 @@ export function DeviceDetail({ uuid }: DeviceDetailProps) {
 
       {/* v3.0.0: Uebergabe-Doku — bewusst als eigene Karte ueber den
           Notizen, damit sie beim Durchblaettern nicht untergeht. */}
-      {(device.ohne_ha || device.schalter_gebrueckt || device.external_url) && (
+      {/* v3.2.0 (Roadmap Nr. 9): Was fehlt diesem Geraet noch? Nur solange es
+          nicht als geprueft abgehakt ist. */}
+      {!isReviewed && missing.length > 0 && (
+        <div class="rounded-xl border border-dashed border-gray-300 dark:border-gray-600 px-4 py-3 text-xs text-gray-600 dark:text-gray-300" data-testid="care-missing">
+          <span class="font-medium">{t("care.missingTitle")}</span>{" "}
+          {missing.map((k) => t(missingLabelKey(k))).join(", ")}
+          <span class="block text-[11px] text-gray-400 dark:text-gray-500 mt-1">{t("care.missingHint")}</span>
+        </div>
+      )}
+
+      {(device.ohne_ha || device.schalter_gebrueckt || device.fest_verbaut || device.external_url) && (
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 space-y-3">
+          {/* v3.2.0 (Roadmap Nr. 26): fest verbaut */}
+          {device.fest_verbaut && (
+            <div>
+              <h3 class="text-xs font-medium text-gray-400 dark:text-gray-500 mb-1">{t("detail.hardwired")}</h3>
+              <p class="text-sm text-gray-700 dark:text-gray-300">
+                {device.fest_verbaut === "yes" ? t("detail.hardwiredYes") : t("detail.hardwiredNo")}
+              </p>
+            </div>
+          )}
           {/* v3.1.0 (Roadmap Nr. 19): ueberbrueckter Wandschalter */}
           {device.schalter_gebrueckt && (
             <div>

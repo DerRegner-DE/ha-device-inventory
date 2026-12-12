@@ -45,6 +45,9 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
     "rueckbau": [
         "nr", "typ", "bezeichnung", "hersteller", "modell",
         "standort_name", "standort_floor_id",
+        # v3.2.0 (Roadmap Nr. 26): fest verbaut = bleibt im Haus, Ausbau ist
+        # Elektrikerarbeit. Steht direkt beim Ort.
+        "fest_verbaut",
         "netzwerk", "stromversorgung",
         "ohne_ha", "ohne_ha_hinweis",
         # v3.1.0 (Roadmap Nr. 19, Forum 92177): Pflichtspalte. Wer zurueckbaut,
@@ -62,6 +65,7 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
         "nr", "typ", "bezeichnung", "hersteller", "modell",
         "seriennummer",
         "standort_floor_id", "standort_name",
+        "fest_verbaut",
         "stromversorgung",
         "ohne_ha", "ohne_ha_hinweis",
         "schalter_gebrueckt", "schalter_gebrueckt_hinweis",

@@ -1,6 +1,8 @@
+import { Fragment } from "preact";
 import { useState, useCallback, useEffect, useRef, useMemo } from "preact/hooks";
 import { liveQuery } from "dexie";
-import { useDevices, type WarrantyStatus, type SortKey } from "../hooks/useDevices";
+import { useDevices, type WarrantyStatus, type SortKey, type CareFilter, type FestFilter } from "../hooks/useDevices";
+import { missingLabelKey, setCareFlagBulk, type MissingKey } from "../utils/care";
 import { DeviceCard } from "./DeviceCard";
 import { EmptyStart } from "./EmptyStart";
 import { FilterBar } from "./FilterBar";
@@ -9,7 +11,7 @@ import { t } from "../i18n";
 import { useLanguage } from "../i18n";
 import { getDeviceLimit, hasFeature } from "../license";
 import { useLicense } from "../license/useLicense";
-import { apiPost } from "../api/client";
+import { apiPost, apiPut } from "../api/client";
 import { showUndoToast } from "./UndoToast";
 import { db, type Device } from "../db/schema";
 import { DEVICE_TYPES, INTEGRATIONS } from "../utils/constants";
@@ -80,12 +82,27 @@ export function DeviceList() {
   const clearIntegration = useCallback(() => { sessionStorage.removeItem("gv_filter_integration"); _setActiveIntegration(""); }, []);
   const clearManufacturer = useCallback(() => { sessionStorage.removeItem("gv_filter_manufacturer"); _setActiveManufacturer(""); }, []);
   const clearArea = useCallback(() => { sessionStorage.removeItem("gv_filter_area"); _setActiveArea(""); }, []);
+  // v3.2.0 (Roadmap Nr. 9 / Nr. 26): Pflegestand, "fest verbaut" und "Angabe
+  // fehlt" als Filter. Sie wirken zusaetzlich zu den Filtern aus den Grafiken.
+  const [activeCare, _setActiveCare] = useState(() => sessionStorage.getItem("gv_filter_care") || "");
+  const [activeFest, _setActiveFest] = useState(() => sessionStorage.getItem("gv_filter_fest") || "");
+  const [activeMissing, _setActiveMissing] = useState(() => sessionStorage.getItem("gv_filter_missing") || "");
+  const setSessionFilter = (key: string, setter: (v: string) => void) => (v: string) => {
+    if (v) sessionStorage.setItem(key, v);
+    else sessionStorage.removeItem(key);
+    setter(v);
+  };
+  const setActiveCare = useCallback(setSessionFilter("gv_filter_care", _setActiveCare), []);
+  const setActiveFest = useCallback(setSessionFilter("gv_filter_fest", _setActiveFest), []);
+  const setActiveMissing = useCallback(setSessionFilter("gv_filter_missing", _setActiveMissing), []);
+  const isPro = hasFeature("ha_sync");
   const deviceLimit = getDeviceLimit();
   const [selectMode, setSelectMode] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkAction, setBulkAction] = useState<string | null>(null);
   const [bulkValue, setBulkValue] = useState("");
   const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkError, setBulkError] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const confirmTimer = useRef<number | null>(null);
 
@@ -113,7 +130,27 @@ export function DeviceList() {
     // auf die Standard-Reihenfolge.
     sort: sortKey === "inventarnummer_asc" && !hasFeature("ha_sync") ? "updated_desc" : sortKey,
     parentsOnly: parentsOnly || undefined,
+    care: (activeCare || undefined) as CareFilter | undefined,
+    // "fest verbaut" ist ein Pro-Uebergabe-Feld; ohne Lizenz greift der
+    // (evtl. noch gespeicherte) Filter nicht.
+    festVerbaut: isPro ? ((activeFest || undefined) as FestFilter | undefined) : undefined,
+    missing: (activeMissing || undefined) as MissingKey | "any" | undefined,
+    pro: isPro,
   });
+
+  // v3.2.0 (Roadmap Nr. 26): Sortierung "Raum" zeigt Raum-Ueberschriften.
+  const groupByRoom = sortKey === "standort_asc";
+  const roomCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    if (groupByRoom) for (const d of devices) {
+      const room = d.standort_name || "";
+      m.set(room, (m.get(room) ?? 0) + 1);
+    }
+    return m;
+  }, [devices, groupByRoom]);
+  const anyFilter = !!(search || activeType || activeNetwork || activePower || activeWarranty ||
+    activeIntegration || activeManufacturer || activeArea || parentsOnly ||
+    activeCare || (isPro && activeFest) || activeMissing);
 
   // Count children we're hiding so the toggle UI can show how many are
   // collapsed (e.g. "Nur Hauptgeräte (24 Kinder ausgeblendet)").
@@ -186,6 +223,14 @@ export function DeviceList() {
     const areaName = allDevices.find((d) => d.standort_area_id === activeArea && d.standort_name)?.standort_name;
     extraChips.push({ label: `${t("detail.location")}: ${areaName || activeArea}`, onClear: clearArea });
   }
+  if (activeMissing) {
+    extraChips.push({
+      label: activeMissing === "any"
+        ? t("care.filterMissingAny")
+        : t("care.filterMissing", { field: t(missingLabelKey(activeMissing as MissingKey)) }),
+      onClear: () => setActiveMissing(""),
+    });
+  }
 
   const toggleSelect = (uuid: string) => {
     setSelected((prev) => {
@@ -209,23 +254,47 @@ export function DeviceList() {
     setSelected(new Set());
     setBulkAction(null);
     setBulkValue("");
+    setBulkError(false);
     setConfirmDelete(false);
     if (confirmTimer.current) { clearTimeout(confirmTimer.current); confirmTimer.current = null; }
   };
 
-  const handleBulkUpdate = async (field: string, value: string) => {
-    if (!value || selected.size === 0) return;
+  // v3.2.0: Der Weg ist ein PUT. Bis 3.1.1 ging hier ein POST hinaus, der
+  // Server antwortete 405, und die Aenderung stand trotzdem in der lokalen
+  // Liste -- sie kam nie am Server (Export, andere Browser, HA) an. Jetzt
+  // wird lokal nur geaendert, was der Server angenommen hat.
+  const handleBulkUpdate = async (field: string, value: string | null) => {
+    if (selected.size === 0) return;
     setBulkBusy(true);
-    try {
-      await apiPost("/devices/bulk/update", {
-        uuids: [...selected],
-        updates: { [field]: value },
-      });
-      await db.devices.where("uuid").anyOf([...selected]).modify((d: any) => { d[field] = value; });
+    setBulkError(false);
+    const uuids = [...selected];
+    const res = await apiPut<{ updated: number }>("/devices/bulk/update", {
+      uuids,
+      updates: { [field]: value },
+    });
+    if (res) {
+      await db.devices.where("uuid").anyOf(uuids).modify((d: any) => { d[field] = value; });
       exitSelectMode();
-    } catch {
-      // silent
+    } else {
+      setBulkError(true);
     }
+    setBulkBusy(false);
+  };
+
+  // v3.2.0 (Roadmap Nr. 9 / Nr. 26): Pflegestand und "fest verbaut" fuer die
+  // Auswahl setzen. Wert = "<feld>:<wert>".
+  const handleBulkMark = async (choice: string) => {
+    if (!choice || selected.size === 0) return;
+    const [field, value] = choice.split(":");
+    if (field === "fest_verbaut") {
+      await handleBulkUpdate("fest_verbaut", value || null);
+      return;
+    }
+    setBulkBusy(true);
+    setBulkError(false);
+    const ok = await setCareFlagBulk([...selected], field as "reviewed" | "focus", value === "1");
+    if (ok) exitSelectMode();
+    else setBulkError(true);
     setBulkBusy(false);
   };
 
@@ -294,6 +363,48 @@ export function DeviceList() {
               </svg>
             </button>
           ))}
+        </div>
+      )}
+
+      {/* v3.2.0 (Roadmap Nr. 9 / Nr. 26): Pflegestand und "fest verbaut".
+          Bleibt auch bei leerem Ergebnis stehen, damit sich der Filter
+          wieder aendern laesst. */}
+      {allDevices.length > 0 && !selectMode && (
+        <div class="px-4 mb-2 flex flex-wrap gap-2">
+          <select
+            value={activeCare}
+            onChange={(e) => setActiveCare((e.target as HTMLSelectElement).value)}
+            class={`text-xs rounded-lg border px-2 py-1 ${
+              activeCare
+                ? "bg-[#1F4E79] text-white border-[#1F4E79]"
+                : "border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300"
+            }`}
+            title={t("care.title")}
+            aria-label={t("care.title")}
+          >
+            <option value="">{t("care.filterAll")}</option>
+            <option value="unreviewed">{t("care.filterUnreviewed")}</option>
+            <option value="reviewed">{t("care.filterReviewed")}</option>
+            <option value="focus">{t("care.filterFocus")}</option>
+          </select>
+          {isPro && (
+            <select
+              value={activeFest}
+              onChange={(e) => setActiveFest((e.target as HTMLSelectElement).value)}
+              class={`text-xs rounded-lg border px-2 py-1 ${
+                activeFest
+                  ? "bg-[#1F4E79] text-white border-[#1F4E79]"
+                  : "border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300"
+              }`}
+              title={t("detail.hardwired")}
+              aria-label={t("detail.hardwired")}
+            >
+              <option value="">{t("care.festAll")}</option>
+              <option value="yes">{t("care.festYes")}</option>
+              <option value="no">{t("care.festNo")}</option>
+              <option value="unknown">{t("care.festUnknown")}</option>
+            </select>
+          )}
         </div>
       )}
 
@@ -385,8 +496,7 @@ export function DeviceList() {
             <div class="animate-spin w-8 h-8 border-2 border-[#1F4E79] border-t-transparent rounded-full mx-auto mb-3" />
             {t("devices.loading")}
           </div>
-        ) : devices.length === 0 && !(search || activeType || activeNetwork || activePower ||
-            activeWarranty || activeIntegration || activeManufacturer || activeArea || parentsOnly) ? (
+        ) : devices.length === 0 && !anyFilter ? (
           <EmptyStart />
         ) : devices.length === 0 ? (
           <div class="text-center py-12 text-gray-400">
@@ -404,8 +514,7 @@ export function DeviceList() {
               />
             </svg>
             <p class="text-sm">{t("devices.noDevicesFound")}</p>
-            {(search || activeType || activeNetwork || activePower || activeWarranty ||
-              activeIntegration || activeManufacturer || activeArea || parentsOnly) && (
+            {anyFilter && (
               <button
                 onClick={() => {
                   setSearch("");
@@ -417,6 +526,9 @@ export function DeviceList() {
                   clearManufacturer();
                   clearArea();
                   setParentsOnly(false);
+                  setActiveCare("");
+                  setActiveFest("");
+                  setActiveMissing("");
                 }}
                 class="mt-2 text-[#1F4E79] text-sm font-medium"
               >
@@ -426,8 +538,22 @@ export function DeviceList() {
           </div>
         ) : (
           <>
-            {devices.map((device) => (
-              <div key={device.uuid} class="flex items-center gap-2">
+            {devices.map((device, idx) => {
+              const room = device.standort_name || "";
+              const showRoom = groupByRoom
+                && (idx === 0 || (devices[idx - 1].standort_name || "") !== room);
+              return (
+              <Fragment key={device.uuid}>
+              {showRoom && (
+                <h3
+                  class="pt-2 px-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"
+                  data-testid="room-heading"
+                >
+                  {room || t("devices.noRoom")}{" "}
+                  <span class="font-normal normal-case">({roomCounts.get(room) ?? 0})</span>
+                </h3>
+              )}
+              <div class="flex items-center gap-2">
                 {selectMode && (
                   <button
                     onClick={() => toggleSelect(device.uuid)}
@@ -444,11 +570,16 @@ export function DeviceList() {
                     )}
                   </button>
                 )}
-                <div class="flex-1">
+                <div class="flex-1 min-w-0">
                   <DeviceCard device={device} />
                 </div>
               </div>
-            ))}
+              </Fragment>
+              );
+            })}
+            {/* Platz fuer die Sammelleiste, damit sie die letzten Karten
+                nicht verdeckt (auf dem Handy ist sie zweizeilig). */}
+            {selectMode && <div class="h-24 sm:h-12" aria-hidden="true" />}
           </>
         )}
       </div>
@@ -463,12 +594,18 @@ export function DeviceList() {
           class="fixed left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 px-4 py-3 z-40"
           style="bottom: calc(4rem + max(env(safe-area-inset-bottom, 0px), 12px));"
         >
+          {bulkError && (
+            <p class="text-xs text-red-600 dark:text-red-400 mb-2" role="alert">{t("bulk.failed")}</p>
+          )}
           {!bulkAction ? (
-            <div class="flex gap-3">
+            // v3.2.0: Mit "Markieren" sind es fuenf Knoepfe. Auf dem Handy
+            // stehen die drei Aktionen oben, Abbrechen und Loeschen darunter;
+            // ab Tablet-Breite alles in einer Zeile wie bisher.
+            <div class="grid grid-cols-3 sm:flex gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={exitSelectMode}
-                class="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
+                class="order-4 sm:order-none flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
               >
                 {t("bulk.cancel")}
               </button>
@@ -488,11 +625,20 @@ export function DeviceList() {
               >
                 {t("bulk.changeIntegration")}
               </button>
+              {/* v3.2.0 (Roadmap Nr. 9 / Nr. 26) */}
+              <button
+                type="button"
+                onClick={() => setBulkAction("mark")}
+                disabled={selected.size === 0}
+                class="flex-1 py-2.5 rounded-xl bg-[#3d7a5f] text-white text-sm font-medium hover:bg-[#336650] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {t("bulk.mark")}
+              </button>
               <button
                 type="button"
                 onClick={handleBulkDeleteClick}
                 disabled={bulkBusy || selected.size === 0}
-                class={`py-2.5 px-4 rounded-xl text-white text-sm font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors ${
+                class={`order-5 sm:order-none col-span-2 sm:col-span-1 py-2.5 px-4 rounded-xl text-white text-sm font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors ${
                   confirmDelete
                     ? "bg-red-700 hover:bg-red-800 ring-2 ring-red-300"
                     : "bg-red-500 hover:bg-red-600"
@@ -519,10 +665,19 @@ export function DeviceList() {
                   sortedIntegrations.map((id) => (
                     <option key={id} value={id}>{id}</option>
                   ))}
+                {bulkAction === "mark" && [
+                  <option key="r1" value="reviewed:1">{t("care.markReviewed")}</option>,
+                  <option key="r0" value="reviewed:0">{t("care.markUnreviewed")}</option>,
+                  <option key="f1" value="focus:1">{t("care.setFocus")}</option>,
+                  <option key="f0" value="focus:0">{t("care.unsetFocus")}</option>,
+                  <option key="v1" value="fest_verbaut:yes">{t("care.festYes")}</option>,
+                  <option key="v0" value="fest_verbaut:no">{t("care.festNo")}</option>,
+                  <option key="vu" value="fest_verbaut:">{t("care.festUnknown")}</option>,
+                ]}
               </select>
               <button
                 type="button"
-                onClick={() => handleBulkUpdate(bulkAction, bulkValue)}
+                onClick={() => (bulkAction === "mark" ? handleBulkMark(bulkValue) : handleBulkUpdate(bulkAction, bulkValue))}
                 disabled={!bulkValue || bulkBusy}
                 class="px-4 py-2 rounded-lg bg-[#1F4E79] text-white text-xs font-medium disabled:opacity-50"
               >
@@ -530,7 +685,7 @@ export function DeviceList() {
               </button>
               <button
                 type="button"
-                onClick={() => { setBulkAction(null); setBulkValue(""); }}
+                onClick={() => { setBulkAction(null); setBulkValue(""); setBulkError(false); }}
                 class="px-3 py-2 text-gray-500 text-xs"
               >
                 {t("bulk.cancel")}

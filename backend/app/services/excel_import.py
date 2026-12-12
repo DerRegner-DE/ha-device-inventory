@@ -42,6 +42,7 @@ IMPORT_FIELDS = [
     "external_url", "ohne_ha", "ohne_ha_hinweis",
     "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
     "inventarnummer", "sachgesamtheit",
+    "fest_verbaut",
 ]
 
 

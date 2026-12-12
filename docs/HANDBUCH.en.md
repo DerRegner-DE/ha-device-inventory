@@ -13,18 +13,20 @@ This manual describes how to set up and use Device Management and answers the mo
 3. [Free and Pro](#free-and-pro)
 4. [Quick start in 5 steps](#quick-start-in-5-steps)
 5. [Recording devices](#recording-devices)
-6. [Import from Home Assistant](#import-from-home-assistant)
-7. [Home Assistant integration (MQTT Discovery)](#home-assistant-integration-mqtt-discovery)
-8. [Multi-channel devices (parent-child)](#multi-channel-devices-parent-child)
-9. [Merging duplicate devices](#merging-duplicate-devices)
-10. [Insurance documentation & estate planning — the typical workflows](#insurance-documentation--estate-planning--the-typical-workflows)
-11. [Import Excel](#import-excel)
-12. [Filters, search and sorting](#filters-search-and-sorting)
-13. [Trash & database snapshots](#trash--database-snapshots)
-14. [Frequently asked questions (FAQ)](#frequently-asked-questions-faq)
-15. [Troubleshooting](#troubleshooting)
-16. [Privacy and legal](#privacy-and-legal)
-17. [Support and contact](#support-and-contact)
+6. [Documenting house installations without Home Assistant](#documenting-house-installations-without-home-assistant)
+7. [Import from Home Assistant](#import-from-home-assistant)
+8. [Home Assistant integration (MQTT Discovery)](#home-assistant-integration-mqtt-discovery)
+9. [Multi-channel devices (parent-child)](#multi-channel-devices-parent-child)
+10. [Merging duplicate devices](#merging-duplicate-devices)
+11. [Insurance documentation & estate planning — the typical workflows](#insurance-documentation--estate-planning--the-typical-workflows)
+12. [Import Excel](#import-excel)
+13. [Filters, search and sorting](#filters-search-and-sorting)
+14. [Review status: reviewed, in focus, missing details](#review-status-reviewed-in-focus-missing-details)
+15. [Trash & database snapshots](#trash--database-snapshots)
+16. [Frequently asked questions (FAQ)](#frequently-asked-questions-faq)
+17. [Troubleshooting](#troubleshooting)
+18. [Privacy and legal](#privacy-and-legal)
+19. [Support and contact](#support-and-contact)
 
 ---
 
@@ -73,6 +75,7 @@ The basic functions are free; a one-time license key unlocks the extended functi
 | Record devices by hand, all basic sections of the form | up to 50 | unlimited |
 | Languages | English | German, English, Spanish, French, Russian |
 | Dashboard, search, filters, sorting, "Parents only", offline mode, sidebar, dark mode | ✓ | ✓ |
+| Review status: mark "reviewed" and "in focus", filter by them, overview of missing details; device list grouped by room (since 3.2.0) | ✓ | ✓ |
 | Your own categories, JSON export | ✓ | ✓ |
 | Merge duplicate devices, clean up self-imports | ✓ | ✓ |
 | Trash, database snapshots, change history | ✓ | ✓ |
@@ -85,6 +88,7 @@ The basic functions are free; a one-time license key unlocks the extended functi
 | Upload, link and delete documents | — | ✓ |
 | Add and delete installation photos | — | ✓ |
 | Edit handover fields ("Works without Home Assistant?", "Wall switch bridged?", "External link") | — | ✓ |
+| Edit "Permanently installed?" and filter by it; prefilled by the HA import (since 3.2.0) | — | ✓ |
 | Bulk editing (*Select*) | — | ✓ |
 | Turn on MQTT, "Test MQTT connection", "Sync all devices now" (and with it the sensors in HA and the *Visit* link) | — | ✓ |
 
@@ -94,7 +98,7 @@ Without a license, Pro buttons are greyed out, carry the suffix "(Pro)" and reac
 
 **Buy:** via the link in the README of the GitHub repository; the key arrives by e-mail with the purchase confirmation. One key is valid for up to three installations and does not expire.
 
-**Activate:** *Settings → License*, enter the key in the *License Key* field, click **Activate**. The Pro functions are unlocked immediately. On activation and occasionally afterwards, the add-on verifies the key with the payment provider Lemon Squeezy; without internet, the last successful check remains valid.
+**Activate:** *Settings → License*, enter the key in the *License Key* field, click **Activate**. The Pro functions are unlocked immediately. Since 3.2.0 the add-on verifies the key itself and needs no internet for that; keys bought earlier remain valid unchanged. When you enter a key, the add-on contacts our license service once so that the three installations can be counted — if the service cannot be reached, Pro is unlocked anyway.
 
 If no e-mail arrives after the purchase: check the spam folder, otherwise write to support@derregner.info.
 
@@ -109,6 +113,12 @@ If no e-mail arrives after the purchase: check the spam folder, otherwise write 
 5. **Complete your first devices**: tap a device in the list, then *Edit*, and enter at least *Purchase Date* and *Warranty Until*, and the purchase price under *Notes*. With Pro, add a photo and installation photos and upload receipts as documents — ready for insurance documentation.
 
 ![Settings with language, Home Assistant import and categories (German interface)](screenshots/de_einstellungen.png)
+
+### After updating to 3.2.0
+
+1. **Open the app once in every browser in which you have ticked devices as reviewed so far.** Up to 3.1.1 the green tick was stored in that browser only. On first opening, the app transfers the existing ticks to the server once; after that they apply on every device.
+2. *Settings → Recategorize devices → Preview & cherry-pick* (Pro) — adds "Permanently installed" to imported devices (see chapter "Handover to someone else"). Look at the preview, uncheck mismatches, apply.
+3. **If you used bulk editing before** (*Select → Change type* or *Change integration*): up to 3.1.1 these changes did not reach the server and existed in the browser only — exports and other devices kept showing the old state. *Settings → Clear cache* shows what the server has; repeat the bulk edit if needed.
 
 ### After updating to 3.1.0
 
@@ -131,7 +141,7 @@ Add new devices via **Add** in the bottom bar; edit existing ones via the detail
 | Network & Power | Network, Power Supply, IP Address, MAC Address |
 | Details | Serial Number, AIN / Article No., Purchase Date, Warranty Until |
 | Home Assistant | Integration, Entity ID, Device ID |
-| Notes | Function, Notes, "Works without Home Assistant?", "Wall switch bridged?", External link (editing the last three: Pro) |
+| Notes | Function, Notes, "Works without Home Assistant?", "Wall switch bridged?", "Permanently installed?" (since 3.2.0), External link (editing the last four: Pro) |
 
 When editing, **Installation photos** (Pro; with a caption, e.g. "behind the cover, top left") and **Documents** (Pro; invoice, manual — as a file or link) appear below. You can take a device photo (Pro) at the top of the form with the camera icon or select it as a file. Without Pro, existing photos, documents and handover details stay visible; the form then shows the note "Editing the handover fields is a Pro feature. Existing entries stay visible." or "Adding or deleting installation photos is a Pro feature." Every change is recorded in the *Change history* on the detail page and can be reverted there individually.
 
@@ -167,6 +177,22 @@ With Pro, you can take photos directly and scan QR codes and barcodes. A MAC add
 
 ---
 
+## Documenting house installations without Home Assistant
+
+Not everything in a house that deserves documentation is connected to Home Assistant: photovoltaics and inverter, battery storage, heat pump, wallbox, pool heating, router and network. These installations in particular are expensive and come with long warranties and maintenance contracts — and whoever takes over the house needs to know where the paperwork is. Device Management keeps them as manually created devices alongside the imported ones. This works without Pro (up to 50 devices) and without any import.
+
+1. **Create categories** (once): under *Settings → Manage categories*, add your own categories such as "PV system", "Battery storage", "Heat pump" or "Wallbox". They are then available in the form and as filter tabs above the device list.
+2. **Create the device** via **Add**: device type and name are mandatory. Manufacturer, model, serial number, location, *Purchase Date* and *Warranty Until* are also useful.
+3. **Record under "Notes" what a stranger needs to know:** in *Function* what the installation is for; in the *Notes* field the installer, maintenance contract, meter number and where the folder with the paperwork is. Passwords do not belong there — a hint where they are kept (password manager) is enough.
+4. **With Pro:** set *Works without Home Assistant?* to *Yes, works without HA* if the installation runs on its own, *Permanently installed?* to *Yes, permanently installed*, enter the manufacturer portal or the manual under *External link*, upload invoice, commissioning report and data sheet as documents and take a photo of the type plate.
+5. **Output:** the presets *Emergency folder* and *Estate planning* in the PDF/Excel export (Pro) contain these devices like all others.
+
+If an installation consists of several parts (inverter, storage, meter), create each part separately. If the parts carry the same number in your inventory, tick **Asset group** for each of them (see "Inventory number and asset group").
+
+If an installation is connected to Home Assistant later after all, the import creates it as a new device. On the detail page, **Merge with another device …** combines both entries: the details of the target device remain, empty fields are filled from the other entry.
+
+---
+
 ## Import from Home Assistant
 
 *Pro. Preview and exclusion list new in 3.2.0.* Under *Settings → Home Assistant Import → Import HA Devices*, Device Management takes over devices from Home Assistant: name, manufacturer, model, firmware, room and floor, integration, network, serial number, MAC address and power supply, as far as Home Assistant knows them. On large installations the import runs in the background with a progress bar.
@@ -180,6 +206,8 @@ The button first opens the preview. It shows only the devices the import would *
 3. **Import N** starts the import. If there is nothing new, the button reads **Only update existing**.
 
 The import always updates existing devices: it fills serial number and MAC address into empty fields and resets the assignment of sub-devices (see [Multi-channel devices](#multi-channel-devices-parent-child)). Values you entered by hand in these fields stay, and the inventory number is never overwritten. The result appears below the button, e.g. “5 new devices imported (7 HA devices checked) (2 unchecked and excluded from now on)”.
+
+![Import preview: new devices by room, can be unchecked (German interface)](screenshots/de_import_vorschau.png)
 
 ### Devices you removed on purpose stay out
 
@@ -361,11 +389,13 @@ Network details (MAC, IP, firmware, integration) have been deliberately excluded
 
 *New in 3.0.0.* The background: at some point someone else stands in front of the installation — relatives, an electrician, a buyer. This person knows neither Home Assistant nor the history of the house.
 
-For this, each device has three fields, at the very bottom of the edit form under *Notes*. You can edit them with Pro; existing entries stay visible without a license.
+For this, each device has four fields, at the very bottom of the edit form under *Notes*. You can edit them with Pro; existing entries stay visible without a license.
 
 **"Works without Home Assistant?"** — three options: *Unknown* (default, nothing is output), *Yes, works without HA*, *No, needs HA*. With *Yes* or *No*, a note field for plain text appears below: "switch directly on the wall", "thermostat can be set on the device", "cannot be operated at all without HA".
 
 **"Wall switch bridged?"** (*new in 3.1.0*) — the most important point for removal: if a light switch was bridged for this device, the lamp will no longer work after the device is removed. Three options (*Unknown*, *Yes, switch bridged or decoupled*, *No*) and a note field: which switch, which box — or which setting, because often nothing is wired at all, but the actuator is reconfigured (e.g. Shelly in "detached" mode). Appears on the detail page under the heading "Wall switch". The same box shows "Home Assistant dependency" (the answer from "Works without Home Assistant?") and "External link".
+
+**"Permanently installed?"** (*new in 3.2.0*) — is the device fixed in a wall, box or distribution board (flush-mounted actuator, wall switch, built-in socket, shutter actuator)? Then it stays in the house when you move out, and removing it is a job for an electrician; a plug-in adapter or a lamp moves with you. Three options: *Unknown*, *Yes, permanently installed*, *No, plugged in or loose*. The import from Home Assistant prefills the field: devices of the types Outlet, Light Switch, Actuator/Relay and Shutter get *Yes*, unless they run on a battery (a wireless button is only stuck to the wall). The app fills empty fields only and never sets *No* on its own. The prefill is a suggestion — for a plug-in adapter that was detected as Actuator/Relay it is wrong; set that one to *No*. For devices already in the inventory, *Settings → Recategorize devices → Preview & cherry-pick* adds the prefill. On the detail page the value appears in the box with the handover information, and the device list can be filtered by it (*Permanently installed: all*).
 
 **"External link"** — a pointer to another system: the document in Paperless-ngx, the manufacturer's manual page, an entry in your own wiki. The link is shown on the detail page and opens in a new window. A plain name such as `paperless.local/x` is enough; `https://` is added automatically.
 
@@ -375,6 +405,7 @@ The export preset **"Removal/electrician"** (*Export PDF / Excel... → Presets*
 
 - #, Type, Name, Manufacturer, Model
 - Location, Floor
+- Permanently installed (since 3.2.0)
 - Network, Power
 - Works without HA + note
 - Switch bridged + note
@@ -385,16 +416,16 @@ Deliberately **without** serial numbers, purchase data and warranty: this is the
 
 The *Integration* column has been excluded since 3.0.0 — `fritz` or `bosch_shc` are Home Assistant internals and mean nothing to a tradesperson.
 
-The preset **"Emergency folder"** (*new in 3.1.0*) is the folder for the meter cabinet — for the electrician, neighbour or estate agent that relatives call in an emergency: device, floor and location, manufacturer, model, serial number, power supply, works-without-HA, bridged switches, purchase date, warranty, link to the manual, function and notes. Without network details. Passwords do not belong in it — the app never stores any; a note in the notes field saying where the credentials are kept (password manager, folder) is enough.
+The preset **"Emergency folder"** (*new in 3.1.0*) is the folder for the meter cabinet — for the electrician, neighbour or estate agent that relatives call in an emergency: device, floor and location, manufacturer, model, serial number, power supply, works-without-HA, bridged switches, purchase date, warranty, link to the manual, function and notes. Without network details. Passwords do not belong in it — the app never stores any; a note in the notes field saying where the credentials are kept (password manager, folder) is enough. Since 3.2.0 it also contains "Permanently installed".
 
 **All presets compared:**
 
 | Preset | For whom | Contains |
 |---|---|---|
 | Insurance | Claims handler in case of damage | Device, serial number, purchase date, warranty, location, link to the invoice |
-| Removal/electrician | Tradesperson on site | Device, location, network, power, works-without-HA, bridged switches, link — no purchase data |
+| Removal/electrician | Tradesperson on site | Device, location, network, power, works-without-HA, bridged switches, link — no purchase data, permanently installed (since 3.2.0) |
 | Estate planning | Relatives | Device, serial number, purchase date, warranty, location, works-without-HA, link |
-| Emergency folder | Helper called in by relatives | Device, location, serial number, power, works-without-HA, bridged switches, purchase date, warranty, link |
+| Emergency folder | Helper called in by relatives | Device, location, serial number, power, works-without-HA, bridged switches, purchase date, warranty, link, permanently installed (since 3.2.0) |
 
 As a PDF, these four presets produce a compact table in landscape format, about ten pages for 300 devices. You get detail pages per device with **All fields** (also under *Presets*) or if you select the fields manually. Since 3.1.0, the app stores your own field selection on the server — so it also applies on your phone or after clearing the browser data.
 
@@ -421,11 +452,48 @@ As a PDF, these four presets produce a compact table in landscape format, about 
 - **Photo preview**: if a device has a photo, the list shows it as a small preview (since 3.1.0).
 - **Donut charts** and **top 10 lists** in the dashboard are clickable — clicking a manufacturer bar sets a manufacturer filter and jumps to the device list.
 - **Filter chips** above the list (e.g. "By Manufacturer (Top 10): BOSCH ×") show the active filter; the X removes it.
-- **Sorting**: dropdown on the right. Options: Recently edited (default), Name A→Z/Z→A, Type, Manufacturer, Location, Inventory number (since 3.2.0; “0002” before “0010”, devices without a number last), Warranty expiring soon (nearest expiry first). The selection persists for the session.
+- **Sorting**: dropdown on the right. Options: Recently edited (default), Name A→Z/Z→A, Type, Manufacturer, Location, Inventory number (since 3.2.0; “0002” before “0010”, devices without a number last), Warranty expiring soon (nearest expiry first). The selection persists for the session. With **Location (grouped)**, the list shows room headings with the number of devices per room since 3.2.0; devices without a room are listed at the end under "No room".
 - **"Parents only" toggle**: hides children (see chapter Multi-channel).
-- **Bulk editing** (Pro): with **Select** above the list, mark several devices and change their type or integration together, or delete them. Without Pro, the button is greyed out and has the suffix "(Pro)".
+- **Bulk editing** (Pro): use **Select** above the list to mark several devices and choose *Change type*, *Change integration* or — since 3.2.0 — **Mark**: mark as reviewed or not reviewed, put into or remove from focus, set "Permanently installed" to yes, no or unknown. **Delete** moves the selection to the trash. Without Pro the button is greyed out and labelled "(Pro)". Fixed in 3.2.0: type and integration changes made by bulk editing now reach the server (see "After updating to 3.2.0").
+- **Review status** (since 3.2.0): the select box *Review status: all* above the list shows only *Not reviewed*, *Reviewed* or *In focus* (see chapter "Review status").
+- **Permanently installed** (since 3.2.0, Pro): the select box *Permanently installed: all* next to it filters by yes, no or unknown.
+- **Reset filters** below an empty result list clears all filters at once.
 
 ![Device list sorted by inventory number (German interface)](screenshots/de_geraete.png)
+
+![Device list grouped by location, with reviewed ticks and focus marker (German interface)](screenshots/de_geraete_raum.png)
+
+---
+
+## Review status: reviewed, in focus, missing details
+
+*New in 3.2.0.* After an import the list quickly holds 200 to 400 devices. The review status shows how far you have got and what is still missing. Markers and filters are free; the three handover details only count with Pro, because they can only be entered with Pro.
+
+### Reviewed and "In focus"
+
+- **Reviewed:** the circle at the bottom left of every device card ticks the device off (green tick); a second click removes the tick. On the detail page the same switch appears as **Reviewed** or **Not reviewed** below the name. Reviewed means: this device has been looked through, as it is.
+- **In focus:** the switch **Keep in focus** next to it marks devices you want to keep an eye on — warranty running out, weak battery, receipt still missing. In the list the device then carries a yellow warning triangle after its name.
+- Since 3.2.0 both markers are **stored on the server** and therefore identical on every device and in every browser. Up to 3.1.1 the tick existed in the respective browser only; the app transfers existing ticks once on first opening (see "After updating to 3.2.0").
+- The markers do not appear in the change history — they are working notes, not device data.
+- For many devices at once: **Select** → **Mark** (Pro).
+
+### Overview on the dashboard
+
+The section **Review status** on the dashboard shows:
+
+- the progress ("25 of 46 devices reviewed") with a bar,
+- the buttons **Not reviewed: N** and **In focus: N** — a click opens the device list with exactly these devices,
+- below that the **missing details**: room, manufacturer, model, serial number, purchase date and — with Pro — "Works without HA?", "Permanently installed?" and "Wall switch bridged?" (the latter only for Light Switch, Light Bulb, Actuator/Relay and Switch/Button). A click on a row filters the list to the devices that lack this detail; the filter then appears as a chip "Missing: …" above the list.
+
+Only devices that are **not reviewed** are counted. If you tick off a device although its serial number is missing, you have decided that it is fine as it is — it no longer appears in the overview.
+
+![Review status on the dashboard (German interface)](screenshots/de_pflegestand.png)
+
+### Note on the detail page
+
+As long as a device is not reviewed, its detail page shows a dashed box **"Still open: …"** with the missing details. Fill them in via **Edit** — or mark the device as reviewed and the note disappears.
+
+**Typical procedure after an import:** set the list to *Not reviewed*, sort by *Location (grouped)* and go through it room by room: add details, tick off, put unclear ones into focus.
 
 ---
 
@@ -474,6 +542,10 @@ Bug up to v2.5.3 (fpdf2 + custom header + multi_cell page break). From v2.6.0, n
 ### "Where is the license key stored? What happens on an add-on update?"
 
 The license is stored in the add-on data folder as `license.json` (managed by HA). Add-on updates keep it. Reinstallation = re-entry required.
+
+### "Device Management is missing from the sidebar for other users."
+
+Home Assistant shows add-ons in the sidebar only to users with administrator rights; this is Home Assistant's default for add-ons (`panel_admin`), not a setting of Device Management. Users without administrator rights do not see the entry. If you want to pass the list on without making someone an administrator, use the PDF/Excel export (Pro) or the JSON export.
 
 ### "Which languages?"
 
@@ -531,7 +603,7 @@ Bug up to v2.5.2 — the import ran longer than the HA Ingress HTTP timeout. Fro
 
 **Where the data is stored:** All device data, photos, installation photos and documents stay in your Home Assistant installation (the add-on's data directory). For offline mode, the browser of each device you open the app with also stores the device data and the device photo. Installation photos and documents are stored only on the server, not in the browser. The app contains no tracking and no analytics tools.
 
-**What the add-on sends externally:** Only the license key together with an installation ID to the payment provider Lemon Squeezy — on activation and for occasional checks. Device data leaves your installation only if you export it yourself, send a diagnostic report or publish devices via MQTT to your own broker.
+**What the add-on sends externally:** Since 3.2.0 the add-on verifies the license key itself. On activation and deactivation it sends a checksum of the key (not the key itself) and a random installation ID to our license service (`geraeteverwaltung-lizenz.pages.dev`, hosted at Cloudflare) so that the three installations per key can be counted. Only keys bought from Lemon Squeezy before 3.2.0 that the add-on does not know yet are still checked there — at the latest until Lemon Squeezy shuts down on 31 March 2027. Device data leaves your installation only if you export it yourself, send a diagnostic report or publish devices via MQTT to your own broker.
 
 **Warranty:** The software is provided without warranty; the license terms in the GitHub repository apply.
 

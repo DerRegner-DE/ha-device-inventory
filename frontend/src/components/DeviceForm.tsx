@@ -187,6 +187,7 @@ export function DeviceForm({ device }: DeviceFormProps) {
     ohne_ha_hinweis: device?.ohne_ha_hinweis ?? "",
     schalter_gebrueckt: device?.schalter_gebrueckt ?? "",
     schalter_gebrueckt_hinweis: device?.schalter_gebrueckt_hinweis ?? "",
+    fest_verbaut: device?.fest_verbaut ?? "",
     inventarnummer: device?.inventarnummer ?? "",
   });
   // v3.2.0 (Forum #93): Haken "Sachgesamtheit" und Konflikte der Pruefung
@@ -371,6 +372,7 @@ export function DeviceForm({ device }: DeviceFormProps) {
       ohne_ha_hinweis: form.ohne_ha_hinweis || undefined,
       schalter_gebrueckt: (form.schalter_gebrueckt as "yes" | "no" | "") || undefined,
       schalter_gebrueckt_hinweis: form.schalter_gebrueckt_hinweis || undefined,
+      fest_verbaut: (form.fest_verbaut as "yes" | "no" | "") || undefined,
       // v3.2.0: bewusst null statt undefined -- undefined faellt beim
       // Versand weg, dann bliebe eine geloeschte Nummer bzw. ein entfernter
       // Haken auf dem Server stehen.
@@ -903,6 +905,20 @@ export function DeviceForm({ device }: DeviceFormProps) {
               />
             </Field>
           )}
+          {/* v3.2.0 (Roadmap Nr. 26): fest verbaut -- bleibt beim Auszug im
+              Haus, der Ausbau ist Elektrikerarbeit. Beim HA-Import aus dem
+              Geraetetyp vorbelegt, hier jederzeit aenderbar. */}
+          <Field label={t("form.hardwired")} hint={t("form.hardwiredHint")}>
+            <select
+              value={form.fest_verbaut}
+              onChange={(e) => updateField("fest_verbaut", (e.target as HTMLSelectElement).value)}
+              class={inputClass}
+            >
+              <option value="">{t("form.hardwiredUnknown")}</option>
+              <option value="yes">{t("form.hardwiredYes")}</option>
+              <option value="no">{t("form.hardwiredNo")}</option>
+            </select>
+          </Field>
           <Field label={t("form.externalUrl")} hint={t("form.externalUrlHint")}>
             <input
               type="text"

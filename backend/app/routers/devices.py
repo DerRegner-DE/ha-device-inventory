@@ -150,6 +150,18 @@ def get_device(uuid: str):
         return _build_device_response(row, conn)
 
 
+TRI_STATE_FIELDS = ("ohne_ha", "schalter_gebrueckt", "sachgesamtheit", "fest_verbaut")
+# v3.2.0 (Roadmap Nr. 9): Pflegestand-Marker, als 0/1 gespeichert (NOT NULL).
+FLAG_FIELDS = ("reviewed", "focus")
+
+
+def _clean_flag(value: Any) -> int:
+    """0/1 aus allem, was ein Client schickt (true, "1", 1, null ...)."""
+    if isinstance(value, str):
+        return 1 if value.strip().lower() in ("1", "true", "yes", "ja") else 0
+    return 1 if value else 0
+
+
 def _clean_ohne_ha(value: Any) -> str | None:
     """v3.0.0: ``ohne_ha`` is a tri-state stored language-neutrally.
 
@@ -185,6 +197,8 @@ def create_device(body: DeviceCreate, background_tasks: BackgroundTasks):
         "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
         # v3.2.0 (Forum #93): eigene Inventarnummer + Sachgesamtheit
         "inventarnummer", "sachgesamtheit",
+        # v3.2.0 (Roadmap Nr. 26 / Nr. 9)
+        "fest_verbaut", "reviewed", "focus",
     ]
     for f in optional:
         val = getattr(body, f, None)
@@ -196,9 +210,12 @@ def create_device(body: DeviceCreate, background_tasks: BackgroundTasks):
     # aufgeloest und laeuft auf 401.
     if fields.get("external_url"):
         fields["external_url"] = normalize_link_url(str(fields["external_url"]))
-    for tri in ("ohne_ha", "schalter_gebrueckt", "sachgesamtheit"):
+    for tri in TRI_STATE_FIELDS:
         if fields.get(tri) is not None:
             fields[tri] = _clean_ohne_ha(fields[tri])
+    for flag in FLAG_FIELDS:
+        if flag in fields:
+            fields[flag] = _clean_flag(fields[flag])
     if "inventarnummer" in fields:
         fields["inventarnummer"] = inventory.clean_inventarnummer(fields["inventarnummer"])
 
@@ -250,9 +267,12 @@ def update_device(uuid: str, body: DeviceUpdate, background_tasks: BackgroundTas
     # v3.0.0: siehe create_device — Link absolut machen, Tri-State saeubern.
     if update_data.get("external_url"):
         update_data["external_url"] = normalize_link_url(str(update_data["external_url"]))
-    for tri in ("ohne_ha", "schalter_gebrueckt", "sachgesamtheit"):
+    for tri in TRI_STATE_FIELDS:
         if tri in update_data:
             update_data[tri] = _clean_ohne_ha(update_data[tri])
+    for flag in FLAG_FIELDS:
+        if flag in update_data:
+            update_data[flag] = _clean_flag(update_data[flag])
     if "inventarnummer" in update_data:
         update_data["inventarnummer"] = inventory.clean_inventarnummer(update_data["inventarnummer"])
 
@@ -538,6 +558,43 @@ def bulk_purge_trash(body: BulkDeleteBody):
     return {"purged": len(ids), "total": len(body.uuids)}
 
 
+class BulkFlagsBody(BaseModel):
+    uuids: list[str]
+    reviewed: bool | None = None
+    focus: bool | None = None
+
+
+@router.put("/bulk/flags")
+def bulk_set_flags(body: BulkFlagsBody):
+    """v3.2.0 (Roadmap Nr. 9): Pflegestand fuer viele Geraete setzen.
+
+    Eigener Weg neben ``/bulk/update``: die Marker sind Arbeitsnotizen, kein
+    Eingriff in die Geraetedaten -- deshalb ohne Schnappschuss und ohne
+    Verlaufseintrag. Der Browser nutzt ihn auch, um Haekchen nachzureichen,
+    die bis 3.1.1 nur lokal gespeichert waren.
+    """
+    if not body.uuids:
+        raise HTTPException(status_code=400, detail="No UUIDs provided")
+    sets = []
+    params: list[Any] = []
+    for flag in FLAG_FIELDS:
+        value = getattr(body, flag)
+        if value is not None:
+            sets.append(f"{flag} = ?")
+            params.append(1 if value else 0)
+    if not sets:
+        raise HTTPException(status_code=400, detail="No flags to set")
+    sets.append("updated_at = datetime('now')")
+    sets.append("sync_version = sync_version + 1")
+    placeholders = ", ".join(["?"] * len(body.uuids))
+    with get_db() as conn:
+        cursor = conn.execute(
+            f"UPDATE devices SET {', '.join(sets)} WHERE uuid IN ({placeholders}) AND deleted_at IS NULL",
+            params + body.uuids,
+        )
+        return {"updated": cursor.rowcount, "total": len(body.uuids)}
+
+
 @router.put("/bulk/update")
 def bulk_update_devices(body: BulkUpdateBody):
     """Update multiple devices with the same field values."""
@@ -547,6 +604,14 @@ def bulk_update_devices(body: BulkUpdateBody):
     update_data = body.updates.model_dump(exclude_unset=True)
     if not update_data:
         raise HTTPException(status_code=400, detail="No fields to update")
+    # v3.2.0: Sammelbearbeitung setzt jetzt auch "fest verbaut" und den
+    # Pflegestand -- gleiche Saeuberung wie beim Einzelgeraet.
+    for tri in TRI_STATE_FIELDS:
+        if tri in update_data:
+            update_data[tri] = _clean_ohne_ha(update_data[tri])
+    for flag in FLAG_FIELDS:
+        if flag in update_data:
+            update_data[flag] = _clean_flag(update_data[flag])
 
     create_snapshot("bulk_update")
 

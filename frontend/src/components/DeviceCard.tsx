@@ -1,8 +1,8 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { navigate } from "../utils/navigate";
 import { type Device } from "../db/schema";
-import { db } from "../db/schema";
-import { apiPut, getPhotoUrl } from "../api/client";
+import { getPhotoUrl } from "../api/client";
+import { setCareFlag } from "../utils/care";
 import { getAreaName, getDeviceTypeLabel } from "../utils/constants";
 import { t } from "../i18n";
 import { useLanguage } from "../i18n";
@@ -14,7 +14,11 @@ interface DeviceCardProps {
 
 export function DeviceCard({ device }: DeviceCardProps) {
   useLanguage();
-  const [reviewed, setReviewed] = useState<number>((device as any).reviewed ?? 0);
+  // Sofortige Rueckmeldung beim Klick; danach gilt wieder der Datensatz
+  // (auch wenn ein anderer Browser das Haekchen gesetzt hat).
+  const [reviewedLocal, setReviewedLocal] = useState<number | null>(null);
+  useEffect(() => { setReviewedLocal(null); }, [device.reviewed]);
+  const reviewed = reviewedLocal ?? device.reviewed ?? 0;
   const primaryPhoto = device.photos?.find((p) => p.is_primary) ?? device.photos?.[0];
   const thumbUrl = primaryPhoto ? `${getPhotoUrl(primaryPhoto.uuid)}?thumb=1` : null;
   const [thumbFailed, setThumbFailed] = useState(false);
@@ -23,11 +27,8 @@ export function DeviceCard({ device }: DeviceCardProps) {
     e.stopPropagation();
     e.preventDefault();
     const newVal = reviewed === 1 ? 0 : 1;
-    setReviewed(newVal);
-    await db.devices.update(device.uuid, { reviewed: newVal } as any);
-    try {
-      await apiPut(`/devices/${device.uuid}`, { reviewed: newVal }, "device", device.uuid);
-    } catch { /* queued offline */ }
+    setReviewedLocal(newVal);
+    await setCareFlag(device.uuid, "reviewed", newVal === 1);
   };
 
   return (
@@ -57,7 +58,8 @@ export function DeviceCard({ device }: DeviceCardProps) {
           class={`absolute -bottom-1 -left-1 rounded-full bg-white dark:bg-gray-800 cursor-pointer transition-colors ${
             reviewed === 1 ? "text-green-500" : "text-gray-300 dark:text-gray-600 hover:text-green-400"
           }`}
-          title={reviewed === 1 ? "Als ungeprüft markieren" : "Als geprüft markieren"}
+          title={reviewed === 1 ? t("care.markUnreviewed") : t("care.markReviewed")}
+          aria-label={reviewed === 1 ? t("care.markUnreviewed") : t("care.markReviewed")}
         >
           {reviewed === 1 ? (
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -80,6 +82,14 @@ export function DeviceCard({ device }: DeviceCardProps) {
             </span>
           )}
           {device.bezeichnung}
+          {/* v3.2.0 (Roadmap Nr. 9): "im Fokus behalten" */}
+          {device.focus === 1 && (
+            <span class="ml-1.5 inline-flex align-middle text-amber-500" title={t("care.focus")} aria-label={t("care.focus")}>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          )}
         </h3>
         {device.modell && (
           <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{device.modell}</p>

@@ -254,13 +254,17 @@ def test_running_number_is_never_truncated():
     Nr-Spalte die schmalste ist und derselben Kuerzung unterlag wie Text
     (Testrunde 05.09.2026)."""
     from fpdf import FPDF
-    from app.services.pdf_export import _compute_col_widths, _fit
+    from app.services.pdf_export import _compute_col_widths, _fit, _widen_number_column
 
     fields = EXPORT_FIELD_PRESETS["rueckbau"]
     pdf = FPDF(orientation="L")
     pdf.add_page()
     pdf.set_font("Helvetica", "", 7)
     widths = _compute_col_widths(fields, pdf.w - pdf.l_margin - pdf.r_margin)
+    # Wie der Export selbst: Seit 3.2.0 hat die Vorlage 17 Spalten ("fest
+    # verbaut" kam dazu), die Grundbreite allein reicht fuer vier Stellen
+    # nicht mehr -- die Nr-Spalte wird an die Geraetezahl angepasst.
+    widths = _widen_number_column(pdf, fields, widths, 1000)
     nr_width = widths[fields.index("nr")]
 
     # Vierstellig muss in die Spalte passen, ohne dass gekuerzt werden muss.
@@ -363,13 +367,17 @@ def test_running_number_is_never_truncated():
     Nr-Spalte die schmalste ist und derselben Kuerzung unterlag wie Text
     (Testrunde 05.09.2026)."""
     from fpdf import FPDF
-    from app.services.pdf_export import _compute_col_widths, _fit
+    from app.services.pdf_export import _compute_col_widths, _fit, _widen_number_column
 
     fields = EXPORT_FIELD_PRESETS["rueckbau"]
     pdf = FPDF(orientation="L")
     pdf.add_page()
     pdf.set_font("Helvetica", "", 7)
     widths = _compute_col_widths(fields, pdf.w - pdf.l_margin - pdf.r_margin)
+    # Wie der Export selbst: Seit 3.2.0 hat die Vorlage 17 Spalten ("fest
+    # verbaut" kam dazu), die Grundbreite allein reicht fuer vier Stellen
+    # nicht mehr -- die Nr-Spalte wird an die Geraetezahl angepasst.
+    widths = _widen_number_column(pdf, fields, widths, 1000)
     nr_width = widths[fields.index("nr")]
 
     # Vierstellig muss in die Spalte passen, ohne dass gekuerzt werden muss.

@@ -39,7 +39,12 @@ export interface Device {
   // und die Ausnahme "Sachgesamtheit" fuer mehrfach vergebene Nummern.
   inventarnummer?: string | null;
   sachgesamtheit?: "yes" | "no" | "" | null;
+  // v3.2.0 (Roadmap Nr. 26): fest verbaut (Steckdose, Lichtschalter, UP-Aktor)
+  fest_verbaut?: "yes" | "no" | "" | null;
+  // Pflegestand: geprueft (seit v2.1.0, seit 3.2.0 auch am Server) und
+  // "im Fokus behalten" (v3.2.0, Roadmap Nr. 9)
   reviewed?: number;
+  focus?: number;
   created_at: string;
   updated_at: string;
   sync_version: number;

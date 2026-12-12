@@ -14,6 +14,8 @@ interface Change {
   old_network?: string | null;
   new_network?: string | null;
   new_power?: string | null;
+  /** v3.2.0 (Roadmap Nr. 26): "yes", wenn "fest verbaut" vorbelegt wuerde. */
+  new_fest_verbaut?: string | null;
   evidence: string;
   /** client-only: user unchecked this row → don't apply */
   excluded?: boolean;
@@ -269,6 +271,20 @@ export function RecategorizePreview({ uuids, onClose, onApplied }: Props) {
                                 const ps = POWER_SOURCES.find((p) => p.id === c.new_power);
                                 return ps ? t(ps.labelKey) : c.new_power;
                               })()}
+                            </span>
+                          </div>
+                        )}
+                        {c.new_fest_verbaut === "yes" && (
+                          <div class="flex items-center gap-2 mt-0.5">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">
+                              {t("detail.hardwired")}
+                            </span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                              —
+                            </span>
+                            <span class="text-gray-400">→</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                              {t("common.yes")}
                             </span>
                           </div>
                         )}

@@ -61,6 +61,11 @@ export function HistorySection({ deviceUuid, onChanged }: {
     }
     // v3.2.0: Haken "Sachgesamtheit" -- gesetzt = ✓, entfernt erscheint leer.
     if (field === "sachgesamtheit") return v === "yes" ? "✓" : v;
+    // v3.2.0 (Roadmap Nr. 26)
+    if (field === "fest_verbaut") {
+      if (v === "yes") return t("detail.hardwiredYes");
+      if (v === "no") return t("detail.hardwiredNo");
+    }
     return v;
   };
 

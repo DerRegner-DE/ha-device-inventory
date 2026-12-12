@@ -795,6 +795,27 @@ def _guess_power_source(device_entities: list[dict],
     return "Batterie"
 
 
+# v3.2.0 (Roadmap Nr. 26, Entscheidung Matthias 17.11.2026): "fest verbaut"
+# wird aus dem Geraetetyp vorbelegt -- nur mit "yes" und nur in leere Felder.
+# Ein "no" leitet niemand ab: dass ein Sensor NICHT fest verbaut ist, weiss
+# nur der Nutzer.
+FEST_VERBAUT_TYPES = frozenset({"Steckdose", "Lichtschalter", "Aktor/Relais", "Rollladen"})
+_BATTERY_POWER = frozenset({"batterie", "akku"})
+
+
+def guess_fest_verbaut(device_type: str | None, power: str | None) -> str | None:
+    """"yes" fuer Typen, die in der Wand bzw. Dose sitzen, sonst None.
+
+    Batterie-/Akkugeraete bleiben unbekannt: ein Funktaster mit Knopfzelle ist
+    als "Lichtschalter" kategorisiert, haengt aber nur an einem Klebepad.
+    """
+    if not device_type or device_type not in FEST_VERBAUT_TYPES:
+        return None
+    if (power or "").strip().lower() in _BATTERY_POWER:
+        return None
+    return "yes"
+
+
 _MAC_RE = re.compile(r"^[0-9a-f]{2}([:-]?[0-9a-f]{2}){5}$", re.IGNORECASE)
 
 
@@ -1253,9 +1274,9 @@ async def import_ha_devices(
                         standort_area_id, standort_name, standort_floor_id,
                         firmware, integration, netzwerk, stromversorgung,
                         seriennummer, mac_adresse,
-                        ha_device_id, ha_entity_id,
+                        ha_device_id, ha_entity_id, fest_verbaut,
                         sync_version
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)""",
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)""",
                     (
                         uuid,
                         str(device_type),
@@ -1273,6 +1294,7 @@ async def import_ha_devices(
                         mac,
                         str(device_id),
                         str(primary_entity) if primary_entity else None,
+                        guess_fest_verbaut(str(device_type), power),
                     ),
                 )
                 imported += 1
