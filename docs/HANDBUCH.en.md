@@ -1,6 +1,6 @@
 # Device Management — User Manual
 
-Version: v3.1.1 · 2026-10-06
+Version: v3.2.0 · 2026-12-12
 
 This manual describes how to set up and use Device Management and answers the most common questions from the forum. New to the app? Start with the first chapter and the quick start. If you know an older version, go straight to the chapter that raises questions.
 
@@ -511,4 +511,4 @@ Bug up to v2.5.2 — the import ran longer than the HA Ingress HTTP timeout. Fro
 
 ---
 
-Version v3.1.0 · 2026-10-05. For questions not answered here, open an issue on GitHub or send an e-mail to support@derregner.info — the manual is updated with every version.
+Version v3.2.0 · 2026-12-12. For questions not answered here, open an issue on GitHub or send an e-mail to support@derregner.info — the manual is updated with every version.

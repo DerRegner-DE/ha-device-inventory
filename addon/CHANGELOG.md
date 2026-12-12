@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.2.0 (in Arbeit, noch nicht veroeffentlicht)
+## 3.2.0
 
 ### Wichtig: Lizenz funktioniert kuenftig ohne Lemon Squeezy
 

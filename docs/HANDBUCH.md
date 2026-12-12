@@ -1,6 +1,6 @@
 # Geräteverwaltung — Benutzerhandbuch
 
-Stand: v3.1.1 · 2026-10-06
+Stand: v3.2.0 · 2026-12-12
 
 Dieses Handbuch beschreibt Einrichtung und Bedienung der Geräteverwaltung und beantwortet die häufigsten Fragen aus dem Forum. Neu dabei? Dann am besten mit dem ersten Kapitel und dem Schnellstart beginnen. Wer eine ältere Version kennt, springt direkt zum Kapitel, das gerade Fragen aufwirft.
 
@@ -511,4 +511,4 @@ Bug bis v2.5.2 — der Import lief länger als das HA-Ingress-HTTP-Timeout. Ab v
 
 ---
 
-Stand v3.1.0 · 2026-10-05. Fragen, die hier nicht beantwortet sind, gern als Issue auf GitHub oder per E-Mail an support@derregner.info — das Handbuch wird mit jeder Version nachgezogen.
+Stand v3.2.0 · 2026-12-12. Fragen, die hier nicht beantwortet sind, gern als Issue auf GitHub oder per E-Mail an support@derregner.info — das Handbuch wird mit jeder Version nachgezogen.
