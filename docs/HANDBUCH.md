@@ -147,6 +147,7 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 - Die Nummer ist frei wählbar und bleibt genau so stehen, wie sie eingetippt wurde: **führende Nullen bleiben erhalten** („0001“ bleibt „0001“), Buchstaben und Bindestriche sind erlaubt („A-01“).
 - Jede Nummer darf **nur einmal** vergeben sein. Ist sie schon belegt, speichert das Formular nicht und nennt das Gerät, das die Nummer bereits trägt. Groß-/Kleinschreibung und Leerzeichen am Rand zählen dabei nicht („a-01“ und „A-01“ sind dieselbe Nummer). Geräte im Papierkorb zählen nicht mit.
 - **Ausnahme Sachgesamtheit:** Bilden mehrere Geräte zusammen ein Inventargut (z. B. PC mit Monitor und Tastatur), dürfen sie dieselbe Nummer tragen. Dazu bei **jedem** dieser Geräte das Häkchen **„Sachgesamtheit“** setzen. Fehlt der Haken bei einem davon, gilt die Nummer als doppelt.
+- In der Geräteliste steht die Nummer vor dem Gerätenamen; die Liste lässt sich danach sortieren.
 - Nummer und Häkchen lassen sich jederzeit ändern oder leeren. Jede Änderung steht in der Änderungshistorie und lässt sich dort zurücknehmen.
 - Ist eine Nummer trotzdem doppelt vergeben (z. B. durch einen Excel-Import oder ein aus dem Papierkorb geholtes Gerät), zeigt die Detailseite einen gelben Hinweis mit den betroffenen Geräten.
 - Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) gibt es die Spalten *Inventarnummer* und *Sachgesamtheit* zum Auswählen.

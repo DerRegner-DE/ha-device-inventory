@@ -147,6 +147,7 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 - Le numéro est libre et reste exactement tel que saisi : **les zéros en tête sont conservés** (« 0001 » reste « 0001 ») ; lettres et tirets sont autorisés (« A-01 »).
 - Chaque numéro ne peut être attribué **qu'une seule fois**. S'il est déjà pris, le formulaire n'enregistre pas et indique l'appareil qui le porte déjà. Majuscules/minuscules et espaces en début ou fin ne comptent pas (« a-01 » et « A-01 » sont le même numéro). Les appareils dans la corbeille ne sont pas pris en compte.
 - **Exception : ensemble de biens.** Si plusieurs appareils forment ensemble un bien inventorié (p. ex. un PC avec écran et clavier), ils peuvent porter le même numéro. Cochez pour cela **« Ensemble de biens »** sur **chacun** de ces appareils. S'il manque sur l'un d'eux, le numéro est considéré comme doublon.
+- Dans la liste des appareils, le numéro apparaît devant le nom ; la liste peut être triée selon ce numéro.
 - Le numéro et la case peuvent être modifiés ou vidés à tout moment. Chaque modification figure dans l'historique et peut y être annulée.
 - Si un numéro est malgré tout attribué en double (p. ex. par un import Excel ou un appareil restauré depuis la corbeille), la page de détail affiche un avertissement jaune avec les appareils concernés.
 - L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), les colonnes *Numéro d'inventaire* et *Ensemble de biens* sont disponibles.

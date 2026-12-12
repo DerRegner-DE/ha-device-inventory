@@ -147,6 +147,7 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 - El número es libre y se guarda tal como se escribe: **los ceros iniciales se conservan** («0001» sigue siendo «0001»); se admiten letras y guiones («A-01»).
 - Cada número solo puede asignarse **una vez**. Si ya está ocupado, el formulario no guarda y muestra el dispositivo que ya lo lleva. No se distinguen mayúsculas y minúsculas ni los espacios al principio o al final («a-01» y «A-01» son el mismo número). Los dispositivos de la papelera no cuentan.
 - **Excepción: conjunto de bienes.** Si varios dispositivos forman juntos un bien inventariado (p. ej. un PC con monitor y teclado), pueden llevar el mismo número. Para ello, marque la casilla **«Conjunto de bienes»** en **cada uno** de ellos. Si falta en alguno, el número cuenta como duplicado.
+- En la lista de dispositivos el número aparece delante del nombre; la lista puede ordenarse por él.
 - El número y la casilla pueden cambiarse o vaciarse en cualquier momento. Cada cambio aparece en el historial de cambios y puede deshacerse allí.
 - Si aun así un número queda duplicado (p. ej. por una importación de Excel o un dispositivo recuperado de la papelera), la página de detalle muestra un aviso amarillo con los dispositivos afectados.
 - La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel) están disponibles las columnas *Número de inventario* y *Conjunto de bienes*.

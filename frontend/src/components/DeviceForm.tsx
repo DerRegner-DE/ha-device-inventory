@@ -621,7 +621,7 @@ export function DeviceForm({ device }: DeviceFormProps) {
             />
           </Field>
           {/* v3.2.0 (Forum #93): eigene Inventarnummer, z. B. vom Labeldrucker. Pro. */}
-          <fieldset disabled={!invPro} class="m-0 p-0 border-0 min-w-0">
+          <fieldset disabled={!invPro} class="p-0 border-0 min-w-0">
           <Field label={t("form.inventoryNumber") + (invPro ? "" : " (Pro)")} hint={invPro ? t("form.inventoryNumberHint") : t("form.inventoryNumberPro")}>
             <input
               type="text"

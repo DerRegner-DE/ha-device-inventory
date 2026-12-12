@@ -6,6 +6,7 @@ import { apiPut, getPhotoUrl } from "../api/client";
 import { getAreaName, getDeviceTypeLabel } from "../utils/constants";
 import { t } from "../i18n";
 import { useLanguage } from "../i18n";
+import { hasFeature } from "../license";
 
 interface DeviceCardProps {
   device: Device;
@@ -71,6 +72,13 @@ export function DeviceCard({ device }: DeviceCardProps) {
       </div>
       <div class="flex-1 min-w-0">
         <h3 class="font-semibold text-sm text-gray-900 dark:text-gray-100 truncate">
+          {/* v3.2.0: eigene Inventarnummer vor dem Namen (Pro) -- sonst
+              sortiert die Liste nach einem Wert, den man nicht sieht. */}
+          {device.inventarnummer && hasFeature("ha_sync") && (
+            <span class="font-mono text-xs font-medium text-[#1F4E79] dark:text-[#7ab5d6] mr-1.5" title={t("detail.inventoryNumber")}>
+              {device.inventarnummer}
+            </span>
+          )}
           {device.bezeichnung}
         </h3>
         {device.modell && (

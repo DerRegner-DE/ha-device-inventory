@@ -147,6 +147,7 @@ Create your own device types under *Settings → Manage categories*; they then a
 - The number is free-form and is kept exactly as typed: **leading zeros are preserved** (“0001” stays “0001”); letters and hyphens are allowed (“A-01”).
 - Each number may be used **only once**. If it is already taken, the form does not save and names the device that already carries it. Upper/lower case and leading/trailing spaces do not count (“a-01” and “A-01” are the same number). Devices in the trash are ignored.
 - **Exception: asset group.** If several devices together form one inventory item (e.g. a PC with monitor and keyboard), they may share the same number. Tick **“Asset group”** on **every** one of these devices. If the box is missing on one of them, the number counts as a duplicate.
+- In the device list the number appears in front of the device name; the list can be sorted by it.
 - Number and checkbox can be changed or cleared at any time. Every change appears in the change history and can be undone there.
 - If a number still ends up duplicated (e.g. through an Excel import or a device restored from the trash), the detail page shows a yellow notice listing the devices concerned.
 - The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the columns *Inventory number* and *Asset group* are available.

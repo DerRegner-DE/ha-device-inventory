@@ -123,7 +123,11 @@ export function useDevices(
 
       const sortKey: SortKey = filter?.sort || "updated_desc";
       const str = (v: unknown) => (v == null ? "" : String(v)).toLowerCase();
-      return result.sort((a, b) => {
+      // v3.2.0: Kopie sortieren. Dexie 4 liefert aus seinem Abfrage-Cache
+      // dasselbe Array erneut; in-place sortiert bekam setDevices() dieselbe
+      // Referenz, Preact zeichnete nicht neu, und die Liste zeigte beim
+      // Umschalten der Sortierung jeweils die vorherige Reihenfolge.
+      return [...result].sort((a, b) => {
         switch (sortKey) {
           case "bezeichnung_asc":
             return str(a.bezeichnung).localeCompare(str(b.bezeichnung));
