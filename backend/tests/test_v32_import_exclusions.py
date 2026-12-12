@@ -163,6 +163,31 @@ def test_selection_with_decline_keeps_unselected_out(db):
     assert _run(dry_run=True)["candidates"] == []
 
 
+def test_decline_only_what_the_preview_offered(db):
+    """Ein Geraet, das erst nach der Vorschau in HA auftaucht (hier "c"),
+    wird uebersprungen, aber nicht ausgeschlossen."""
+    result = _run(selected_ids=["a"], decline_unselected=True, offered_ids=["a", "b"])
+    assert result["imported"] == 1
+    assert result["declined"] == 1
+    assert result["skipped_unselected"] == 2
+    assert [c["ha_device_id"] for c in _run(dry_run=True)["candidates"]] == ["c"]
+
+
+def test_import_endpoint_passes_offered_ids(db, monkeypatch):
+    from app.routers import ha_proxy
+
+    seen = {}
+
+    async def fake_task(selected_ids=None, decline_unselected=False, offered_ids=None):
+        seen.update(selected=selected_ids, decline=decline_unselected, offered=offered_ids)
+
+    monkeypatch.setattr(ha_proxy, "_run_import_task", fake_task)
+    r = _client().post("/api/ha/import-devices", json={
+        "selected_ids": ["a"], "decline_unselected": True, "offered_ids": ["a", "b"]})
+    assert r.status_code == 200
+    assert seen == {"selected": ["a"], "decline": True, "offered": ["a", "b"]}
+
+
 def test_selection_without_decline_offers_again(db):
     _run(selected_ids=["a"])
     assert sorted(c["ha_device_id"] for c in _run(dry_run=True)["candidates"]) == ["b", "c"]

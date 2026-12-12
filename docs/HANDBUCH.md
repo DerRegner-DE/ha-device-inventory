@@ -13,17 +13,18 @@ Dieses Handbuch beschreibt Einrichtung und Bedienung der Geräteverwaltung und b
 3. [Free und Pro](#free-und-pro)
 4. [Schnellstart in 5 Schritten](#schnellstart-in-5-schritten)
 5. [Geräte erfassen](#geräte-erfassen)
-6. [Home Assistant Integration (MQTT-Discovery)](#home-assistant-integration-mqtt-discovery)
-7. [Multi-Channel-Geräte (Parent-Child)](#multi-channel-geräte-parent-child)
-8. [Doppelte Geräte zusammenführen](#doppelte-geräte-zusammenführen)
-9. [Versicherungs-Doku & Nachlass — die typischen Workflows](#versicherungs-doku--nachlass--die-typischen-workflows)
-10. [Excel importieren](#excel-importieren)
-11. [Filter, Suche und Sortierung](#filter-suche-und-sortierung)
-12. [Papierkorb & Datenbank-Schnappschüsse](#papierkorb--datenbank-schnappschüsse)
-13. [Häufige Fragen (FAQ)](#häufige-fragen-faq)
-14. [Probleme beheben](#probleme-beheben)
-15. [Datenschutz und Rechtliches](#datenschutz-und-rechtliches)
-16. [Support und Kontakt](#support-und-kontakt)
+6. [Import aus Home Assistant](#import-aus-home-assistant)
+7. [Home Assistant Integration (MQTT-Discovery)](#home-assistant-integration-mqtt-discovery)
+8. [Multi-Channel-Geräte (Parent-Child)](#multi-channel-geräte-parent-child)
+9. [Doppelte Geräte zusammenführen](#doppelte-geräte-zusammenführen)
+10. [Versicherungs-Doku & Nachlass — die typischen Workflows](#versicherungs-doku--nachlass--die-typischen-workflows)
+11. [Excel importieren](#excel-importieren)
+12. [Filter, Suche und Sortierung](#filter-suche-und-sortierung)
+13. [Papierkorb & Datenbank-Schnappschüsse](#papierkorb--datenbank-schnappschüsse)
+14. [Häufige Fragen (FAQ)](#häufige-fragen-faq)
+15. [Probleme beheben](#probleme-beheben)
+16. [Datenschutz und Rechtliches](#datenschutz-und-rechtliches)
+17. [Support und Kontakt](#support-und-kontakt)
 
 ---
 
@@ -103,7 +104,7 @@ Kommt nach dem Kauf keine E-Mail an: Spam-Ordner prüfen, sonst an support@derre
 
 1. **Add-on installieren** wie unter [Installation, Update, Deinstallation](#installation-update-deinstallation) beschrieben. Nach der Installation erscheint die Geräteverwaltung als Eintrag in der HA-Seitenleiste.
 2. **Pro-Lizenz aktivieren** unter *Einstellungen → Lizenz*. Ohne Lizenz lassen sich bis zu 50 Geräte von Hand verwalten, die Oberfläche ist dann englisch. Pro sind unter anderem HA-Import, weitere Sprachen, PDF-/Excel-Export, MQTT, Kamera, Scanner, Dokumente, Einbauort-Bilder, Übergabe-Felder und Sammelbearbeitung — die vollständige Liste steht unter [Free und Pro](#free-und-pro).
-3. **HA-Geräte importieren** (Pro) unter *Einstellungen → Home Assistant Import → HA-Geräte importieren*. Der Import kann bei großen Setups (300+) eine Minute dauern; er läuft im Hintergrund mit einer Fortschrittsanzeige. Übernommen werden Name, Hersteller, Modell, Firmware, Raum und Etage, Integration, Netzwerk und — seit 3.1.0 — Seriennummer, MAC-Adresse und Stromversorgung (Batterie/Akku), soweit Home Assistant sie kennt. Ein erneuter Import legt keine Geräte doppelt an und trägt bei vorhandenen Geräten Seriennummer und MAC nur in leere Felder nach. Solange noch kein Gerät erfasst ist, bieten Startseite und Geräteliste dafür den Knopf **Aus Home Assistant importieren** neben **Erstes Gerät hinzufügen** an; er führt direkt zu diesem Abschnitt (seit 3.1.1).
+3. **HA-Geräte importieren** (Pro) unter *Einstellungen → Home Assistant Import → HA-Geräte importieren*. Der Import kann bei großen Setups (300+) eine Minute dauern; er läuft im Hintergrund mit einer Fortschrittsanzeige. Übernommen werden Name, Hersteller, Modell, Firmware, Raum und Etage, Integration, Netzwerk und — seit 3.1.0 — Seriennummer, MAC-Adresse und Stromversorgung (Batterie/Akku), soweit Home Assistant sie kennt. Ein erneuter Import legt keine Geräte doppelt an und trägt bei vorhandenen Geräten Seriennummer und MAC nur in leere Felder nach. Solange noch kein Gerät erfasst ist, bieten Startseite und Geräteliste dafür den Knopf **Aus Home Assistant importieren** neben **Erstes Gerät hinzufügen** an; er führt direkt zu diesem Abschnitt (seit 3.1.1). Seit 3.2.0 zeigt der Knopf zuerst eine Vorschau der neuen Geräte, in der Sie auswählen; siehe [Import aus Home Assistant](#import-aus-home-assistant).
 4. **Optional: MQTT-Discovery aktivieren** (Pro) unter *Einstellungen → Home Assistant Integration → Geräte in HA veröffentlichen* — ob das sinnvoll ist, steht im Kapitel [Home Assistant Integration](#home-assistant-integration-mqtt-discovery).
 5. **Erste Geräte ergänzen**: Ein Gerät in der Liste antippen, dann *Bearbeiten*, und mindestens *Anschaffungsdatum* und *Garantie bis* eintragen, den Kaufpreis unter *Anmerkungen*. Mit Pro Foto und Einbauort-Bilder ergänzen und Belege als Dokumente hochladen — fertig für Versicherungs-Doku.
 
@@ -163,6 +164,39 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 ### Kamera und Scanner
 
 Mit Pro lassen sich Fotos direkt aufnehmen und QR-/Barcodes scannen. Eine MAC-Adresse im Code wird erkannt und eingetragen, sonst landet der Inhalt als Seriennummer im Formular; strukturierte Codes (z. B. `SN:…|MAC:…|MODEL:…`) füllen mehrere Felder auf einmal. Browser geben die Kamera nur über eine verschlüsselte Verbindung frei: über Home Assistant Cloud (Nabu Casa), ein eigenes Zertifikat oder einen Reverse Proxy. Bei Zugriff über `http://<IP>:8123` bleibt die Auswahl eines vorhandenen Bildes möglich, die Kamera nicht.
+
+---
+
+## Import aus Home Assistant
+
+*Pro. Vorschau und Ausschlussliste neu in 3.2.0.* Unter *Einstellungen → Home Assistant Import → HA-Geräte importieren* übernimmt die Geräteverwaltung Geräte aus Home Assistant: Name, Hersteller, Modell, Firmware, Raum und Etage, Integration, Netzwerk, Seriennummer, MAC-Adresse und Stromversorgung, soweit Home Assistant sie kennt. Bei großen Anlagen läuft der Import im Hintergrund mit Fortschrittsanzeige.
+
+### Vorschau: auswählen, was neu dazukommt
+
+Der Knopf öffnet zuerst die Vorschau. Sie zeigt nur die Geräte, die der Import **neu** anlegen würde, nach Raum gruppiert; Geräte ohne Raum stehen unter „Ohne Raum“. Darüber steht, wie viele Geräte neu, schon vorhanden und ausgeschlossen sind.
+
+1. Alle neuen Geräte sind angehakt. Was nicht ins Inventar soll, abwählen. Das Filterfeld hilft bei langen Listen; **Alle auswählen** bzw. **Auswahl aufheben** wirkt auf die gefilterte Liste.
+2. **Nicht angehakte Geräte künftig ausschließen** ist voreingestellt: Abgewählte Geräte tauchen beim nächsten Import nicht wieder auf. Ohne diesen Haken werden sie nur diesmal übersprungen und beim nächsten Mal wieder angeboten.
+3. **N importieren** startet den Import. Gibt es nichts Neues, heißt der Knopf **Nur vorhandene abgleichen**.
+
+Vorhandene Geräte gleicht der Import in jedem Fall ab: Er trägt Seriennummer und MAC-Adresse in leere Felder nach und setzt die Zuordnung von Untergeräten neu (siehe [Multi-Channel-Geräte](#multi-channel-geräte-parent-child)). Von Hand eingetragene Werte in diesen Feldern bleiben stehen, die Inventarnummer wird nie überschrieben. Das Ergebnis steht unter dem Knopf, z. B. „5 neue Geräte importiert (7 HA-Geräte geprüft) (2 abgewählt und künftig ausgeschlossen)“.
+
+### Bewusst entfernte Geräte bleiben draußen
+
+Bis 3.1.1 holte jeder weitere Import auch Geräte zurück, die man nach dem ersten Import gelöscht hatte. Seit 3.2.0 merkt sich die Geräteverwaltung solche Geräte:
+
+- Ein Gerät, das Sie einzeln oder per Auswahl löschen, überspringt der Import, solange es im Papierkorb liegt. Stellen Sie es wieder her, ist es wieder ein normales Gerät.
+- Löschen Sie es endgültig (von Hand oder automatisch nach 30 Tagen), bleibt es ausgeschlossen, bis Sie den Ausschluss aufheben.
+- *Alle Geräte in Papierkorb*, der Excel-Import mit *Ersetzen*, das Zusammenführen von Dubletten und das Aufräumen alter Self-Imports schließen nichts aus; danach lässt sich wie gewohnt frisch importieren.
+- Geräte, die beim Update auf 3.2.0 schon im Papierkorb liegen, gelten einmalig als ausgeschlossen.
+
+### Liste „Vom Import ausgeschlossen“
+
+Unter dem Import-Knopf steht die aufklappbare Liste **Vom Import ausgeschlossen (N)** mit Name, Grund (*im Papierkorb*, *endgültig gelöscht* oder *in der Vorschau abgewählt*) und Datum.
+
+- **Aufheben** nimmt ein Gerät aus der Liste; die nächste Import-Vorschau bietet es wieder an. **Alle aufheben (N)** fragt einmal nach („Wirklich alle N aufheben?“).
+- Geräte im Papierkorb lassen sich hier nicht aufheben; dort steht „Im Papierkorb wiederherstellen“. Sie werden im Papierkorb wiederhergestellt, sonst stünden sie nach dem nächsten Import doppelt da.
+- Ohne Pro ist die Liste sichtbar, Aufheben geht nicht.
 
 ---
 

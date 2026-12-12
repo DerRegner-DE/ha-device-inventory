@@ -157,10 +157,12 @@ Instead of entering devices manually, use the **HA Import** feature:
 
 1. Go to **Settings** > **Home Assistant Import**
 2. Click **Import HA Devices**
-3. The app imports your entire HA device registry -- manufacturers, models, and integrations are mapped automatically
+3. A preview lists the new devices by room, all checked. Uncheck what you don't want and click **Import N** -- manufacturers, models, and integrations are mapped automatically
 4. Review and enrich the imported devices with serial numbers, photos, and warranty dates
 
 The import is safe to run repeatedly -- existing devices are detected and skipped automatically. A re-import fills serial number and MAC address into empty fields of existing devices. It only prevents new twins: devices that were already imported twice are not merged by a re-import -- use *Settings → Possible duplicates* for those.
+
+Since 3.2.0, devices you deleted or unchecked in the preview stay out of later imports. The list **Excluded from import** below the import button shows them; **Lift** brings a device back into the next preview.
 
 ### Pro License
 
@@ -317,10 +319,12 @@ Statt Geräte manuell einzugeben, die **HA-Import**-Funktion nutzen:
 
 1. **Einstellungen** > **Home Assistant Import**
 2. **HA-Geräte importieren** klicken
-3. Die App importiert das gesamte HA-Geräteregister -- Hersteller, Modelle und Integrationen werden automatisch zugeordnet
+3. Eine Vorschau zeigt die neuen Geräte nach Raum, alle angehakt. Nicht Gewünschtes abwählen und **N importieren** klicken -- Hersteller, Modelle und Integrationen werden automatisch zugeordnet
 4. Importierte Geräte mit Seriennummern, Fotos und Garantiedaten anreichern
 
 Der Import kann mehrfach ausgeführt werden -- vorhandene Geräte werden automatisch erkannt und übersprungen. Ein erneuter Import trägt Seriennummer und MAC-Adresse in leere Felder vorhandener Geräte nach. Er verhindert nur neue Zwillinge: Geräte, die schon doppelt importiert wurden, führt ein erneuter Import nicht zusammen -- dafür *Einstellungen → Mögliche Dubletten* nutzen.
+
+Seit 3.2.0 bleiben gelöschte und in der Vorschau abgewählte Geräte bei späteren Importen draußen. Die Liste **Vom Import ausgeschlossen** unter dem Import-Knopf zeigt sie; **Aufheben** bringt ein Gerät in die nächste Vorschau zurück.
 
 ### Pro-Lizenz
 
@@ -476,10 +480,12 @@ Au lieu de saisir les appareils manuellement, utiliser la fonction **Import HA**
 
 1. Aller dans **Paramètres** > **Import Home Assistant**
 2. Cliquer sur **Importer appareils HA**
-3. L'application importe tout votre registre d'appareils HA -- fabricants, modèles et intégrations sont mappés automatiquement
+3. Un aperçu liste les nouveaux appareils par pièce, tous cochés. Décocher ce qui n'est pas souhaité et cliquer sur **Importer N** -- fabricants, modèles et intégrations sont mappés automatiquement
 4. Enrichir les appareils importés avec numéros de série, photos et dates de garantie
 
 L'import peut être exécuté plusieurs fois -- les doublons sont détectés et ignorés automatiquement. Un nouvel import complète le numéro de série et l'adresse MAC dans les champs vides des appareils existants. Il évite seulement les nouveaux jumeaux : les appareils déjà importés en double ne sont pas fusionnés par un nouvel import -- utiliser pour cela *Paramètres → Doublons possibles*.
+
+Depuis 3.2.0, les appareils supprimés ou décochés dans l'aperçu restent hors des imports suivants. La liste **Exclus de l'import** sous le bouton d'import les affiche ; **Lever** ramène un appareil dans le prochain aperçu.
 
 ### Licence Pro
 
@@ -635,10 +641,12 @@ En lugar de introducir dispositivos manualmente, usar la función **Importar de 
 
 1. Ir a **Ajustes** > **Importar Home Assistant**
 2. Clicar **Importar dispositivos HA**
-3. La app importa todo tu registro de dispositivos HA -- fabricantes, modelos e integraciones se mapean automáticamente
+3. Una vista previa lista los dispositivos nuevos por estancia, todos marcados. Desmarcar lo no deseado y pulsar **Importar N** -- fabricantes, modelos e integraciones se mapean automáticamente
 4. Enriquecer los dispositivos importados con números de serie, fotos y fechas de garantía
 
 La importación se puede ejecutar varias veces -- los duplicados se detectan y omiten automáticamente. Una nueva importación completa el número de serie y la dirección MAC en los campos vacíos de los dispositivos existentes. Solo evita gemelos nuevos: los dispositivos ya importados por duplicado no se fusionan con una nueva importación -- para ello, usar *Ajustes → Posibles duplicados*.
+
+Desde la 3.2.0, los dispositivos borrados o desmarcados en la vista previa quedan fuera de las importaciones siguientes. La lista **Excluidos de la importación** bajo el botón de importación los muestra; **Anular** devuelve un dispositivo a la próxima vista previa.
 
 ### Licencia Pro
 
@@ -794,10 +802,12 @@ Cada dispositivo también puede registrar:
 
 1. Перейти в **Настройки** > **Импорт Home Assistant**
 2. Нажать **Импортировать устройства HA**
-3. Приложение импортирует весь реестр устройств HA -- производители, модели и интеграции сопоставляются автоматически
+3. Предпросмотр показывает новые устройства по комнатам, все отмечены. Снять отметку с ненужного и нажать **Импортировать: N** -- производители, модели и интеграции сопоставляются автоматически
 4. Дополнить импортированные устройства серийными номерами, фотографиями и датами гарантии
 
 Импорт можно запускать несколько раз -- дубли определяются и пропускаются автоматически. Повторный импорт дописывает серийный номер и MAC-адрес в пустые поля существующих устройств. Он лишь предотвращает новые дубли-близнецы: устройства, уже импортированные дважды, повторный импорт не объединяет -- для этого используйте *Настройки → Возможные дубликаты*.
+
+С 3.2.0 удалённые и неотмеченные в предпросмотре устройства не попадают в последующие импорты. Список **Исключены из импорта** под кнопкой импорта показывает их; **Отменить** возвращает устройство в следующий предпросмотр.
 
 ### Лицензия Pro
 

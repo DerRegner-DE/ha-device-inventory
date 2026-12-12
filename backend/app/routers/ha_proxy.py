@@ -41,7 +41,8 @@ def _progress_cb(stage: str, current: int, total: int) -> None:
 
 
 async def _run_import_task(selected_ids: list[str] | None = None,
-                           decline_unselected: bool = False) -> None:
+                           decline_unselected: bool = False,
+                           offered_ids: list[str] | None = None) -> None:
     _IMPORT_STATE.update({
         "running": True,
         "stage": "starting",
@@ -57,6 +58,7 @@ async def _run_import_task(selected_ids: list[str] | None = None,
             progress_cb=_progress_cb,
             selected_ids=selected_ids,
             decline_unselected=decline_unselected,
+            offered_ids=offered_ids,
         )
         _IMPORT_STATE.update({
             "running": False,
@@ -160,6 +162,8 @@ class ImportBody(BaseModel):
     nur Ausgeschlossenes bleibt draussen."""
     selected_ids: Optional[list[str]] = None
     decline_unselected: bool = False
+    # Was die Vorschau gezeigt hat; nur daraus wird ausgeschlossen.
+    offered_ids: Optional[list[str]] = None
 
 
 class ExclusionLiftBody(BaseModel):
@@ -216,7 +220,7 @@ async def import_devices_from_ha(body: Optional[ImportBody] = None):
         }
     body = body or ImportBody()
     # Fire-and-forget; the task writes its progress into _IMPORT_STATE.
-    asyncio.create_task(_run_import_task(body.selected_ids, body.decline_unselected))
+    asyncio.create_task(_run_import_task(body.selected_ids, body.decline_unselected, body.offered_ids))
     # Give the task a tick to move out of "idle" so the first poll sees "starting".
     await asyncio.sleep(0)
     return {

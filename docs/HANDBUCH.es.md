@@ -13,17 +13,18 @@ Este manual describe la instalación y el uso de la Gestión de Dispositivos y r
 3. [Free y Pro](#free-y-pro)
 4. [Inicio rápido en 5 pasos](#inicio-rápido-en-5-pasos)
 5. [Registrar dispositivos](#registrar-dispositivos)
-6. [Integración con Home Assistant (MQTT-Discovery)](#integración-con-home-assistant-mqtt-discovery)
-7. [Dispositivos multicanal (Parent-Child)](#dispositivos-multicanal-parent-child)
-8. [Fusionar dispositivos duplicados](#fusionar-dispositivos-duplicados)
-9. [Seguro & herencia — los flujos de trabajo típicos](#seguro--herencia--los-flujos-de-trabajo-típicos)
-10. [Importar Excel](#importar-excel)
-11. [Filtro, búsqueda y orden](#filtro-búsqueda-y-orden)
-12. [Papelera & instantáneas de la base de datos](#papelera--instantáneas-de-la-base-de-datos)
-13. [Preguntas frecuentes (FAQ)](#preguntas-frecuentes-faq)
-14. [Solución de problemas](#solución-de-problemas)
-15. [Protección de datos y aspectos legales](#protección-de-datos-y-aspectos-legales)
-16. [Soporte y contacto](#soporte-y-contacto)
+6. [Importar desde Home Assistant](#importar-desde-home-assistant)
+7. [Integración con Home Assistant (MQTT-Discovery)](#integración-con-home-assistant-mqtt-discovery)
+8. [Dispositivos multicanal (Parent-Child)](#dispositivos-multicanal-parent-child)
+9. [Fusionar dispositivos duplicados](#fusionar-dispositivos-duplicados)
+10. [Seguro & herencia — los flujos de trabajo típicos](#seguro--herencia--los-flujos-de-trabajo-típicos)
+11. [Importar Excel](#importar-excel)
+12. [Filtro, búsqueda y orden](#filtro-búsqueda-y-orden)
+13. [Papelera & instantáneas de la base de datos](#papelera--instantáneas-de-la-base-de-datos)
+14. [Preguntas frecuentes (FAQ)](#preguntas-frecuentes-faq)
+15. [Solución de problemas](#solución-de-problemas)
+16. [Protección de datos y aspectos legales](#protección-de-datos-y-aspectos-legales)
+17. [Soporte y contacto](#soporte-y-contacto)
 
 ---
 
@@ -103,7 +104,7 @@ Si tras la compra no llega ningún correo: revise la carpeta de spam; si no, esc
 
 1. **Instale el complemento** como se describe en [Instalación, actualización, desinstalación](#instalación-actualización-desinstalación). Tras la instalación, la Gestión de Dispositivos aparece como entrada en la barra lateral de HA.
 2. **Active la licencia Pro** en *Ajustes → Licencia*. Sin licencia se pueden gestionar a mano hasta 50 dispositivos y la interfaz está en inglés. Son Pro, entre otras cosas, la importación de HA, los demás idiomas, la exportación a PDF/Excel, MQTT, la cámara, el escáner, los documentos, las fotos de instalación, los campos de traspaso y la edición en lote; la lista completa figura en [Free y Pro](#free-y-pro).
-3. **Importe los dispositivos de HA** (Pro) en *Ajustes → Importar Home Assistant → Importar dispositivos HA*. En instalaciones grandes (300+) la importación puede tardar un minuto; se ejecuta en segundo plano con indicador de progreso. Se importan nombre, fabricante, modelo, firmware, habitación y planta, integración, red y, desde la 3.1.0, número de serie, dirección MAC y alimentación (batería/recargable), siempre que Home Assistant los conozca. Una nueva importación no duplica dispositivos y, en los dispositivos existentes, solo completa el número de serie y la MAC en campos vacíos. Mientras no haya ningún dispositivo registrado, el panel y la lista de dispositivos ofrecen el botón **Importar desde Home Assistant** junto a **Añadir primer dispositivo**; lleva directamente a esta sección (desde la 3.1.1).
+3. **Importe los dispositivos de HA** (Pro) en *Ajustes → Importar Home Assistant → Importar dispositivos HA*. En instalaciones grandes (300+) la importación puede tardar un minuto; se ejecuta en segundo plano con indicador de progreso. Se importan nombre, fabricante, modelo, firmware, habitación y planta, integración, red y, desde la 3.1.0, número de serie, dirección MAC y alimentación (batería/recargable), siempre que Home Assistant los conozca. Una nueva importación no duplica dispositivos y, en los dispositivos existentes, solo completa el número de serie y la MAC en campos vacíos. Mientras no haya ningún dispositivo registrado, el panel y la lista de dispositivos ofrecen el botón **Importar desde Home Assistant** junto a **Añadir primer dispositivo**; lleva directamente a esta sección (desde la 3.1.1). Desde la 3.2.0 el botón muestra primero una vista previa de los dispositivos nuevos, donde usted elige; vea [Importar desde Home Assistant](#importar-desde-home-assistant).
 4. **Opcional: active MQTT-Discovery** (Pro) en *Ajustes → Integración Home Assistant → Publicar dispositivos en HA*. Si tiene sentido o no, se explica en el capítulo [Integración con Home Assistant](#integración-con-home-assistant-mqtt-discovery).
 5. **Complete los primeros dispositivos**: toque un dispositivo de la lista, luego *Editar*, e introduzca como mínimo *Fecha de Compra* y *Garantía hasta*, y el precio de compra en *Notas*. Con Pro, añada una foto y fotos de instalación y suba los comprobantes como documentos: listo para la documentación del seguro.
 
@@ -163,6 +164,39 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 ### Cámara y escáner
 
 Con Pro se pueden tomar fotos directamente y escanear códigos QR y de barras. Una dirección MAC en el código se reconoce y se introduce; si no, el contenido va al formulario como número de serie. Los códigos estructurados (p. ej. `SN:…|MAC:…|MODEL:…`) rellenan varios campos a la vez. Los navegadores solo permiten la cámara a través de una conexión cifrada: mediante Home Assistant Cloud (Nabu Casa), un certificado propio o un proxy inverso. Con acceso mediante `http://<IP>:8123` se puede seguir eligiendo una imagen existente, pero no usar la cámara.
+
+---
+
+## Importar desde Home Assistant
+
+*Pro. Vista previa y lista de exclusiones nuevas en la 3.2.0.* En *Ajustes → Importar Home Assistant → Importar dispositivos HA*, la Gestión de Dispositivos adopta los dispositivos de Home Assistant: nombre, fabricante, modelo, firmware, estancia y planta, integración, red, número de serie, dirección MAC y alimentación, en la medida en que Home Assistant los conozca. En instalaciones grandes la importación se ejecuta en segundo plano con barra de progreso.
+
+### Vista previa: elegir qué se añade
+
+El botón abre primero la vista previa. Muestra solo los dispositivos que la importación **añadiría**, agrupados por estancia; los que no tienen estancia aparecen en «Sin estancia». Encima se indica cuántos son nuevos, cuántos ya existen y cuántos están excluidos.
+
+1. Todos los dispositivos nuevos están marcados. Desmarque lo que no deba entrar en el inventario. El campo de filtro ayuda con listas largas; **Seleccionar todo** o **Deseleccionar todo** actúa sobre la lista filtrada.
+2. **Excluir en el futuro los dispositivos no marcados** viene activado: los dispositivos desmarcados no vuelven a aparecer en la próxima importación. Sin esta casilla solo se omiten esta vez y se ofrecen de nuevo la próxima.
+3. **Importar N** inicia la importación. Si no hay nada nuevo, el botón dice **Solo actualizar existentes**.
+
+La importación actualiza siempre los dispositivos existentes: rellena número de serie y dirección MAC en campos vacíos y vuelve a establecer la asignación de los subdispositivos (vea [Dispositivos multicanal](#dispositivos-multicanal-parent-child)). Los valores introducidos a mano en esos campos se mantienen y el número de inventario nunca se sobrescribe. El resultado aparece bajo el botón.
+
+### Los dispositivos retirados a propósito se quedan fuera
+
+Hasta la 3.1.1, cada importación posterior recuperaba también los dispositivos borrados tras la primera importación. Desde la 3.2.0, la Gestión de Dispositivos los recuerda:
+
+- Un dispositivo que borre individualmente o por selección se omite mientras esté en la papelera. Si lo restaura, vuelve a ser un dispositivo normal.
+- Si lo elimina definitivamente (a mano o automáticamente a los 30 días), sigue excluido hasta que anule la exclusión.
+- *Mover todos los dispositivos a la papelera*, la importación de Excel con *Reemplazar*, la fusión de duplicados y la limpieza de autoimportaciones antiguas no excluyen nada; después puede importar de nuevo como siempre.
+- Los dispositivos que ya estén en la papelera al actualizar a la 3.2.0 se consideran excluidos una vez.
+
+### Lista «Excluidos de la importación»
+
+Bajo el botón de importación está la lista desplegable **Excluidos de la importación (N)** con nombre, motivo (*en la papelera*, *eliminado definitivamente* o *desmarcado en la vista previa*) y fecha.
+
+- **Anular** saca un dispositivo de la lista; la próxima vista previa lo vuelve a ofrecer. **Anular todas (N)** pide confirmación una vez.
+- Los dispositivos en la papelera no se pueden anular aquí; la fila indica «Restaurar desde la papelera». Restáurelos en la papelera; si no, quedarían duplicados tras la próxima importación.
+- Sin Pro la lista es visible, pero no se puede anular.
 
 ---
 

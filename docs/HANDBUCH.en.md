@@ -13,17 +13,18 @@ This manual describes how to set up and use Device Management and answers the mo
 3. [Free and Pro](#free-and-pro)
 4. [Quick start in 5 steps](#quick-start-in-5-steps)
 5. [Recording devices](#recording-devices)
-6. [Home Assistant integration (MQTT Discovery)](#home-assistant-integration-mqtt-discovery)
-7. [Multi-channel devices (parent-child)](#multi-channel-devices-parent-child)
-8. [Merging duplicate devices](#merging-duplicate-devices)
-9. [Insurance documentation & estate planning — the typical workflows](#insurance-documentation--estate-planning--the-typical-workflows)
-10. [Import Excel](#import-excel)
-11. [Filters, search and sorting](#filters-search-and-sorting)
-12. [Trash & database snapshots](#trash--database-snapshots)
-13. [Frequently asked questions (FAQ)](#frequently-asked-questions-faq)
-14. [Troubleshooting](#troubleshooting)
-15. [Privacy and legal](#privacy-and-legal)
-16. [Support and contact](#support-and-contact)
+6. [Import from Home Assistant](#import-from-home-assistant)
+7. [Home Assistant integration (MQTT Discovery)](#home-assistant-integration-mqtt-discovery)
+8. [Multi-channel devices (parent-child)](#multi-channel-devices-parent-child)
+9. [Merging duplicate devices](#merging-duplicate-devices)
+10. [Insurance documentation & estate planning — the typical workflows](#insurance-documentation--estate-planning--the-typical-workflows)
+11. [Import Excel](#import-excel)
+12. [Filters, search and sorting](#filters-search-and-sorting)
+13. [Trash & database snapshots](#trash--database-snapshots)
+14. [Frequently asked questions (FAQ)](#frequently-asked-questions-faq)
+15. [Troubleshooting](#troubleshooting)
+16. [Privacy and legal](#privacy-and-legal)
+17. [Support and contact](#support-and-contact)
 
 ---
 
@@ -103,7 +104,7 @@ If no e-mail arrives after the purchase: check the spam folder, otherwise write 
 
 1. **Install the add-on** as described under [Installation, update, uninstallation](#installation-update-uninstallation). After installation, Device Management appears as an entry in the HA sidebar.
 2. **Activate the Pro license** under *Settings → License*. Without a license you can manage up to 50 devices by hand, and the interface is in English. Pro includes, among other things, HA import, more languages, PDF/Excel export, MQTT, camera, scanner, documents, installation photos, handover fields and bulk editing — the full list is under [Free and Pro](#free-and-pro).
-3. **Import HA devices** (Pro) under *Settings → Home Assistant Import → Import HA Devices*. With large setups (300+), the import can take a minute; it runs in the background with a progress indicator. It imports name, manufacturer, model, firmware, room and floor, integration, network and — since 3.1.0 — serial number, MAC address and power supply (Battery/Rechargeable), as far as Home Assistant knows them. A repeated import does not create duplicate devices; for existing devices it fills in serial number and MAC only where the fields are empty. As long as no device has been recorded, the dashboard and the device list offer the button **Import from Home Assistant** next to **Add first device**; it leads straight to this section (since 3.1.1).
+3. **Import HA devices** (Pro) under *Settings → Home Assistant Import → Import HA Devices*. With large setups (300+), the import can take a minute; it runs in the background with a progress indicator. It imports name, manufacturer, model, firmware, room and floor, integration, network and — since 3.1.0 — serial number, MAC address and power supply (Battery/Rechargeable), as far as Home Assistant knows them. A repeated import does not create duplicate devices; for existing devices it fills in serial number and MAC only where the fields are empty. As long as no device has been recorded, the dashboard and the device list offer the button **Import from Home Assistant** next to **Add first device**; it leads straight to this section (since 3.1.1). Since 3.2.0 the button first shows a preview of the new devices, where you choose; see [Import from Home Assistant](#import-from-home-assistant).
 4. **Optional: enable MQTT Discovery** (Pro) under *Settings → Home Assistant Integration → Publish devices to HA* — whether this makes sense is explained in the chapter [Home Assistant integration](#home-assistant-integration-mqtt-discovery).
 5. **Complete your first devices**: tap a device in the list, then *Edit*, and enter at least *Purchase Date* and *Warranty Until*, and the purchase price under *Notes*. With Pro, add a photo and installation photos and upload receipts as documents — ready for insurance documentation.
 
@@ -163,6 +164,39 @@ Create your own device types under *Settings → Manage categories*; they then a
 ### Camera and scanner
 
 With Pro, you can take photos directly and scan QR codes and barcodes. A MAC address in the code is detected and entered; otherwise the content goes into the form as the serial number. Structured codes (e.g. `SN:…|MAC:…|MODEL:…`) fill several fields at once. Browsers allow the camera only over an encrypted connection: via Home Assistant Cloud (Nabu Casa), your own certificate or a reverse proxy. With access via `http://<IP>:8123`, you can still select an existing image, but not use the camera.
+
+---
+
+## Import from Home Assistant
+
+*Pro. Preview and exclusion list new in 3.2.0.* Under *Settings → Home Assistant Import → Import HA Devices*, Device Management takes over devices from Home Assistant: name, manufacturer, model, firmware, room and floor, integration, network, serial number, MAC address and power supply, as far as Home Assistant knows them. On large installations the import runs in the background with a progress bar.
+
+### Preview: choose what is added
+
+The button first opens the preview. It shows only the devices the import would **add**, grouped by room; devices without a room are listed under “No room”. Above the list you see how many devices are new, already present and excluded.
+
+1. All new devices are checked. Uncheck whatever should not go into the inventory. The filter field helps with long lists; **Select all** or **Deselect all** applies to the filtered list.
+2. **Exclude unchecked devices from future imports** is preset: unchecked devices will not reappear on the next import. Without this checkbox they are only skipped this time and offered again next time.
+3. **Import N** starts the import. If there is nothing new, the button reads **Only update existing**.
+
+The import always updates existing devices: it fills serial number and MAC address into empty fields and resets the assignment of sub-devices (see [Multi-channel devices](#multi-channel-devices-parent-child)). Values you entered by hand in these fields stay, and the inventory number is never overwritten. The result appears below the button, e.g. “5 new devices imported (7 HA devices checked) (2 unchecked and excluded from now on)”.
+
+### Devices you removed on purpose stay out
+
+Up to 3.1.1, every further import also brought back devices you had deleted after the first import. Since 3.2.0, Device Management remembers such devices:
+
+- A device you delete individually or via selection is skipped by the import as long as it is in the trash. If you restore it, it is a normal device again.
+- If you delete it permanently (by hand or automatically after 30 days), it stays excluded until you lift the exclusion.
+- *Move all devices to trash*, the Excel import with *Replace*, merging duplicates and cleaning up old self-imports exclude nothing; afterwards you can import fresh as usual.
+- Devices that are already in the trash when you update to 3.2.0 are treated as excluded once.
+
+### List “Excluded from import”
+
+Below the import button there is the collapsible list **Excluded from import (N)** with name, reason (*in the trash*, *permanently deleted* or *unchecked in the preview*) and date.
+
+- **Lift** removes a device from the list; the next import preview offers it again. **Lift all (N)** asks once (“Really lift all N?”).
+- Devices in the trash cannot be lifted here; the row says “Restore from the trash”. Restore them in the trash, otherwise they would exist twice after the next import.
+- Without Pro the list is visible, but lifting is not possible.
 
 ---
 

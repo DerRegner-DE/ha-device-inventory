@@ -13,17 +13,18 @@ Ce manuel décrit l'installation et l'utilisation de la Gestion des Appareils et
 3. [Free et Pro](#free-et-pro)
 4. [Démarrage rapide en 5 étapes](#démarrage-rapide-en-5-étapes)
 5. [Enregistrer des appareils](#enregistrer-des-appareils)
-6. [Intégration Home Assistant (MQTT-Discovery)](#intégration-home-assistant-mqtt-discovery)
-7. [Appareils multicanaux (parent-enfant)](#appareils-multicanaux-parent-enfant)
-8. [Fusionner les appareils en double](#fusionner-les-appareils-en-double)
-9. [Documentation d'assurance & succession — les workflows types](#documentation-dassurance--succession--les-workflows-types)
-10. [Importer Excel](#importer-excel)
-11. [Filtres, recherche et tri](#filtres-recherche-et-tri)
-12. [Corbeille & instantanés de la base de données](#corbeille--instantanés-de-la-base-de-données)
-13. [Questions fréquentes (FAQ)](#questions-fréquentes-faq)
-14. [Résolution des problèmes](#résolution-des-problèmes)
-15. [Protection des données et mentions légales](#protection-des-données-et-mentions-légales)
-16. [Support et contact](#support-et-contact)
+6. [Import depuis Home Assistant](#import-depuis-home-assistant)
+7. [Intégration Home Assistant (MQTT-Discovery)](#intégration-home-assistant-mqtt-discovery)
+8. [Appareils multicanaux (parent-enfant)](#appareils-multicanaux-parent-enfant)
+9. [Fusionner les appareils en double](#fusionner-les-appareils-en-double)
+10. [Documentation d'assurance & succession — les workflows types](#documentation-dassurance--succession--les-workflows-types)
+11. [Importer Excel](#importer-excel)
+12. [Filtres, recherche et tri](#filtres-recherche-et-tri)
+13. [Corbeille & instantanés de la base de données](#corbeille--instantanés-de-la-base-de-données)
+14. [Questions fréquentes (FAQ)](#questions-fréquentes-faq)
+15. [Résolution des problèmes](#résolution-des-problèmes)
+16. [Protection des données et mentions légales](#protection-des-données-et-mentions-légales)
+17. [Support et contact](#support-et-contact)
 
 ---
 
@@ -103,7 +104,7 @@ Si vous ne recevez pas d'e-mail après l'achat : vérifiez le dossier spam, sin
 
 1. **Installer le module complémentaire** comme décrit dans [Installation, mise à jour, désinstallation](#installation-mise-à-jour-désinstallation). Après l'installation, la Gestion des Appareils apparaît comme entrée dans la barre latérale de HA.
 2. **Activer la licence Pro** sous *Paramètres → Licence*. Sans licence, vous pouvez gérer à la main jusqu'à 50 appareils, l'interface est alors en anglais. Sont Pro, entre autres, l'import HA, les autres langues, l'export PDF/Excel, MQTT, la caméra, le scanner, les documents, les photos d'installation, les champs de remise et l'édition en masse — la liste complète figure sous [Free et Pro](#free-et-pro).
-3. **Importer les appareils HA** (Pro) sous *Paramètres → Import Home Assistant → Importer appareils HA*. Pour les grandes installations (300+), l'import peut durer une minute ; il s'exécute en arrière-plan avec un indicateur de progression. Sont repris : nom, fabricant, modèle, firmware, pièce et étage, intégration, réseau et — depuis 3.1.0 — numéro de série, adresse MAC et alimentation (pile/batterie), dans la mesure où Home Assistant les connaît. Un nouvel import ne crée pas de doublons et, pour les appareils existants, ne complète le numéro de série et la MAC que dans les champs vides. Tant qu'aucun appareil n'est saisi, le tableau de bord et la liste des appareils proposent le bouton **Importer depuis Home Assistant** à côté de **Ajouter le premier appareil** ; il mène directement à cette section (depuis 3.1.1).
+3. **Importer les appareils HA** (Pro) sous *Paramètres → Import Home Assistant → Importer appareils HA*. Pour les grandes installations (300+), l'import peut durer une minute ; il s'exécute en arrière-plan avec un indicateur de progression. Sont repris : nom, fabricant, modèle, firmware, pièce et étage, intégration, réseau et — depuis 3.1.0 — numéro de série, adresse MAC et alimentation (pile/batterie), dans la mesure où Home Assistant les connaît. Un nouvel import ne crée pas de doublons et, pour les appareils existants, ne complète le numéro de série et la MAC que dans les champs vides. Tant qu'aucun appareil n'est saisi, le tableau de bord et la liste des appareils proposent le bouton **Importer depuis Home Assistant** à côté de **Ajouter le premier appareil** ; il mène directement à cette section (depuis 3.1.1). Depuis 3.2.0, le bouton affiche d'abord un aperçu des nouveaux appareils, dans lequel vous choisissez ; voir [Import depuis Home Assistant](#import-depuis-home-assistant).
 4. **Facultatif : activer MQTT-Discovery** (Pro) sous *Paramètres → Intégration Home Assistant → Publier les appareils dans HA* — le chapitre [Intégration Home Assistant](#intégration-home-assistant-mqtt-discovery) explique si c'est utile.
 5. **Compléter les premiers appareils** : touchez un appareil dans la liste, puis *Modifier*, et saisissez au moins *Date d'Achat* et *Garantie jusqu'au*, et le prix d'achat sous *Remarques*. Avec Pro, ajoutez une photo et des photos d'installation et téléversez les justificatifs comme documents — prêt pour la documentation d'assurance.
 
@@ -163,6 +164,39 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 ### Caméra et scanner
 
 Avec Pro, vous pouvez prendre des photos directement et scanner des codes QR/codes-barres. Une adresse MAC contenue dans le code est reconnue et saisie ; sinon, le contenu est placé comme numéro de série dans le formulaire. Les codes structurés (p. ex. `SN:…|MAC:…|MODEL:…`) remplissent plusieurs champs à la fois. Les navigateurs n'autorisent la caméra que via une connexion chiffrée : via Home Assistant Cloud (Nabu Casa), un certificat propre ou un reverse proxy. En accès via `http://<IP>:8123`, la sélection d'une image existante reste possible, la caméra non.
+
+---
+
+## Import depuis Home Assistant
+
+*Pro. Aperçu et liste d'exclusions nouveaux en 3.2.0.* Sous *Paramètres → Import Home Assistant → Importer appareils HA*, la Gestion des Appareils reprend les appareils de Home Assistant : nom, fabricant, modèle, firmware, pièce et étage, intégration, réseau, numéro de série, adresse MAC et alimentation, dans la mesure où Home Assistant les connaît. Sur les grandes installations, l'import tourne en arrière-plan avec une barre de progression.
+
+### Aperçu : choisir ce qui est ajouté
+
+Le bouton ouvre d'abord l'aperçu. Il ne montre que les appareils que l'import **créerait**, regroupés par pièce ; les appareils sans pièce figurent sous « Sans pièce ». Au-dessus s'affiche le nombre d'appareils nouveaux, déjà présents et exclus.
+
+1. Tous les nouveaux appareils sont cochés. Décochez ce qui ne doit pas entrer dans l'inventaire. Le champ de filtre aide pour les longues listes ; **Tout sélectionner** ou **Tout désélectionner** agit sur la liste filtrée.
+2. **Exclure à l'avenir les appareils non cochés** est préréglé : les appareils décochés ne réapparaissent pas au prochain import. Sans cette case, ils sont seulement ignorés cette fois et proposés à nouveau la prochaine fois.
+3. **Importer N** lance l'import. S'il n'y a rien de nouveau, le bouton s'appelle **Mettre à jour l'existant seulement**.
+
+L'import met toujours à jour les appareils existants : il complète numéro de série et adresse MAC dans les champs vides et redéfinit le rattachement des sous-appareils (voir [Appareils multicanaux](#appareils-multicanaux-parent-enfant)). Les valeurs saisies à la main dans ces champs restent, le numéro d'inventaire n'est jamais écrasé. Le résultat s'affiche sous le bouton.
+
+### Les appareils retirés volontairement restent dehors
+
+Jusqu'à 3.1.1, chaque import suivant ramenait aussi les appareils supprimés après le premier import. Depuis 3.2.0, la Gestion des Appareils s'en souvient :
+
+- Un appareil que vous supprimez seul ou par sélection est ignoré par l'import tant qu'il est dans la corbeille. Si vous le restaurez, il redevient un appareil normal.
+- Si vous le supprimez définitivement (à la main ou automatiquement après 30 jours), il reste exclu jusqu'à ce que vous leviez l'exclusion.
+- *Tout mettre à la corbeille*, l'import Excel avec *Remplacer*, la fusion des doublons et le nettoyage des anciens auto-imports n'excluent rien ; vous pouvez ensuite réimporter comme d'habitude.
+- Les appareils déjà dans la corbeille lors de la mise à jour vers 3.2.0 sont considérés une fois comme exclus.
+
+### Liste « Exclus de l'import »
+
+Sous le bouton d'import se trouve la liste dépliable **Exclus de l'import (N)** avec nom, motif (*dans la corbeille*, *supprimé définitivement* ou *décoché dans l'aperçu*) et date.
+
+- **Lever** retire un appareil de la liste ; le prochain aperçu le propose à nouveau. **Tout lever (N)** demande une confirmation.
+- Les appareils dans la corbeille ne peuvent pas être levés ici ; la ligne indique « Restaurer depuis la corbeille ». Restaurez-les dans la corbeille, sinon ils existeraient en double après le prochain import.
+- Sans Pro, la liste est visible, mais lever n'est pas possible.
 
 ---
 

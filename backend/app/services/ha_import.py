@@ -942,6 +942,7 @@ async def import_ha_devices(
     *,
     selected_ids: "set[str] | list[str] | None" = None,
     decline_unselected: bool = False,
+    offered_ids: "set[str] | list[str] | None" = None,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     """
@@ -968,10 +969,15 @@ async def import_ha_devices(
     - ``selected_ids``: nur diese HA-IDs neu anlegen. Mit
       ``decline_unselected=True`` werden die nicht angehakten Kandidaten
       ausgeschlossen, damit sie beim naechsten Import nicht wieder auftauchen.
+    - ``offered_ids``: die HA-IDs, die die Vorschau gezeigt hat. Ist die Liste
+      gesetzt, wird nur ausgeschlossen, was der Nutzer gesehen und abgewaehlt
+      hat. Ein Geraet, das erst zwischen Vorschau und Import in HA auftaucht,
+      wird nur uebersprungen, nicht stillschweigend ausgeschlossen.
     """
     from app.services import import_exclusions
 
     selected = set(selected_ids) if selected_ids is not None else None
+    offered = set(offered_ids) if offered_ids is not None else None
     def _report(stage: str, current: int = 0, total: int = 0) -> None:
         if progress_cb:
             try:
@@ -1233,7 +1239,7 @@ async def import_ha_devices(
                     continue
                 if selected is not None and str(device_id) not in selected:
                     skipped_unselected += 1
-                    if decline_unselected:
+                    if decline_unselected and (offered is None or str(device_id) in offered):
                         import_exclusions.decline(conn, str(device_id), str(name))
                         excluded.add(str(device_id))
                         declined += 1

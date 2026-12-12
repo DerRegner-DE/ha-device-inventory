@@ -16,9 +16,11 @@ Unser bisheriger Zahlungsanbieter Lemon Squeezy stellt den Betrieb zum 31.03.202
 Ein weiterer Import holte bisher alles wieder herein, was man nach dem ersten Import bewusst geloescht hatte. Ab 3.2.0 merkt sich die Geraeteverwaltung solche Geraete:
 
 - Ein Geraet, das Sie einzeln oder per Auswahl loeschen, wird beim naechsten Import uebersprungen, solange es im Papierkorb liegt. Stellen Sie es wieder her, gilt es wieder als normales Geraet.
-- Loeschen Sie es endgueltig (von Hand oder automatisch nach 30 Tagen), bleibt es ausgeschlossen, bis Sie das in den Einstellungen aufheben.
+- Loeschen Sie es endgueltig (von Hand oder automatisch nach 30 Tagen), bleibt es ausgeschlossen, bis Sie den Ausschluss in den Einstellungen aufheben.
 - *Alle Geraete in den Papierkorb* und der Excel-Import mit *Ersetzen* schliessen nichts aus — danach koennen Sie wie gewohnt frisch importieren.
 - Geraete, die beim Update auf 3.2.0 schon im Papierkorb liegen, werden einmalig als ausgeschlossen uebernommen.
+- **Vorschau vor dem Import:** *HA-Geraete importieren* zeigt zuerst die Geraete, die neu dazukaemen, nach Raum gruppiert und alle angehakt. Was nicht ins Inventar soll, waehlen Sie ab. Mit dem voreingestellten Haken *Nicht angehakte Geraete kuenftig ausschliessen* tauchen sie beim naechsten Import nicht wieder auf. Vorhandene Geraete gleicht der Import wie bisher ab (Seriennummer und MAC in leere Felder, Zuordnung von Untergeraeten).
+- **Liste „Vom Import ausgeschlossen":** unter dem Import-Knopf, mit Grund und Datum. *Aufheben* einzeln oder alle; die naechste Vorschau bietet die Geraete dann wieder an. Geraete im Papierkorb werden dort wiederhergestellt statt aufgehoben.
 
 ### Neu: Eigene Inventarnummer mit Ausnahme „Sachgesamtheit"
 

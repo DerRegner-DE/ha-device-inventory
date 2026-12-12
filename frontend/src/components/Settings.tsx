@@ -10,6 +10,8 @@ import { SnapshotManager } from "./SnapshotManager";
 import { TrashView } from "./TrashView";
 import { DuplicatesSection } from "./MergeDialog";
 import { RecategorizePreview } from "./RecategorizePreview";
+import { ImportPreview, type ImportSelection } from "./ImportPreview";
+import { ImportExclusions } from "./ImportExclusions";
 import { ExportPicker } from "./ExportPicker";
 import { ProHint } from "./ProHint";
 import { hasFeature } from "../license";
@@ -45,7 +47,9 @@ export function Settings() {
   }, []);
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState<string | null>(null);
-  const [confirmImport, setConfirmImport] = useState(false);
+  // v3.2.0 (GitHub #28): Vorschau statt Rueckfrage, Ausschlussliste neu laden.
+  const [importPreviewOpen, setImportPreviewOpen] = useState(false);
+  const [exclusionsKey, setExclusionsKey] = useState(0);
   // v2.5.3: live progress for the async HA-import poll loop.
   const [importProgress, setImportProgress] = useState<{ current: number; total: number } | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -242,12 +246,8 @@ export function Settings() {
     setCleaningSelf(false);
   };
 
-  const handleImportHA = async () => {
-    if (!confirmImport) {
-      setConfirmImport(true);
-      return;
-    }
-    setConfirmImport(false);
+  const handleImportHA = async (sel: ImportSelection) => {
+    setImportPreviewOpen(false);
     setImporting(true);
     setImportResult(null);
     setImportProgress(null);
@@ -259,7 +259,7 @@ export function Settings() {
       const start = await fetch(`${getApiBase()}/ha/import-devices`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
+        body: JSON.stringify(sel),
         signal: AbortSignal.timeout(30000),
       });
       if (!start.ok) throw new Error(`HTTP ${start.status}`);
@@ -323,6 +323,13 @@ export function Settings() {
           if (aliased > 0) breakdownParts.push(t("settings.haImportPartAliased", { count: aliased }));
           if (nonPhysical > 0) breakdownParts.push(t("settings.haImportPartNonPhysical", { count: nonPhysical }));
           if (noName > 0) breakdownParts.push(t("settings.haImportPartNoName", { count: noName }));
+          // v3.2.0 (GitHub #28): bewusst entfernte und abgewaehlte Geraete
+          const excludedCount = result.skipped_excluded || 0;
+          if (excludedCount > 0) breakdownParts.push(t("settings.haImportPartExcluded", { count: excludedCount }));
+          const declinedCount = result.declined || 0;
+          const unselected = (result.skipped_unselected || 0) - declinedCount;
+          if (declinedCount > 0) breakdownParts.push(t("settings.haImportPartDeclined", { count: declinedCount }));
+          if (unselected > 0) breakdownParts.push(t("settings.haImportPartUnselected", { count: unselected }));
 
           resultText = breakdownParts.length > 0
             ? `${headline} (${breakdownParts.join(" · ")})`
@@ -338,6 +345,7 @@ export function Settings() {
     }
     setImporting(false);
     setImportProgress(null);
+    setExclusionsKey((k) => k + 1);
   };
 
   const handleRecategorize = async () => {
@@ -594,27 +602,16 @@ export function Settings() {
             {t("settings.haImportDesc")}
           </p>
           <button
-            onClick={handleImportHA}
+            onClick={() => setImportPreviewOpen(true)}
             disabled={importing || !hasHaSync}
-            class={`w-full py-2.5 rounded-xl text-white text-sm font-medium disabled:opacity-50 ${
-              confirmImport ? "bg-amber-500 hover:bg-amber-600" : "bg-[#4CAF50] hover:bg-[#43A047]"
-            }`}
+            class="w-full py-2.5 rounded-xl text-white text-sm font-medium disabled:opacity-50 bg-[#4CAF50] hover:bg-[#43A047]"
           >
-            {importing
-              ? t("settings.haImporting")
-              : confirmImport
-              ? t("common.confirm")
-              : t("settings.haImportButton")}
+            {importing ? t("settings.haImporting") : t("settings.haImportButton")}
             {!hasHaSync && " (Pro)"}
           </button>
           {!hasHaSync && <ProHint />}
-          {confirmImport && (
-            <button
-              onClick={() => setConfirmImport(false)}
-              class="w-full mt-1 text-xs text-gray-400 hover:text-gray-600 text-center"
-            >
-              {t("common.cancel")}
-            </button>
+          {importPreviewOpen && (
+            <ImportPreview onClose={() => setImportPreviewOpen(false)} onConfirm={handleImportHA} />
           )}
           {/* v2.5.3: live progress bar while an async import is polling. */}
           {importing && importProgress && importProgress.total > 0 && (
@@ -653,6 +650,7 @@ export function Settings() {
               )}
             </div>
           )}
+          <ImportExclusions canEdit={hasHaSync} reloadKey={exclusionsKey} />
         </div>
 
         {/* Re-categorize existing devices (v2.4.0) + Preview (v2.4.3) */}
