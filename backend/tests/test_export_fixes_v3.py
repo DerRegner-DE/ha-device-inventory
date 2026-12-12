@@ -79,6 +79,12 @@ def test_versicherung_preset_links_to_the_invoice():
     assert "netzwerk" not in fields
 
 
+def test_versicherung_preset_carries_inventarnummer():
+    fields = EXPORT_FIELD_PRESETS["versicherung"]
+    assert fields.index("inventarnummer") == fields.index("nr") + 1
+    assert "inventarnummer" not in EXPORT_FIELD_PRESETS["rueckbau"]
+
+
 def test_pdf_without_detail_pages_is_smaller():
     devices = [
         {"id": i, "nr": i, "bezeichnung": f"Geraet {i}", "typ": "Sensor",

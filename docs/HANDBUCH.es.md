@@ -41,6 +41,8 @@ Usos típicos:
 
 La app funciona como complemento de Home Assistant con base de datos propia, se puede usar en móvil, tableta y PC y funciona también sin conexión; los cambios se sincronizan en cuanto vuelve la conexión.
 
+![Página de inicio con resumen por tipo, red, alimentación y garantía (interfaz en alemán)](screenshots/de_dashboard.png)
+
 ---
 
 ## Instalación, actualización, desinstalación
@@ -105,6 +107,8 @@ Si tras la compra no llega ningún correo: revise la carpeta de spam; si no, esc
 4. **Opcional: active MQTT-Discovery** (Pro) en *Ajustes → Integración Home Assistant → Publicar dispositivos en HA*. Si tiene sentido o no, se explica en el capítulo [Integración con Home Assistant](#integración-con-home-assistant-mqtt-discovery).
 5. **Complete los primeros dispositivos**: toque un dispositivo de la lista, luego *Editar*, e introduzca como mínimo *Fecha de Compra* y *Garantía hasta*, y el precio de compra en *Notas*. Con Pro, añada una foto y fotos de instalación y suba los comprobantes como documentos: listo para la documentación del seguro.
 
+![Ajustes con idioma, importación de Home Assistant y categorías (interfaz en alemán)](screenshots/de_einstellungen.png)
+
 ### Tras la actualización a 3.1.0
 
 Una vez, en este orden:
@@ -140,6 +144,8 @@ Al editar se añaden debajo **Fotos de instalación** (Pro; con descripción, p.
 
 Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*; después aparecen en todas las listas de selección, en la edición en lote (Pro) y como pestañas de filtro.
 
+![Formulario «Nuevo dispositivo» (interfaz en alemán)](screenshots/de_formular.png)
+
 ### Número de inventario y conjunto de bienes
 
 *Nuevo en 3.2.0, Pro.* Sin Pro se mantiene la numeración correlativa estándar; los números ya introducidos siguen visibles, pero no se pueden modificar. Si ya ha etiquetado sus dispositivos con números propios (impresora de etiquetas, pegatinas de inventario), introduzca ese número en el campo **Número de inventario** de los Datos Básicos. No hace falta volver a etiquetar nada.
@@ -151,6 +157,8 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 - El número y la casilla pueden cambiarse o vaciarse en cualquier momento. Cada cambio aparece en el historial de cambios y puede deshacerse allí.
 - Si aun así un número queda duplicado (p. ej. por una importación de Excel o un dispositivo recuperado de la papelera), la página de detalle muestra un aviso amarillo con los dispositivos afectados.
 - La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel) están disponibles las columnas *Número de inventario* y *Conjunto de bienes*.
+
+![Edición de un dispositivo con número de inventario y casilla «conjunto de bienes» (interfaz en alemán)](screenshots/de_formular_ausgefuellt.png)
 
 ### Cámara y escáner
 
@@ -285,7 +293,7 @@ Qué ocurre al fusionar:
 
 La plantilla *Seguro* de la exportación a PDF / Excel selecciona automáticamente los campos que suele pedir una aseguradora:
 
-- Nº, Tipo, Nombre, Modelo, Fabricante
+- Nº, Número de inventario (desde 3.2.0), Tipo, Nombre, Modelo, Fabricante
 - Nº de serie, AIN / Nº de artículo
 - Fecha de compra, Garantía hasta, Ubicación, Notas
 - Enlace externo
@@ -297,6 +305,8 @@ Flujo de trabajo:
 1. En cada dispositivo de valor: tome una foto, suba el comprobante de compra como documento (ambas cosas Pro) y anote en Notas el precio de compra y, si procede, una nota para el seguro.
 2. Una vez al año: *Ajustes → Exportar Datos → Exportar PDF / Excel... → Plantillas → Seguro*, después **PDF**. El PDF contiene los dispositivos como tabla compacta; quien quiera además una página de detalle por dispositivo elige en *Plantillas* **Todos los campos** o compone los campos a mano (allí las notas muy largas se acortan a 1000 caracteres, con una referencia a la exportación a Excel).
 3. Además Excel, si la aseguradora procesa los datos: Excel recoge las notas completas en una celda.
+
+![Diálogo de exportación con plantillas, selección de campos y orden (interfaz en alemán)](screenshots/de_export.png)
 
 ### Herencia
 
@@ -324,6 +334,8 @@ Para ello hay tres campos por dispositivo, al final del formulario de edición, 
 **«¿Interruptor de pared puenteado?»** (*nuevo en 3.1.0*) — el punto más importante para el desmontaje: si para este dispositivo se puenteó un interruptor de luz, la lámpara deja de funcionar tras retirarlo. Tres opciones (*Desconocido*, *Sí, interruptor puenteado o desacoplado*, *No*) y un campo de nota: qué interruptor, qué caja, o qué ajuste, porque a menudo no hay nada conectado de otra forma, sino que el actuador está reconfigurado (p. ej. Shelly en modo «detached»). Aparece en la página de detalle bajo el título «Interruptor de pared». En el mismo recuadro figuran «Dependencia de Home Assistant» (el dato de «¿Funciona sin Home Assistant?») y «Enlace externo».
 
 **«Enlace externo»** — una referencia a otro sistema: el documento en Paperless-ngx, la página del manual del fabricante, una entrada en su propio wiki. El enlace aparece en la página de detalle y se abre en una ventana nueva. Basta con un nombre como `paperless.local/x`; `https://` se añade automáticamente.
+
+![Detalles del dispositivo con datos de entrega (interruptor de pared, dependencia de Home Assistant) (interfaz en alemán)](screenshots/de_detail.png)
 
 La plantilla de exportación **«Desmontaje/electricista»** (*Exportar PDF / Excel... → Plantillas*, Pro) genera la hoja que se deja en el cuarto de la acometida:
 
@@ -378,6 +390,8 @@ En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, 
 - **Orden**: desplegable a la derecha. Opciones: Editados recientemente (por defecto), Nombre A→Z/Z→A, Tipo, Fabricante, Ubicación, Número de inventario (desde 3.2.0; «0002» antes de «0010», dispositivos sin número al final), Garantía pronto a vencer (vencimiento más próximo primero). La selección se mantiene durante la sesión.
 - **Interruptor «Solo principales»**: oculta los hijos (consulte el capítulo Multicanal).
 - **Edición en lote** (Pro): con **Seleccionar** sobre la lista, marque varios dispositivos y cambie juntos el tipo o la integración, o bórrelos. Sin Pro, el botón aparece atenuado y lleva el añadido «(Pro)».
+
+![Lista de dispositivos ordenada por número de inventario (interfaz en alemán)](screenshots/de_geraete.png)
 
 ---
 

@@ -61,6 +61,24 @@ function inline(text, base = {}) {
   return runs;
 }
 
+// ----------------------------------------------------------------- image ---
+// Eine Zeile `![Beschriftung](screenshots/x.png)` wird zum zentrierten Bild mit
+// Bildunterschrift. Breite fest, Hoehe aus dem PNG-Kopf (IHDR) im Seitenverhaeltnis.
+const IMG_W = 480;
+function image(alt, rel) {
+  const file = path.join(DOCS, rel);
+  if (!fs.existsSync(file)) throw new Error(`Bild fehlt: ${rel}`);
+  const data = fs.readFileSync(file);
+  const w = data.readUInt32BE(16), h = data.readUInt32BE(20);
+  return [
+    new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 160, after: 60 },
+      children: [new ImageRun({ type: 'png', data, transformation: { width: IMG_W, height: Math.round((IMG_W * h) / w) },
+        altText: { title: alt, description: alt, name: path.basename(rel) } })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 },
+      children: [new TextRun({ text: alt, font: FONT, size: 18, italics: true, color: MID })] }),
+  ];
+}
+
 const para = (text, opts = {}) => new Paragraph({ spacing: { before: 60, after: 60 }, ...opts, children: inline(text, opts.run || {}) });
 
 // ----------------------------------------------------------------- table ---
@@ -110,6 +128,8 @@ function parse(md) {
     if (/^### /.test(l)) { out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: l.slice(4).trim(), font: FONT })] })); i++; continue; }
     if (/^#### /.test(l)) { out.push(new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun({ text: l.slice(5).trim(), font: FONT })] })); i++; continue; }
     if (/^---\s*$/.test(l) || /^\s*$/.test(l)) { i++; continue; }
+    const img = l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/);
+    if (img) { out.push(...image(img[1], img[2])); i++; continue; }
     if (/^```/.test(l)) {
       i++;
       while (i < lines.length && !/^```/.test(lines[i])) {
@@ -156,7 +176,7 @@ function parse(md) {
     }
     let t = l.trim();
     i++;
-    while (i < lines.length && lines[i].trim() && !/^(#|\||[-*] |\d+\. |> |```|---)/.test(lines[i].trim())) t += ' ' + lines[i++].trim();
+    while (i < lines.length && lines[i].trim() && !/^(#|\||[-*] |\d+\. |> |```|---|!\[)/.test(lines[i].trim())) t += ' ' + lines[i++].trim();
     out.push(para(t));
   }
   return out;

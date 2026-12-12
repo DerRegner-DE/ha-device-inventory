@@ -29,7 +29,9 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
     # Versicherung -- Leser ist ein Sachbearbeiter im Schadensfall: Was ist es,
     # was hat es gekostet, wo stand es, wo liegt der Beleg.
     "versicherung": [
-        "nr", "typ", "bezeichnung", "hersteller", "modell",
+        # v3.2.0: die eigene Inventarnummer (Pro) steht auf dem Aufkleber am
+        # Geraet -- damit ordnet der Sachbearbeiter Liste und Foto zu.
+        "nr", "inventarnummer", "typ", "bezeichnung", "hersteller", "modell",
         "seriennummer", "ain_artikelnr",
         "anschaffungsdatum", "garantie_bis",
         "standort_name",

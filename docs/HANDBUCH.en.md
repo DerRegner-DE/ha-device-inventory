@@ -41,6 +41,8 @@ Typical uses:
 
 The app runs as a Home Assistant add-on with its own database. It works on phone, tablet and PC, and also without a connection; changes are synchronized as soon as the connection is back.
 
+![Dashboard with overview by type, network, power and warranty (German interface)](screenshots/de_dashboard.png)
+
 ---
 
 ## Installation, update, uninstallation
@@ -105,6 +107,8 @@ If no e-mail arrives after the purchase: check the spam folder, otherwise write 
 4. **Optional: enable MQTT Discovery** (Pro) under *Settings → Home Assistant Integration → Publish devices to HA* — whether this makes sense is explained in the chapter [Home Assistant integration](#home-assistant-integration-mqtt-discovery).
 5. **Complete your first devices**: tap a device in the list, then *Edit*, and enter at least *Purchase Date* and *Warranty Until*, and the purchase price under *Notes*. With Pro, add a photo and installation photos and upload receipts as documents — ready for insurance documentation.
 
+![Settings with language, Home Assistant import and categories (German interface)](screenshots/de_einstellungen.png)
+
 ### After updating to 3.1.0
 
 Once, in this order:
@@ -140,6 +144,8 @@ When editing, **Installation photos** (Pro; with a caption, e.g. "behind the cov
 
 Create your own device types under *Settings → Manage categories*; they then appear in all selection lists, in bulk editing (Pro) and as filter tabs.
 
+![“New device” form (German interface)](screenshots/de_formular.png)
+
 ### Inventory number and asset group
 
 *New in 3.2.0, Pro.* Without Pro, the standard running numbering is used; numbers already entered stay visible but cannot be changed. If you have already labelled your devices with your own numbers (label printer, inventory stickers), enter that number in the **Inventory number** field under Basic Data. There is no need to relabel anything.
@@ -151,6 +157,8 @@ Create your own device types under *Settings → Manage categories*; they then a
 - Number and checkbox can be changed or cleared at any time. Every change appears in the change history and can be undone there.
 - If a number still ends up duplicated (e.g. through an Excel import or a device restored from the trash), the detail page shows a yellow notice listing the devices concerned.
 - The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the columns *Inventory number* and *Asset group* are available.
+
+![Editing a device with inventory number and “asset group” checkbox (German interface)](screenshots/de_formular_ausgefuellt.png)
 
 ### Camera and scanner
 
@@ -285,7 +293,7 @@ What happens when merging:
 
 The preset *Insurance* in the PDF / Excel export automatically selects the fields an insurer typically wants:
 
-- #, Type, Name, Model, Manufacturer
+- #, Inventory No. (since 3.2.0), Type, Name, Model, Manufacturer
 - Serial No., AIN / Article No.
 - Purchase Date, Warranty Until, Location, Notes
 - External link
@@ -297,6 +305,8 @@ Workflow:
 1. For every valuable device: take a photo, upload the purchase receipt as a document (both Pro), maintain notes with the purchase price and any insurance note.
 2. Once a year: *Settings → Export Data → Export PDF / Excel... → Presets → Insurance*, then **PDF**. The PDF contains the devices as a compact table. If you also want a detail page per device, choose **All fields** under *Presets* or select the fields manually (very long notes are cut there at 1000 characters, with a reference to the Excel export).
 3. Add Excel if the insurer processes the data further — Excel keeps the full length of the notes in one cell.
+
+![Export dialog with templates, field selection and sort order (German interface)](screenshots/de_export.png)
 
 ### Estate planning
 
@@ -324,6 +334,8 @@ For this, each device has three fields, at the very bottom of the edit form unde
 **"Wall switch bridged?"** (*new in 3.1.0*) — the most important point for removal: if a light switch was bridged for this device, the lamp will no longer work after the device is removed. Three options (*Unknown*, *Yes, switch bridged or decoupled*, *No*) and a note field: which switch, which box — or which setting, because often nothing is wired at all, but the actuator is reconfigured (e.g. Shelly in "detached" mode). Appears on the detail page under the heading "Wall switch". The same box shows "Home Assistant dependency" (the answer from "Works without Home Assistant?") and "External link".
 
 **"External link"** — a pointer to another system: the document in Paperless-ngx, the manufacturer's manual page, an entry in your own wiki. The link is shown on the detail page and opens in a new window. A plain name such as `paperless.local/x` is enough; `https://` is added automatically.
+
+![Device details with handover information (wall switch, dependency on Home Assistant) (German interface)](screenshots/de_detail.png)
 
 The export preset **"Removal/electrician"** (*Export PDF / Excel... → Presets*, Pro) turns this into the sheet you put in the utility room:
 
@@ -378,6 +390,8 @@ As a PDF, these four presets produce a compact table in landscape format, about 
 - **Sorting**: dropdown on the right. Options: Recently edited (default), Name A→Z/Z→A, Type, Manufacturer, Location, Inventory number (since 3.2.0; “0002” before “0010”, devices without a number last), Warranty expiring soon (nearest expiry first). The selection persists for the session.
 - **"Parents only" toggle**: hides children (see chapter Multi-channel).
 - **Bulk editing** (Pro): with **Select** above the list, mark several devices and change their type or integration together, or delete them. Without Pro, the button is greyed out and has the suffix "(Pro)".
+
+![Device list sorted by inventory number (German interface)](screenshots/de_geraete.png)
 
 ---
 

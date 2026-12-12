@@ -41,6 +41,8 @@ Typische Einsätze:
 
 Die App läuft als Home-Assistant-Add-on mit eigener Datenbank, ist auf Handy, Tablet und PC nutzbar und funktioniert auch ohne Verbindung; Änderungen werden abgeglichen, sobald die Verbindung wieder steht.
 
+![Startseite mit Übersicht nach Typ, Netzwerk, Strom und Garantie](screenshots/de_dashboard.png)
+
 ---
 
 ## Installation, Update, Deinstallation
@@ -105,6 +107,8 @@ Kommt nach dem Kauf keine E-Mail an: Spam-Ordner prüfen, sonst an support@derre
 4. **Optional: MQTT-Discovery aktivieren** (Pro) unter *Einstellungen → Home Assistant Integration → Geräte in HA veröffentlichen* — ob das sinnvoll ist, steht im Kapitel [Home Assistant Integration](#home-assistant-integration-mqtt-discovery).
 5. **Erste Geräte ergänzen**: Ein Gerät in der Liste antippen, dann *Bearbeiten*, und mindestens *Anschaffungsdatum* und *Garantie bis* eintragen, den Kaufpreis unter *Anmerkungen*. Mit Pro Foto und Einbauort-Bilder ergänzen und Belege als Dokumente hochladen — fertig für Versicherungs-Doku.
 
+![Einstellungen mit Sprache, Home-Assistant-Import und Kategorien](screenshots/de_einstellungen.png)
+
 ### Nach dem Update auf 3.1.0
 
 Einmal in dieser Reihenfolge:
@@ -140,6 +144,8 @@ Beim Bearbeiten kommen darunter **Einbauort-Bilder** (Pro; mit Beschriftung, z. 
 
 Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; sie stehen danach in allen Auswahllisten, in der Sammelbearbeitung (Pro) und als Filter-Reiter.
 
+![Formular „Neues Gerät“](screenshots/de_formular.png)
+
 ### Inventarnummer und Sachgesamtheit
 
 *Neu in 3.2.0, Pro.* Ohne Pro bleibt es bei der laufenden Nummerierung; bereits eingetragene Nummern bleiben sichtbar, lassen sich aber nicht ändern. Wer seine Geräte schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inventaraufkleber), trägt diese Nummer im Feld **Inventarnummer** in den Grunddaten ein. Neu bekleben muss niemand.
@@ -151,6 +157,8 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 - Nummer und Häkchen lassen sich jederzeit ändern oder leeren. Jede Änderung steht in der Änderungshistorie und lässt sich dort zurücknehmen.
 - Ist eine Nummer trotzdem doppelt vergeben (z. B. durch einen Excel-Import oder ein aus dem Papierkorb geholtes Gerät), zeigt die Detailseite einen gelben Hinweis mit den betroffenen Geräten.
 - Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) gibt es die Spalten *Inventarnummer* und *Sachgesamtheit* zum Auswählen.
+
+![Gerät bearbeiten mit Inventarnummer und Häkchen „Sachgesamtheit“](screenshots/de_formular_ausgefuellt.png)
 
 ### Kamera und Scanner
 
@@ -285,7 +293,7 @@ Was beim Zusammenführen passiert:
 
 Die Vorlage *Versicherung* im PDF-/Excel-Export wählt automatisch die Felder, die ein Versicherer typischerweise will:
 
-- Nr, Typ, Bezeichnung, Modell, Hersteller
+- Nr, Inventarnummer (seit 3.2.0), Typ, Bezeichnung, Modell, Hersteller
 - Seriennummer, AIN-Artikelnr
 - Anschaffungsdatum, Garantie-bis, Standort, Anmerkungen
 - Externer Link
@@ -297,6 +305,8 @@ Workflow:
 1. Bei jedem wertigen Gerät: Foto aufnehmen, Kaufbeleg als Dokument hochladen (beides Pro), Anmerkungen mit Kaufpreis und ggf. Versicherungs-Notiz pflegen.
 2. Einmal jährlich: *Einstellungen → Daten exportieren → PDF / Excel exportieren... → Vorlagen → Versicherung*, dann **PDF**. Das PDF enthält die Geräte als kompakte Tabelle; wer zusätzlich eine Detailseite pro Gerät will, wählt unter *Vorlagen* **Alle Felder** oder stellt die Felder von Hand zusammen (sehr lange Anmerkungen werden dort bei 1000 Zeichen gekürzt, mit Hinweis auf den Excel-Export).
 3. Excel zusätzlich, wenn der Versicherer die Daten weiterverarbeitet — Excel führt die volle Anmerkungen-Länge in einer Zelle.
+
+![Export-Dialog mit Vorlagen, Feldauswahl und Reihenfolge](screenshots/de_export.png)
 
 ### Nachlass
 
@@ -324,6 +334,8 @@ Dafür gibt es drei Felder pro Gerät, ganz unten im Bearbeiten-Formular unter *
 **„Wandschalter überbrückt?"** (*neu in 3.1.0*) — für den Rückbau der wichtigste Punkt: Wurde für dieses Gerät ein Lichtschalter überbrückt, geht die Lampe nach dem Ausbau sonst nicht mehr. Drei Möglichkeiten (*Unbekannt*, *Ja, Schalter überbrückt bzw. entkoppelt*, *Nein*) und ein Hinweisfeld: welcher Schalter, welche Dose — oder welche Einstellung, denn oft ist gar nichts geklemmt, sondern der Aktor umgestellt (z. B. Shelly im Modus „detached"). Erscheint auf der Detailseite unter der Überschrift „Wandschalter". Im selben Kasten stehen „Abhängigkeit von Home Assistant" (die Angabe aus „Funktioniert ohne Home Assistant?") und „Externer Link".
 
 **„Externer Link"** — ein Verweis in ein anderes System: das Dokument in Paperless-ngx, die Handbuchseite des Herstellers, ein Eintrag im eigenen Wiki. Der Link steht auf der Detailseite und öffnet sich in einem neuen Fenster. Ein bloßer Name wie `paperless.local/x` reicht, `https://` wird automatisch ergänzt.
+
+![Gerätedetails mit Übergabe-Angaben (Wandschalter, Abhängigkeit von Home Assistant)](screenshots/de_detail.png)
 
 Die Export-Vorlage **„Rückbau/Elektriker"** (*PDF / Excel exportieren... → Vorlagen*, Pro) macht daraus das Blatt, das man in den Hausanschlussraum legt:
 
@@ -378,6 +390,8 @@ Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat herau
 - **Sortierung**: Dropdown rechts. Optionen: Zuletzt geändert (Default), Name A-Z/Z-A, Typ, Hersteller, Standort, Inventarnummer (seit 3.2.0; „0002“ vor „0010“, Geräte ohne Nummer am Ende), Garantie (am dichtesten Ablauf zuerst). Auswahl ist Session-persistent.
 - **„Nur Hauptgeräte"-Toggle**: blendet Children aus (siehe Kapitel Multi-Channel).
 - **Sammelbearbeitung** (Pro): Mit **Auswählen** über der Liste mehrere Geräte markieren und gemeinsam Typ oder Integration ändern oder sie löschen. Ohne Pro ist der Knopf ausgegraut und trägt den Zusatz „(Pro)".
+
+![Geräteliste, nach Inventarnummer sortiert](screenshots/de_geraete.png)
 
 ---
 

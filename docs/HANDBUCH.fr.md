@@ -41,6 +41,8 @@ Usages typiques :
 
 L'application fonctionne comme module complémentaire Home Assistant avec sa propre base de données. Elle s'utilise sur smartphone, tablette et PC et fonctionne aussi sans connexion ; les modifications sont synchronisées dès que la connexion est rétablie.
 
+![Page d'accueil avec aperçu par type, réseau, alimentation et garantie (interface en allemand)](screenshots/de_dashboard.png)
+
 ---
 
 ## Installation, mise à jour, désinstallation
@@ -105,6 +107,8 @@ Si vous ne recevez pas d'e-mail après l'achat : vérifiez le dossier spam, sin
 4. **Facultatif : activer MQTT-Discovery** (Pro) sous *Paramètres → Intégration Home Assistant → Publier les appareils dans HA* — le chapitre [Intégration Home Assistant](#intégration-home-assistant-mqtt-discovery) explique si c'est utile.
 5. **Compléter les premiers appareils** : touchez un appareil dans la liste, puis *Modifier*, et saisissez au moins *Date d'Achat* et *Garantie jusqu'au*, et le prix d'achat sous *Remarques*. Avec Pro, ajoutez une photo et des photos d'installation et téléversez les justificatifs comme documents — prêt pour la documentation d'assurance.
 
+![Paramètres avec langue, import Home Assistant et catégories (interface en allemand)](screenshots/de_einstellungen.png)
+
 ### Après la mise à jour vers 3.1.0
 
 Une seule fois, dans cet ordre :
@@ -140,6 +144,8 @@ En mode modification, les sections **Photos d'installation** (Pro ; avec légen
 
 Vous créez vos propres types d'appareils sous *Paramètres → Gérer les catégories* ; ils apparaissent ensuite dans toutes les listes de sélection, dans l'édition en masse (Pro) et comme onglets de filtre.
 
+![Formulaire « Nouvel appareil » (interface en allemand)](screenshots/de_formular.png)
+
 ### Numéro d'inventaire et ensemble de biens
 
 *Nouveau dans 3.2.0, Pro.* Sans Pro, la numérotation continue standard reste en place ; les numéros déjà saisis restent visibles mais ne peuvent pas être modifiés. Si vous avez déjà étiqueté vos appareils avec vos propres numéros (étiqueteuse, autocollants d'inventaire), saisissez ce numéro dans le champ **Numéro d'inventaire** des Données de base. Inutile de tout réétiqueter.
@@ -151,6 +157,8 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 - Le numéro et la case peuvent être modifiés ou vidés à tout moment. Chaque modification figure dans l'historique et peut y être annulée.
 - Si un numéro est malgré tout attribué en double (p. ex. par un import Excel ou un appareil restauré depuis la corbeille), la page de détail affiche un avertissement jaune avec les appareils concernés.
 - L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), les colonnes *Numéro d'inventaire* et *Ensemble de biens* sont disponibles.
+
+![Modification d'un appareil avec numéro d'inventaire et case « ensemble de biens » (interface en allemand)](screenshots/de_formular_ausgefuellt.png)
 
 ### Caméra et scanner
 
@@ -285,7 +293,7 @@ Ce qui se passe lors de la fusion :
 
 Le modèle *Assurance* de l'export PDF/Excel sélectionne automatiquement les champs qu'un assureur demande habituellement :
 
-- N°, Type, Désignation, Modèle, Fabricant
+- N°, Numéro d'inventaire (depuis 3.2.0), Type, Désignation, Modèle, Fabricant
 - N° de série, AIN / N° d'article
 - Date d'achat, Garantie jusqu'au, Emplacement, Remarques
 - Lien externe
@@ -297,6 +305,8 @@ Workflow :
 1. Pour chaque appareil de valeur : prenez une photo, téléversez le justificatif d'achat comme document (les deux Pro), renseignez les remarques avec le prix d'achat et, le cas échéant, une note pour l'assurance.
 2. Une fois par an : *Paramètres → Exporter les Données → Exporter PDF / Excel... → Modèles → Assurance*, puis **PDF**. Le PDF contient les appareils sous forme de tableau compact ; si vous souhaitez en plus une page de détail par appareil, choisissez **Tous les champs** sous *Modèles* ou composez les champs à la main (les remarques très longues y sont tronquées à 1000 caractères, avec un renvoi vers l'export Excel).
 3. Excel en complément, si l'assureur retraite les données — Excel conserve la longueur complète des remarques dans une cellule.
+
+![Boîte d'export avec modèles, choix des champs et ordre (interface en allemand)](screenshots/de_export.png)
 
 ### Succession
 
@@ -324,6 +334,8 @@ Pour cela, chaque appareil dispose de trois champs, tout en bas du formulaire de
 **« Interrupteur mural ponté ? »** (*nouveau dans 3.1.0*) — le point le plus important pour le démontage : si un interrupteur a été ponté pour cet appareil, la lampe ne fonctionne plus après le démontage. Trois possibilités (*Inconnu*, *Oui, interrupteur ponté ou découplé*, *Non*) et un champ de remarque : quel interrupteur, quelle boîte — ou quel réglage, car souvent rien n'est câblé différemment, c'est l'actionneur qui a été reconfiguré (p. ex. Shelly en mode « detached »). Apparaît sur la page de détail sous le titre « Interrupteur mural ». Le même encadré contient « Dépendance à Home Assistant » (l'information issue de « Fonctionne sans Home Assistant ? ») et « Lien externe ».
 
 **« Lien externe »** — un renvoi vers un autre système : le document dans Paperless-ngx, la page du manuel du fabricant, une entrée dans votre wiki. Le lien figure sur la page de détail et s'ouvre dans une nouvelle fenêtre. Un simple nom comme `paperless.local/x` suffit, `https://` est ajouté automatiquement.
+
+![Détails de l'appareil avec informations de transmission (interrupteur mural, dépendance à Home Assistant) (interface en allemand)](screenshots/de_detail.png)
 
 Le modèle d'export **« Démontage/électricien »** (*Exporter PDF / Excel... → Modèles*, Pro) en fait la feuille à déposer dans le local technique :
 
@@ -378,6 +390,8 @@ En PDF, ces quatre modèles produisent un tableau compact au format paysage, env
 - **Tri** : liste déroulante à droite. Options : Modifiés récemment (par défaut), Nom A→Z/Z→A, Type, Fabricant, Emplacement, Numéro d'inventaire (depuis 3.2.0 ; « 0002 » avant « 0010 », appareils sans numéro à la fin), Garantie bientôt expirée (expiration la plus proche en premier). Le choix est conservé pendant la session.
 - **Bouton « Parents uniquement »** : masque les enfants (voir le chapitre sur les appareils multicanaux).
 - **Édition en masse** (Pro) : avec **Sélectionner** au-dessus de la liste, marquez plusieurs appareils pour modifier ensemble leur type ou leur intégration, ou pour les supprimer. Sans Pro, le bouton est grisé et porte la mention « (Pro) ».
+
+![Liste des appareils triée par numéro d'inventaire (interface en allemand)](screenshots/de_geraete.png)
 
 ---
 
