@@ -35,6 +35,10 @@ export interface Device {
   // v3.1.0 (Roadmap Nr. 19): Wandschalter ueberbrueckt / Aktor entkoppelt
   schalter_gebrueckt?: "yes" | "no" | "";
   schalter_gebrueckt_hinweis?: string;
+  // v3.2.0 (Forum #93): eigene Inventarnummer (Text, fuehrende Nullen bleiben)
+  // und die Ausnahme "Sachgesamtheit" fuer mehrfach vergebene Nummern.
+  inventarnummer?: string | null;
+  sachgesamtheit?: "yes" | "no" | "" | null;
   reviewed?: number;
   created_at: string;
   updated_at: string;

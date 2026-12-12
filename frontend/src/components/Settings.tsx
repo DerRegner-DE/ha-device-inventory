@@ -191,7 +191,14 @@ export function Settings() {
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok && typeof body.imported === "number") {
-        setXlsxResult(t("settings.xlsxImportDone", { count: body.imported }));
+        // v3.2.0 (Forum #93): doppelte Inventarnummern melden, nicht verwerfen
+        const dupes: { inventarnummer: string }[] = Array.isArray(body.inventory_conflicts) ? body.inventory_conflicts : [];
+        setXlsxResult(
+          t("settings.xlsxImportDone", { count: body.imported }) +
+          (dupes.length
+            ? " " + t("settings.xlsxImportInventoryDupes", { list: dupes.map((g) => g.inventarnummer).join(", ") })
+            : ""),
+        );
         await syncFromServer();
       } else {
         setXlsxResult(`${t("settings.xlsxImportFailed")}${body.detail ? `: ${body.detail}` : ""}`);

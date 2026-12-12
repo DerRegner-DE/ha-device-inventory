@@ -26,6 +26,7 @@ export type SortKey =
   | "typ_asc"
   | "hersteller_asc"
   | "standort_asc"
+  | "inventarnummer_asc"  // v3.2.0 (Forum #93)
   | "warranty_soonest";  // v2.5.0 forum request
 
 export function useDevices(
@@ -115,7 +116,8 @@ export function useDevices(
             (d.seriennummer && d.seriennummer.toLowerCase().includes(q)) ||
             (d.integration && d.integration.toLowerCase().includes(q)) ||
             (d.funktion && d.funktion.toLowerCase().includes(q)) ||
-            (d.typ && d.typ.toLowerCase().includes(q))
+            (d.typ && d.typ.toLowerCase().includes(q)) ||
+            (d.inventarnummer && d.inventarnummer.toLowerCase().includes(q))
         );
       }
 
@@ -136,6 +138,16 @@ export function useDevices(
           case "standort_asc":
             return str(a.standort_name).localeCompare(str(b.standort_name))
               || str(a.bezeichnung).localeCompare(str(b.bezeichnung));
+          case "inventarnummer_asc": {
+            // v3.2.0: "0002" vor "0010" vor "A-01"; Geraete ohne Nummer ans Ende.
+            const an = (a.inventarnummer || "").trim();
+            const bn = (b.inventarnummer || "").trim();
+            if (!an && !bn) return str(a.bezeichnung).localeCompare(str(b.bezeichnung));
+            if (!an) return 1;
+            if (!bn) return -1;
+            return an.localeCompare(bn, undefined, { numeric: true, sensitivity: "base" })
+              || str(a.bezeichnung).localeCompare(str(b.bezeichnung));
+          }
           case "warranty_soonest": {
             // "soonest expiring first"; devices without a warranty date sink to the bottom.
             const ad = a.garantie_bis ? new Date(a.garantie_bis).getTime() : Infinity;

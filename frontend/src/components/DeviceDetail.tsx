@@ -11,6 +11,7 @@ import { AttachmentsSection } from "./AttachmentsSection";
 import { HistorySection } from "./HistorySection";
 import { MergeDialog } from "./MergeDialog";
 import { hasFeature } from "../license";
+import { localConflicts, type InventoryConflict } from "../utils/inventory";
 
 /** Map device integration/type to HA setup URL */
 function getHaSetupUrl(device: { ha_device_id?: string; integration?: string; typ?: string; hersteller?: string }): string | null {
@@ -114,6 +115,18 @@ export function DeviceDetail({ uuid }: DeviceDetailProps) {
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const [showMerge, setShowMerge] = useState(false);
+  // v3.2.0 (Forum #93): doppelt vergebene Inventarnummer anzeigen. Kann trotz
+  // Pruefung im Formular entstehen (Excel-Import, Wiederherstellen aus dem
+  // Papierkorb, Bearbeitung offline auf zwei Geraeten).
+  const [invConflicts, setInvConflicts] = useState<InventoryConflict[]>([]);
+  useEffect(() => {
+    if (!device?.inventarnummer) { setInvConflicts([]); return; }
+    let cancelled = false;
+    db.devices.toArray().then((all) => {
+      if (!cancelled) setInvConflicts(localConflicts(all, device.inventarnummer || "", device.sachgesamtheit === "yes", device.uuid));
+    });
+    return () => { cancelled = true; };
+  }, [device?.uuid, device?.inventarnummer, device?.sachgesamtheit]);
 
   useEffect(() => {
     if (!uuid) return;
@@ -286,6 +299,24 @@ export function DeviceDetail({ uuid }: DeviceDetailProps) {
           </div>
         </div>
 
+        <InfoRow
+          label={t("detail.inventoryNumber")}
+          value={device.inventarnummer
+            ? device.inventarnummer + (device.sachgesamtheit === "yes" ? ` (${t("form.assetGroup")})` : "")
+            : undefined}
+        />
+        {invConflicts.length > 0 && (
+          <div class="mx-4 my-2 p-2.5 rounded-lg bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200" role="status">
+            <p class="font-medium">{t("detail.inventoryNumberDuplicate")}</p>
+            <ul class="list-disc ml-4 mt-1">
+              {invConflicts.map((c) => (
+                <li key={c.uuid}>
+                  <a class="underline" href="#" onClick={(e) => { e.preventDefault(); navigate(`/devices/${c.uuid}`); }}>{c.bezeichnung}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <InfoRow label={t("detail.model")} value={device.modell} />
         <InfoRow label={t("detail.manufacturer")} value={device.hersteller} />
         <InfoRow

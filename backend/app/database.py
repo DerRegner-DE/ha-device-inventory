@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS devices (
     ohne_ha_hinweis TEXT,
     schalter_gebrueckt TEXT,
     schalter_gebrueckt_hinweis TEXT,
+    inventarnummer TEXT,
+    sachgesamtheit TEXT,
     reviewed INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -273,8 +275,13 @@ def _migrate_db(conn: sqlite3.Connection) -> None:
     #                                die "dumme" Lampe nicht mehr.
     #   schalter_gebrueckt_hinweis - welcher Schalter/welche Dose -- oder dass es
     #                                eine Aktor-Einstellung ist (Shelly detached).
+    # v3.2.0 (Forum #93): eigene Inventarnummer des Nutzers (Text, damit
+    # fuehrende Nullen wie "0001" erhalten bleiben) und die Ausnahme
+    # "Sachgesamtheit" ('yes' | 'no' | NULL): Geraete, die zusammen ein
+    # Inventargut bilden, duerfen dieselbe Nummer tragen.
     for col in ("external_url", "ohne_ha", "ohne_ha_hinweis",
-                "schalter_gebrueckt", "schalter_gebrueckt_hinweis"):
+                "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
+                "inventarnummer", "sachgesamtheit"):
         if col not in cols:
             conn.execute(f"ALTER TABLE devices ADD COLUMN {col} TEXT")
 

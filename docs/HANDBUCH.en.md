@@ -120,7 +120,7 @@ Add new devices via **Add** in the bottom bar; edit existing ones via the detail
 
 | Section | Fields |
 |---|---|
-| Basic Data | Device Type, Name, Model, Manufacturer, Firmware |
+| Basic Data | Device Type, Name, Inventory number with the “Asset group” checkbox, Model, Manufacturer, Firmware |
 | Location | Area from Home Assistant (the floor follows from it) |
 | Network & Power | Network, Power Supply, IP Address, MAC Address |
 | Details | Serial Number, AIN / Article No., Purchase Date, Warranty Until |
@@ -138,6 +138,17 @@ When editing, **Installation photos** (Pro; with a caption, e.g. "behind the cov
 - *Device types (32):* Router, Repeater, Powerline, DECT Repeater, Outlet, Light Switch, Light Bulb, Actuator/Relay, Switch/Button, Shutter, Thermostat, Controller/Gateway, Camera, Doorbell, Chime, Lock, Alarm System, Voice Assistant, Smart TV, Streaming, Display/Dashboard, Tablet, Speaker, Appliance, Robot Mower, Irrigation, Fan, Remote Control, Printer, Sensor, Smartphone, Other
 
 Create your own device types under *Settings → Manage categories*; they then appear in all selection lists, in bulk editing (Pro) and as filter tabs.
+
+### Inventory number and asset group
+
+*New in 3.2.0.* If you have already labelled your devices with your own numbers (label printer, inventory stickers), enter that number in the **Inventory number** field under Basic Data. There is no need to relabel anything.
+
+- The number is free-form and is kept exactly as typed: **leading zeros are preserved** (“0001” stays “0001”); letters and hyphens are allowed (“A-01”).
+- Each number may be used **only once**. If it is already taken, the form does not save and names the device that already carries it. Upper/lower case and leading/trailing spaces do not count (“a-01” and “A-01” are the same number). Devices in the trash are ignored.
+- **Exception: asset group.** If several devices together form one inventory item (e.g. a PC with monitor and keyboard), they may share the same number. Tick **“Asset group”** on **every** one of these devices. If the box is missing on one of them, the number counts as a duplicate.
+- Number and checkbox can be changed or cleared at any time. Every change appears in the change history and can be undone there.
+- If a number still ends up duplicated (e.g. through an Excel import or a device restored from the trash), the detail page shows a yellow notice listing the devices concerned.
+- The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the columns *Inventory number* and *Asset group* are available.
 
 ### Camera and scanner
 
@@ -349,6 +360,7 @@ As a PDF, these four presets produce a compact table in landscape format, about 
 
 - The app detects the columns by their heading, not by their position. Every field selection works, grouped by category as well as a continuous table. The *Floor* column is not imported.
 - Photos, installation photos and documents are not part of the file.
+- The app exports the *Inventarnummer* column (since 3.2.0) as a text column so that Excel does not turn “0001” into 1 while editing. If you import your own list, format this column as *Text* first. Duplicate numbers do not block the import, but the app lists them in the result so you can fix them.
 - Without any further option, the devices are added **in addition** to your inventory. If you read your own export back in this way, every device exists twice afterwards.
 - With the checkbox **"Replace existing devices (all to the trash, snapshot first)"**, all existing devices move to the trash before the file is read. After you select the file, you must confirm this with **"Really replace all devices?"**.
 
@@ -356,12 +368,12 @@ As a PDF, these four presets produce a compact table in landscape format, about 
 
 ## Filters, search and sorting
 
-- **Search** at the top searches name, model, manufacturer, location, MAC, IP, serial number, integration, function and type.
+- **Search** at the top searches name, inventory number, model, manufacturer, location, MAC, IP, serial number, integration, function and type.
 - **Category chips** below the search: built-in categories only if at least 1 device is in them; your own categories (from *Manage categories*) always since 3.1.0, as well as freely typed types. A click toggles between *active* and *off*. An active filter stays visible even if the last device of that category disappears — so that you can remove it again.
 - **Photo preview**: if a device has a photo, the list shows it as a small preview (since 3.1.0).
 - **Donut charts** and **top 10 lists** in the dashboard are clickable — clicking a manufacturer bar sets a manufacturer filter and jumps to the device list.
 - **Filter chips** above the list (e.g. "By Manufacturer (Top 10): BOSCH ×") show the active filter; the X removes it.
-- **Sorting**: dropdown on the right. Options: Recently edited (default), Name A→Z/Z→A, Type, Manufacturer, Location, Warranty expiring soon (nearest expiry first). The selection persists for the session.
+- **Sorting**: dropdown on the right. Options: Recently edited (default), Name A→Z/Z→A, Type, Manufacturer, Location, Inventory number (since 3.2.0; “0002” before “0010”, devices without a number last), Warranty expiring soon (nearest expiry first). The selection persists for the session.
 - **"Parents only" toggle**: hides children (see chapter Multi-channel).
 - **Bulk editing** (Pro): with **Select** above the list, mark several devices and change their type or integration together, or delete them. Without Pro, the button is greyed out and has the suffix "(Pro)".
 

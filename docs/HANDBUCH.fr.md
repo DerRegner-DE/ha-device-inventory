@@ -120,7 +120,7 @@ Ajoutez de nouveaux appareils via **Ajouter** dans la barre inférieure, modifie
 
 | Section | Champs |
 |---|---|
-| Données de base | Type d'appareil, Désignation, Modèle, Fabricant, Firmware |
+| Données de base | Type d'appareil, Désignation, Numéro d'inventaire avec la case « Ensemble de biens », Modèle, Fabricant, Firmware |
 | Emplacement | Zone issue de Home Assistant (l'étage en découle) |
 | Réseau & Alimentation | Réseau, Alimentation, Adresse IP, Adresse MAC |
 | Détails | Numéro de Série, AIN / N° Article, Date d'Achat, Garantie jusqu'au |
@@ -138,6 +138,17 @@ En mode modification, les sections **Photos d'installation** (Pro ; avec légen
 - *Types d'appareils (32) :* Routeur, Répéteur, CPL, Répéteur DECT, Prise, Interrupteur, Ampoule, Actionneur/Relais, Interrupteur/Bouton, Volet roulant, Thermostat, Contrôleur/Passerelle, Caméra, Sonnette, Carillon, Serrure, Système d'Alarme, Assistant Vocal, Smart TV, Streaming, Écran/Dashboard, Tablette, Enceinte, Électroménager, Robot Tondeuse, Arrosage, Ventilateur, Télécommande, Imprimante, Capteur, Smartphone, Autre
 
 Vous créez vos propres types d'appareils sous *Paramètres → Gérer les catégories* ; ils apparaissent ensuite dans toutes les listes de sélection, dans l'édition en masse (Pro) et comme onglets de filtre.
+
+### Numéro d'inventaire et ensemble de biens
+
+*Nouveau dans 3.2.0.* Si vous avez déjà étiqueté vos appareils avec vos propres numéros (étiqueteuse, autocollants d'inventaire), saisissez ce numéro dans le champ **Numéro d'inventaire** des Données de base. Inutile de tout réétiqueter.
+
+- Le numéro est libre et reste exactement tel que saisi : **les zéros en tête sont conservés** (« 0001 » reste « 0001 ») ; lettres et tirets sont autorisés (« A-01 »).
+- Chaque numéro ne peut être attribué **qu'une seule fois**. S'il est déjà pris, le formulaire n'enregistre pas et indique l'appareil qui le porte déjà. Majuscules/minuscules et espaces en début ou fin ne comptent pas (« a-01 » et « A-01 » sont le même numéro). Les appareils dans la corbeille ne sont pas pris en compte.
+- **Exception : ensemble de biens.** Si plusieurs appareils forment ensemble un bien inventorié (p. ex. un PC avec écran et clavier), ils peuvent porter le même numéro. Cochez pour cela **« Ensemble de biens »** sur **chacun** de ces appareils. S'il manque sur l'un d'eux, le numéro est considéré comme doublon.
+- Le numéro et la case peuvent être modifiés ou vidés à tout moment. Chaque modification figure dans l'historique et peut y être annulée.
+- Si un numéro est malgré tout attribué en double (p. ex. par un import Excel ou un appareil restauré depuis la corbeille), la page de détail affiche un avertissement jaune avec les appareils concernés.
+- L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), les colonnes *Numéro d'inventaire* et *Ensemble de biens* sont disponibles.
 
 ### Caméra et scanner
 
@@ -349,6 +360,7 @@ En PDF, ces quatre modèles produisent un tableau compact au format paysage, env
 
 - L'application reconnaît les colonnes à leur en-tête, et non à leur position. Toute sélection de champs fonctionne, groupée par catégorie comme en tableau continu. La colonne *Étage* n'est pas reprise.
 - Les photos, photos d'installation et documents ne font pas partie du fichier.
+- La colonne *Inventarnummer* (depuis 3.2.0) est exportée comme colonne de texte, afin qu'Excel ne transforme pas « 0001 » en 1 lors de la modification. Si vous importez votre propre liste, formatez d'abord cette colonne en *Texte*. Les numéros en double n'empêchent pas l'import, mais l'application les indique dans le résultat pour que vous puissiez les corriger.
 - Sans autre sélection, les appareils sont ajoutés **en plus** de l'inventaire existant. Si vous réimportez ainsi votre propre export, chaque appareil existe ensuite en double.
 - Avec la case **« Remplacer les appareils existants (tous à la corbeille, instantané préalable) »**, tous les appareils existants passent à la corbeille avant la lecture du fichier. Après la sélection du fichier, vous devez le confirmer avec **« Vraiment remplacer tous les appareils ? »**.
 
@@ -356,12 +368,12 @@ En PDF, ces quatre modèles produisent un tableau compact au format paysage, env
 
 ## Filtres, recherche et tri
 
-- La **recherche** en haut parcourt la désignation, le modèle, le fabricant, l'emplacement, la MAC, l'IP, le numéro de série, l'intégration, la fonction et le type.
+- La **recherche** en haut parcourt la désignation, le numéro d'inventaire, le modèle, le fabricant, l'emplacement, la MAC, l'IP, le numéro de série, l'intégration, la fonction et le type.
 - **Puces de catégorie** sous la recherche : les catégories intégrées n'apparaissent que si elles contiennent au moins 1 appareil ; les catégories personnalisées (issues de *Gérer les catégories*) apparaissent toujours depuis 3.1.0, de même que les types saisis librement. Un clic bascule entre *actif* et *inactif*. Un filtre actif reste visible même si le dernier appareil de cette catégorie disparaît — pour que vous puissiez le retirer.
 - **Aperçu photo** : si un appareil a une photo, la liste l'affiche sous forme de petite vignette (depuis 3.1.0).
 - Les **graphiques en anneau** et les **listes Top 10** du tableau de bord sont cliquables — un clic sur une barre de fabricant définit un filtre par fabricant et ouvre la liste des appareils.
 - Les **puces de filtre** au-dessus de la liste (p. ex. « Par Fabricant (Top 10) : BOSCH × ») indiquent le filtre actif, le X le supprime.
-- **Tri** : liste déroulante à droite. Options : Modifiés récemment (par défaut), Nom A→Z/Z→A, Type, Fabricant, Emplacement, Garantie bientôt expirée (expiration la plus proche en premier). Le choix est conservé pendant la session.
+- **Tri** : liste déroulante à droite. Options : Modifiés récemment (par défaut), Nom A→Z/Z→A, Type, Fabricant, Emplacement, Numéro d'inventaire (depuis 3.2.0 ; « 0002 » avant « 0010 », appareils sans numéro à la fin), Garantie bientôt expirée (expiration la plus proche en premier). Le choix est conservé pendant la session.
 - **Bouton « Parents uniquement »** : masque les enfants (voir le chapitre sur les appareils multicanaux).
 - **Édition en masse** (Pro) : avec **Sélectionner** au-dessus de la liste, marquez plusieurs appareils pour modifier ensemble leur type ou leur intégration, ou pour les supprimer. Sans Pro, le bouton est grisé et porte la mention « (Pro) ».
 

@@ -28,6 +28,8 @@ FILLABLE_FIELDS = (
     "funktion", "ha_entity_id", "ain_artikelnr",
     "external_url", "ohne_ha", "ohne_ha_hinweis",
     "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
+    # v3.2.0 (Forum #93): nur uebernommen, wenn das Ziel keine eigene hat.
+    "inventarnummer", "sachgesamtheit",
 )
 
 _HEX = re.compile(r"[^0-9a-f]")

@@ -31,6 +31,8 @@ TRACKED_FIELDS = {
     "external_url", "ohne_ha", "ohne_ha_hinweis",
     # v3.1.0: Wandschalter gebrueckt
     "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
+    # v3.2.0 (Forum #93): Inventarnummer
+    "inventarnummer", "sachgesamtheit",
 }
 
 

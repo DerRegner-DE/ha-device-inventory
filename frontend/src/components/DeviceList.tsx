@@ -343,6 +343,7 @@ export function DeviceList() {
                 <option value="typ_asc">{t("devices.sort.typ_asc")}</option>
                 <option value="hersteller_asc">{t("devices.sort.hersteller_asc")}</option>
                 <option value="standort_asc">{t("devices.sort.standort_asc")}</option>
+                <option value="inventarnummer_asc">{t("devices.sort.inventarnummer_asc")}</option>
                 <option value="warranty_soonest">{t("devices.sort.warranty_soonest")}</option>
               </select>
             </>

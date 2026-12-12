@@ -59,6 +59,8 @@ export function HistorySection({ deviceUuid, onChanged }: {
       if (v === "yes") return t("detail.withoutHaYes");
       if (v === "no") return t("detail.withoutHaNo");
     }
+    // v3.2.0: Haken "Sachgesamtheit" -- gesetzt = ✓, entfernt erscheint leer.
+    if (field === "sachgesamtheit") return v === "yes" ? "✓" : v;
     return v;
   };
 

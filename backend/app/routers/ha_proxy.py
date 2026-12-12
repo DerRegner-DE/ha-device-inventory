@@ -314,6 +314,7 @@ HANDGEPFLEGTE_FELDER = (
     "anschaffungsdatum", "garantie_bis", "external_url",
     "ohne_ha", "ohne_ha_hinweis", "stromversorgung",
     "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
+    "inventarnummer",  # v3.2.0 (Forum #93)
 )
 
 

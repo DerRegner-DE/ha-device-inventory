@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, UploadFile, File, Query
 from app.database import get_db
 from app.services.excel_import import parse_xlsx, import_devices_to_db
 from app.services.snapshots import create_snapshot
+from app.services.inventory import all_conflicts
 
 router = APIRouter(prefix="/import", tags=["import"])
 
@@ -52,10 +53,14 @@ async def import_xlsx(
             conn.execute("UPDATE photos SET deleted_at = datetime('now') WHERE deleted_at IS NULL")
 
         count = import_devices_to_db(conn, devices)
+        # v3.2.0 (Forum #93): doppelte Inventarnummern nicht verwerfen (die
+        # Datei ist die Wahrheit des Nutzers), aber melden.
+        conflicts = all_conflicts(conn)
 
     return {
         "status": "ok",
         "imported": count,
         "total_parsed": len(devices),
         "replaced_existing": replace,
+        "inventory_conflicts": conflicts,
     }

@@ -19,6 +19,7 @@ import { t } from "../i18n";
 import { useLanguage } from "../i18n";
 import { hasFeature, canAddDevice } from "../license";
 import { LicenseGate } from "./LicenseGate";
+import { checkInventarnummer, cleanInventarnummer, type InventoryConflict } from "../utils/inventory";
 
 interface DeviceFormProps {
   device?: Device;
@@ -186,7 +187,11 @@ export function DeviceForm({ device }: DeviceFormProps) {
     ohne_ha_hinweis: device?.ohne_ha_hinweis ?? "",
     schalter_gebrueckt: device?.schalter_gebrueckt ?? "",
     schalter_gebrueckt_hinweis: device?.schalter_gebrueckt_hinweis ?? "",
+    inventarnummer: device?.inventarnummer ?? "",
   });
+  // v3.2.0 (Forum #93): Haken "Sachgesamtheit" und Konflikte der Pruefung
+  const [sachgesamtheit, setSachgesamtheit] = useState(device?.sachgesamtheit === "yes");
+  const [invConflicts, setInvConflicts] = useState<InventoryConflict[]>([]);
 
   const [sections, setSections] = useState({
     basic: true,
@@ -316,6 +321,21 @@ export function DeviceForm({ device }: DeviceFormProps) {
     }
 
     setSaving(true);
+
+    // v3.2.0 (Forum #93): doppelte Inventarnummer vor dem Speichern abfangen.
+    // Der Server lehnt nicht ab (Offline-Warteschlange), deshalb hier.
+    const invNr = cleanInventarnummer(form.inventarnummer);
+    if (invNr) {
+      const conflicts = await checkInventarnummer(invNr, sachgesamtheit, device?.uuid);
+      if (conflicts.length > 0) {
+        setInvConflicts(conflicts);
+        setSections((prev) => ({ ...prev, basic: true }));
+        setSaving(false);
+        return;
+      }
+    }
+    setInvConflicts([]);
+
     const now = new Date().toISOString();
     const uuid = device?.uuid ?? generateUUID();
 
@@ -347,6 +367,11 @@ export function DeviceForm({ device }: DeviceFormProps) {
       ohne_ha_hinweis: form.ohne_ha_hinweis || undefined,
       schalter_gebrueckt: (form.schalter_gebrueckt as "yes" | "no" | "") || undefined,
       schalter_gebrueckt_hinweis: form.schalter_gebrueckt_hinweis || undefined,
+      // v3.2.0: bewusst null statt undefined -- undefined faellt beim
+      // Versand weg, dann bliebe eine geloeschte Nummer bzw. ein entfernter
+      // Haken auf dem Server stehen.
+      inventarnummer: invNr || null,
+      sachgesamtheit: sachgesamtheit ? "yes" : null,
       created_at: device?.created_at ?? now,
       updated_at: now,
       sync_version: (device?.sync_version ?? 0) + 1,
@@ -571,6 +596,49 @@ export function DeviceForm({ device }: DeviceFormProps) {
               placeholder={t("form.namePlaceholder")}
               required
             />
+          </Field>
+          {/* v3.2.0 (Forum #93): eigene Inventarnummer, z. B. vom Labeldrucker */}
+          <Field label={t("form.inventoryNumber")} hint={t("form.inventoryNumberHint")}>
+            <input
+              type="text"
+              inputMode="text"
+              value={form.inventarnummer}
+              onInput={(e) => {
+                updateField("inventarnummer", (e.target as HTMLInputElement).value);
+                if (invConflicts.length) setInvConflicts([]);
+              }}
+              class={inputClass + (invConflicts.length ? " border-red-400 dark:border-red-500" : "")}
+              placeholder={t("form.inventoryNumberPlaceholder")}
+            />
+            <label class="flex items-start gap-2 mt-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={sachgesamtheit}
+                onChange={(e) => {
+                  setSachgesamtheit((e.target as HTMLInputElement).checked);
+                  if (invConflicts.length) setInvConflicts([]);
+                }}
+                class="mt-0.5"
+              />
+              <span>
+                {t("form.assetGroup")}
+                <span class="block text-[11px] text-gray-400 dark:text-gray-500">{t("form.assetGroupHint")}</span>
+              </span>
+            </label>
+            {invConflicts.length > 0 && (
+              <div class="mt-2 p-2.5 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300" role="alert">
+                <p class="font-medium">{t("form.inventoryNumberTaken", { nummer: cleanInventarnummer(form.inventarnummer) })}</p>
+                <ul class="list-disc ml-4 mt-1">
+                  {invConflicts.map((c) => (
+                    <li key={c.uuid}>
+                      {c.bezeichnung}{c.standort_name ? ` (${c.standort_name})` : ""}
+                      {c.sachgesamtheit === "yes" ? ` – ${t("form.assetGroup")}` : ""}
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-1">{t("form.inventoryNumberTakenHint")}</p>
+              </div>
+            )}
           </Field>
           <Field label={t("form.model")}>
             <input

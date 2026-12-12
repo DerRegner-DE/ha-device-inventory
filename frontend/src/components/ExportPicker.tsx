@@ -7,7 +7,7 @@ import { downloadFile } from "../utils/download";
 /** Canonical list of exportable fields, same names as DB columns.
  *  Order here determines check-list order in the UI. */
 const ALL_FIELDS: string[] = [
-  "nr", "typ", "bezeichnung", "modell", "hersteller",
+  "nr", "inventarnummer", "sachgesamtheit", "typ", "bezeichnung", "modell", "hersteller",
   "seriennummer", "ain_artikelnr", "firmware",
   "standort_name", "standort_floor_id", "standort_area_id",
   "integration", "netzwerk", "stromversorgung",

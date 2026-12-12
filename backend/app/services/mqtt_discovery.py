@@ -366,6 +366,7 @@ def _build_state_payload(device: dict) -> dict:
                 "ohne_ha_hinweis": device.get("ohne_ha_hinweis"),
                 "schalter_gebrueckt": device.get("schalter_gebrueckt"),
                 "schalter_gebrueckt_hinweis": device.get("schalter_gebrueckt_hinweis"),
+                "inventarnummer": device.get("inventarnummer"),
                 "external_url": device.get("external_url"),
                 "fotos": (device["photos_count"] if "photos_count" in device
                           else len(device.get("photos") or [])) or None,

@@ -20,6 +20,18 @@ Ein weiterer Import holte bisher alles wieder herein, was man nach dem ersten Im
 - *Alle Geraete in den Papierkorb* und der Excel-Import mit *Ersetzen* schliessen nichts aus — danach koennen Sie wie gewohnt frisch importieren.
 - Geraete, die beim Update auf 3.2.0 schon im Papierkorb liegen, werden einmalig als ausgeschlossen uebernommen.
 
+### Neu: Eigene Inventarnummer mit Ausnahme „Sachgesamtheit"
+
+Wer seine Geraete schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inventaraufkleber), traegt diese jetzt im neuen Feld **Inventarnummer** in den Grunddaten ein — neu bekleben ist nicht noetig.
+
+- Die Nummer bleibt genau so stehen, wie sie eingetippt wurde: fuehrende Nullen bleiben erhalten („0001"), Buchstaben und Bindestriche sind erlaubt.
+- Jede Nummer darf nur einmal vergeben sein. Ist sie belegt, speichert das Formular nicht und nennt das Geraet, das sie schon traegt. Gross-/Kleinschreibung und Leerzeichen am Rand zaehlen nicht; Geraete im Papierkorb zaehlen nicht mit.
+- **Sachgesamtheit:** Bilden mehrere Geraete zusammen ein Inventargut (z. B. PC mit Monitor), duerfen sie dieselbe Nummer tragen, wenn bei allen das Haekchen „Sachgesamtheit" gesetzt ist.
+- Nummer und Haekchen lassen sich jederzeit aendern oder leeren; jede Aenderung steht in der Aenderungshistorie.
+- Die Suche findet die Nummer, die Geraeteliste laesst sich danach sortieren („0002" vor „0010"), und PDF/Excel-Export haben die Spalten *Inventarnummer* und *Sachgesamtheit*. In Excel ist die Spalte als Text formatiert, damit die Nullen beim Bearbeiten nicht verloren gehen; der Excel-Import uebernimmt sie und meldet doppelt vergebene Nummern.
+- Ist eine Nummer trotzdem doppelt vergeben (Excel-Import, Wiederherstellen aus dem Papierkorb), zeigt die Detailseite einen Hinweis. Der Import aus Home Assistant ueberschreibt die Nummer nie.
+- Das Feld ist auch ohne Pro-Lizenz nutzbar.
+
 ## 3.1.1
 
 Kleines Update auf Hinweis aus GitHub #25: Der Import aus Home Assistant war fuer neue Nutzer schwer zu finden, und gesperrte Pro-Knoepfe wirkten klickbar.

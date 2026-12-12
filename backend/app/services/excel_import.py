@@ -18,6 +18,7 @@ from uuid import uuid4
 from openpyxl import load_workbook
 
 from app.services.excel_export import FIELD_LABELS, YES_NO_FIELDS
+from app.services.inventory import clean_inventarnummer
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,7 @@ IMPORT_FIELDS = [
     "ha_device_id", "ha_entity_id", "funktion", "anmerkungen",
     "external_url", "ohne_ha", "ohne_ha_hinweis",
     "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
+    "inventarnummer", "sachgesamtheit",
 ]
 
 
@@ -90,6 +92,11 @@ def parse_xlsx(file_bytes: bytes) -> list[dict[str, Any]]:
             continue
 
         cleaned = {idx: _clean_value(row_values[idx]) if idx < len(row_values) else None for idx in mapping}
+        # v3.2.0: Inventarnummer aus der Rohzelle, damit eine Zahlenzelle als
+        # "1" statt "1.0" ankommt. Textzellen ("0001") bleiben unveraendert.
+        for idx, field in mapping.items():
+            if field == "inventarnummer":
+                cleaned[idx] = clean_inventarnummer(row_values[idx]) if idx < len(row_values) else None
         filled = [idx for idx, v in cleaned.items() if v is not None]
         if not filled:
             continue

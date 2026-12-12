@@ -17,6 +17,7 @@ from app.services.snapshots import create_snapshot
 from app.services.history import log_changes
 from app.services.merge import find_duplicates, merge_devices
 from app.services import import_exclusions
+from app.services import inventory
 from app.routers.documents import normalize_link_url
 
 router = APIRouter(prefix="/devices", tags=["devices"])
@@ -24,6 +25,7 @@ router = APIRouter(prefix="/devices", tags=["devices"])
 SORTABLE_FIELDS = {
     "nr", "typ", "bezeichnung", "modell", "hersteller", "standort_name",
     "integration", "netzwerk", "created_at", "updated_at",
+    "inventarnummer",  # v3.2.0 (Forum #93)
 }
 
 
@@ -61,10 +63,11 @@ def list_devices(
 
     if q:
         where_clauses.append(
-            "(bezeichnung LIKE ? OR modell LIKE ? OR hersteller LIKE ? OR funktion LIKE ? OR anmerkungen LIKE ?)"
+            "(bezeichnung LIKE ? OR modell LIKE ? OR hersteller LIKE ? OR funktion LIKE ? OR anmerkungen LIKE ?"
+            " OR inventarnummer LIKE ?)"
         )
         like = f"%{q}%"
-        params.extend([like, like, like, like, like])
+        params.extend([like, like, like, like, like, like])
 
     if typ:
         where_clauses.append("typ = ?")
@@ -117,6 +120,25 @@ def list_devices(
     )
 
 
+# v3.2.0 (Forum #93): Inventarnummer pruefen. Steht vor ``/{uuid}``, sonst
+# faengt die Geraete-Route den Pfad ab.
+@router.get("/inventory-check")
+def inventory_check(
+    nummer: str = Query("", description="Inventarnummer, die gespeichert werden soll"),
+    sachgesamtheit: bool = Query(False, description="Geraet ist als Sachgesamtheit markiert"),
+    exclude: str | None = Query(None, description="UUID des bearbeiteten Geraets"),
+):
+    with get_db() as conn:
+        return {"conflicts": inventory.find_conflicts(conn, nummer, sachgesamtheit, exclude)}
+
+
+@router.get("/inventory-conflicts")
+def inventory_conflicts():
+    """Alle Nummern, die gegen die Regel mehrfach vergeben sind."""
+    with get_db() as conn:
+        return {"groups": inventory.all_conflicts(conn)}
+
+
 @router.get("/{uuid}", response_model=Device)
 def get_device(uuid: str):
     with get_db() as conn:
@@ -161,6 +183,8 @@ def create_device(body: DeviceCreate, background_tasks: BackgroundTasks):
         "external_url", "ohne_ha", "ohne_ha_hinweis",
         # v3.1.0: Wandschalter gebrueckt
         "schalter_gebrueckt", "schalter_gebrueckt_hinweis",
+        # v3.2.0 (Forum #93): eigene Inventarnummer + Sachgesamtheit
+        "inventarnummer", "sachgesamtheit",
     ]
     for f in optional:
         val = getattr(body, f, None)
@@ -172,9 +196,11 @@ def create_device(body: DeviceCreate, background_tasks: BackgroundTasks):
     # aufgeloest und laeuft auf 401.
     if fields.get("external_url"):
         fields["external_url"] = normalize_link_url(str(fields["external_url"]))
-    for tri in ("ohne_ha", "schalter_gebrueckt"):
+    for tri in ("ohne_ha", "schalter_gebrueckt", "sachgesamtheit"):
         if fields.get(tri) is not None:
             fields[tri] = _clean_ohne_ha(fields[tri])
+    if "inventarnummer" in fields:
+        fields["inventarnummer"] = inventory.clean_inventarnummer(fields["inventarnummer"])
 
     columns = ", ".join(fields.keys())
     placeholders = ", ".join(["?"] * len(fields))
@@ -218,9 +244,11 @@ def update_device(uuid: str, body: DeviceUpdate, background_tasks: BackgroundTas
     # v3.0.0: siehe create_device — Link absolut machen, Tri-State saeubern.
     if update_data.get("external_url"):
         update_data["external_url"] = normalize_link_url(str(update_data["external_url"]))
-    for tri in ("ohne_ha", "schalter_gebrueckt"):
+    for tri in ("ohne_ha", "schalter_gebrueckt", "sachgesamtheit"):
         if tri in update_data:
             update_data[tri] = _clean_ohne_ha(update_data[tri])
+    if "inventarnummer" in update_data:
+        update_data["inventarnummer"] = inventory.clean_inventarnummer(update_data["inventarnummer"])
 
     sets = []
     params: list[Any] = []

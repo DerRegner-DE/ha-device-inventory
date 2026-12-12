@@ -72,10 +72,17 @@ FIELD_LABELS: dict[str, str] = {
     # v3.1.0 (Roadmap Nr. 19)
     "schalter_gebrueckt": "Schalter gebrückt",
     "schalter_gebrueckt_hinweis": "Hinweis Schalter",
+    # v3.2.0 (Forum #93)
+    "inventarnummer": "Inventarnummer",
+    "sachgesamtheit": "Sachgesamtheit",
 }
 
 # Felder, die sprachneutral als yes/no gespeichert werden.
-YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt"}
+YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt", "sachgesamtheit"}
+
+# Als Text formatierte Spalten: Excel macht sonst beim Bearbeiten aus "0001"
+# eine 1, und der Re-Import kennt die Nullen nicht mehr.
+TEXT_FIELDS = {"inventarnummer"}
 
 # v3.0.0: ``ohne_ha`` wird sprachneutral als yes/no gespeichert. Im Export
 # steht die deutsche Beschriftung, leer bleibt leer (= unbekannt).
@@ -110,6 +117,8 @@ FIELD_WIDTHS: dict[str, int] = {
     "ohne_ha_hinweis": 34,
     "schalter_gebrueckt": 16,
     "schalter_gebrueckt_hinweis": 34,
+    "inventarnummer": 16,
+    "sachgesamtheit": 14,
 }
 
 DEFAULT_FIELDS: list[str] = [
@@ -284,6 +293,8 @@ def export_devices_to_xlsx(
 
             for col, val in enumerate(values, 1):
                 c = ws.cell(row=row, column=col, value=val)
+                if selected[col - 1] in TEXT_FIELDS:
+                    c.number_format = "@"
                 c.font = DATA_FONT
                 c.alignment = DATA_ALIGN
                 c.fill = fill

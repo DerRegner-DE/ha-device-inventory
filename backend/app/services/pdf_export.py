@@ -55,6 +55,9 @@ FIELD_LABELS_EN: dict[str, str] = {
     # v3.1.0 (Roadmap Nr. 19)
     "schalter_gebrueckt": "Wall switch bridged",
     "schalter_gebrueckt_hinweis": "Switch note",
+    # v3.2.0 (Forum #93)
+    "inventarnummer": "Inventory No.",
+    "sachgesamtheit": "Asset group",
 }
 
 FIELD_LABELS_DE: dict[str, str] = {
@@ -85,10 +88,12 @@ FIELD_LABELS_DE: dict[str, str] = {
     "ohne_ha_hinweis": "Hinweis ohne HA",
     "schalter_gebrueckt": "Schalter gebrückt",
     "schalter_gebrueckt_hinweis": "Hinweis Schalter",
+    "inventarnummer": "Inventarnr.",
+    "sachgesamtheit": "Sachgesamtheit",
 }
 
 # Felder, die sprachneutral als yes/no gespeichert werden.
-YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt"}
+YES_NO_FIELDS = {"ohne_ha", "schalter_gebrueckt", "sachgesamtheit"}
 
 # v3.0.0: stored language-neutrally as yes/no.
 OHNE_HA_LABELS_EN: dict[str, str] = {"yes": "Yes", "no": "No"}
@@ -130,6 +135,8 @@ FIELD_WEIGHTS: dict[str, float] = {
     "ohne_ha_hinweis": 3.0,
     "schalter_gebrueckt": 1.8,
     "schalter_gebrueckt_hinweis": 3.0,
+    "inventarnummer": 1.8,
+    "sachgesamtheit": 1.8,
 }
 
 DEFAULT_FIELDS: list[str] = [

@@ -120,7 +120,7 @@ Neue Geräte über **Hinzufügen** in der unteren Leiste, vorhandene über die D
 
 | Bereich | Felder |
 |---|---|
-| Grunddaten | Gerätetyp, Bezeichnung, Modell, Hersteller, Firmware |
+| Grunddaten | Gerätetyp, Bezeichnung, Inventarnummer mit Häkchen „Sachgesamtheit“, Modell, Hersteller, Firmware |
 | Standort | Bereich aus Home Assistant (die Etage ergibt sich daraus) |
 | Netzwerk & Strom | Netzwerk, Stromversorgung, IP-Adresse, MAC-Adresse |
 | Details | Seriennummer, AIN/Artikelnummer, Anschaffungsdatum, Garantie bis |
@@ -138,6 +138,17 @@ Beim Bearbeiten kommen darunter **Einbauort-Bilder** (Pro; mit Beschriftung, z. 
 - *Gerätetypen (32):* Router, Repeater, Powerline, DECT Repeater, Steckdose, Lichtschalter, Leuchtmittel, Aktor/Relais, Schalter/Taster, Rollladen, Thermostat, Controller/Gateway, Kamera, Türklingel, Gong, Schloss, Alarmanlage, Sprachassistent, Smart TV, Streaming, Display/Dashboard, Tablet, Lautsprecher, Haushaltsgerät, Mähroboter, Bewässerung, Ventilator, Fernbedienung, Drucker, Sensor, Smartphone, Sonstiges
 
 Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; sie stehen danach in allen Auswahllisten, in der Sammelbearbeitung (Pro) und als Filter-Reiter.
+
+### Inventarnummer und Sachgesamtheit
+
+*Neu in 3.2.0.* Wer seine Geräte schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inventaraufkleber), trägt diese Nummer im Feld **Inventarnummer** in den Grunddaten ein. Neu bekleben muss niemand.
+
+- Die Nummer ist frei wählbar und bleibt genau so stehen, wie sie eingetippt wurde: **führende Nullen bleiben erhalten** („0001“ bleibt „0001“), Buchstaben und Bindestriche sind erlaubt („A-01“).
+- Jede Nummer darf **nur einmal** vergeben sein. Ist sie schon belegt, speichert das Formular nicht und nennt das Gerät, das die Nummer bereits trägt. Groß-/Kleinschreibung und Leerzeichen am Rand zählen dabei nicht („a-01“ und „A-01“ sind dieselbe Nummer). Geräte im Papierkorb zählen nicht mit.
+- **Ausnahme Sachgesamtheit:** Bilden mehrere Geräte zusammen ein Inventargut (z. B. PC mit Monitor und Tastatur), dürfen sie dieselbe Nummer tragen. Dazu bei **jedem** dieser Geräte das Häkchen **„Sachgesamtheit“** setzen. Fehlt der Haken bei einem davon, gilt die Nummer als doppelt.
+- Nummer und Häkchen lassen sich jederzeit ändern oder leeren. Jede Änderung steht in der Änderungshistorie und lässt sich dort zurücknehmen.
+- Ist eine Nummer trotzdem doppelt vergeben (z. B. durch einen Excel-Import oder ein aus dem Papierkorb geholtes Gerät), zeigt die Detailseite einen gelben Hinweis mit den betroffenen Geräten.
+- Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) gibt es die Spalten *Inventarnummer* und *Sachgesamtheit* zum Auswählen.
 
 ### Kamera und Scanner
 
@@ -349,6 +360,7 @@ Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat herau
 
 - Die Spalten erkennt die App an ihrer Überschrift, nicht an ihrer Position. Jede Feldauswahl funktioniert, nach Kategorie gruppiert ebenso wie als durchgehende Tabelle. Die Spalte *Etage* wird nicht übernommen.
 - Fotos, Einbauort-Bilder und Dokumente sind nicht Teil der Datei.
+- Die Spalte *Inventarnummer* (seit 3.2.0) exportiert die App als Textspalte, damit Excel beim Bearbeiten aus „0001“ keine 1 macht. Wer eine eigene Liste einliest, formatiert diese Spalte vorher als *Text*. Doppelt vergebene Nummern verhindern den Import nicht; die App nennt sie aber im Ergebnis, damit man sie nacharbeiten kann.
 - Ohne weitere Auswahl kommen die Geräte **zusätzlich** zum Bestand hinzu. Wer den eigenen Export so wieder einliest, hat danach jedes Gerät doppelt.
 - Mit dem Häkchen **„Vorhandene Geräte ersetzen (alle in den Papierkorb, vorher Schnappschuss)"** wandern alle bisherigen Geräte in den Papierkorb, bevor die Datei eingelesen wird. Nach der Dateiauswahl muss das mit **„Wirklich alle Geräte ersetzen?"** bestätigt werden.
 
@@ -356,12 +368,12 @@ Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat herau
 
 ## Filter, Suche und Sortierung
 
-- **Suche** oben durchsucht Bezeichnung, Modell, Hersteller, Standort, MAC, IP, Seriennummer, Integration, Funktion und Typ.
+- **Suche** oben durchsucht Bezeichnung, Inventarnummer, Modell, Hersteller, Standort, MAC, IP, Seriennummer, Integration, Funktion und Typ.
 - **Kategorie-Chips** unter der Suche: eingebaute Kategorien nur, wenn mind. 1 Gerät darin ist; eigene Kategorien (aus *Kategorien verwalten*) seit 3.1.0 immer, ebenso frei eingetippte Typen. Klick wechselt zwischen *aktiv* und *aus*. Aktiver Filter bleibt sichtbar, auch wenn das letzte Gerät aus dieser Kategorie verschwindet — damit man ihn wieder entfernen kann.
 - **Foto-Vorschau**: Hat ein Gerät ein Foto, zeigt die Liste es als kleine Vorschau (seit 3.1.0).
 - **Donut-Charts** und **Top-10-Listen** im Dashboard sind klickbar — der Klick auf einen Hersteller-Balken setzt einen Hersteller-Filter und springt in die Geräteliste.
 - **Filter-Chips** über der Liste (z.B. „Nach Hersteller (Top 10): BOSCH ×") zeigen den aktiven Filter, das X entfernt ihn.
-- **Sortierung**: Dropdown rechts. Optionen: Zuletzt geändert (Default), Name A-Z/Z-A, Typ, Hersteller, Standort, Garantie (am dichtesten Ablauf zuerst). Auswahl ist Session-persistent.
+- **Sortierung**: Dropdown rechts. Optionen: Zuletzt geändert (Default), Name A-Z/Z-A, Typ, Hersteller, Standort, Inventarnummer (seit 3.2.0; „0002“ vor „0010“, Geräte ohne Nummer am Ende), Garantie (am dichtesten Ablauf zuerst). Auswahl ist Session-persistent.
 - **„Nur Hauptgeräte"-Toggle**: blendet Children aus (siehe Kapitel Multi-Channel).
 - **Sammelbearbeitung** (Pro): Mit **Auswählen** über der Liste mehrere Geräte markieren und gemeinsam Typ oder Integration ändern oder sie löschen. Ohne Pro ist der Knopf ausgegraut und trägt den Zusatz „(Pro)".
 

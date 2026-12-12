@@ -120,7 +120,7 @@ Los dispositivos nuevos se crean con **Añadir** en la barra inferior; los exist
 
 | Sección | Campos |
 |---|---|
-| Datos Básicos | Tipo de Dispositivo, Nombre, Modelo, Fabricante, Firmware |
+| Datos Básicos | Tipo de Dispositivo, Nombre, Número de inventario con la casilla «Conjunto de bienes», Modelo, Fabricante, Firmware |
 | Ubicación | Área de Home Assistant (la planta se deduce de ella) |
 | Red y Energía | Red, Alimentación, Dirección IP, Dirección MAC |
 | Detalles | Número de Serie, AIN / Nº Artículo, Fecha de Compra, Garantía hasta |
@@ -138,6 +138,17 @@ Al editar se añaden debajo **Fotos de instalación** (Pro; con descripción, p.
 - *Tipos de dispositivo (32):* Router, Repetidor, Powerline, Repetidor DECT, Enchufe, Interruptor, Bombilla, Actuador/Relé, Interruptor/Pulsador, Persiana, Termostato, Controlador/Gateway, Cámara, Timbre, Campana, Cerradura, Sistema de Alarma, Asistente de Voz, Smart TV, Streaming, Pantalla/Dashboard, Tablet, Altavoz, Electrodoméstico, Robot Cortacésped, Riego, Ventilador, Mando a Distancia, Impresora, Sensor, Smartphone, Otros
 
 Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*; después aparecen en todas las listas de selección, en la edición en lote (Pro) y como pestañas de filtro.
+
+### Número de inventario y conjunto de bienes
+
+*Nuevo en 3.2.0.* Si ya ha etiquetado sus dispositivos con números propios (impresora de etiquetas, pegatinas de inventario), introduzca ese número en el campo **Número de inventario** de los Datos Básicos. No hace falta volver a etiquetar nada.
+
+- El número es libre y se guarda tal como se escribe: **los ceros iniciales se conservan** («0001» sigue siendo «0001»); se admiten letras y guiones («A-01»).
+- Cada número solo puede asignarse **una vez**. Si ya está ocupado, el formulario no guarda y muestra el dispositivo que ya lo lleva. No se distinguen mayúsculas y minúsculas ni los espacios al principio o al final («a-01» y «A-01» son el mismo número). Los dispositivos de la papelera no cuentan.
+- **Excepción: conjunto de bienes.** Si varios dispositivos forman juntos un bien inventariado (p. ej. un PC con monitor y teclado), pueden llevar el mismo número. Para ello, marque la casilla **«Conjunto de bienes»** en **cada uno** de ellos. Si falta en alguno, el número cuenta como duplicado.
+- El número y la casilla pueden cambiarse o vaciarse en cualquier momento. Cada cambio aparece en el historial de cambios y puede deshacerse allí.
+- Si aun así un número queda duplicado (p. ej. por una importación de Excel o un dispositivo recuperado de la papelera), la página de detalle muestra un aviso amarillo con los dispositivos afectados.
+- La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel) están disponibles las columnas *Número de inventario* y *Conjunto de bienes*.
 
 ### Cámara y escáner
 
@@ -349,6 +360,7 @@ En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, 
 
 - La app reconoce las columnas por su encabezado, no por su posición. Funciona cualquier selección de campos, tanto agrupada por categoría como en tabla continua. La columna *Planta* no se importa.
 - Las fotos, fotos de instalación y documentos no forman parte del archivo.
+- La columna *Inventarnummer* (desde 3.2.0) se exporta como columna de texto para que Excel no convierta «0001» en 1 al editar. Si importa una lista propia, formatee antes esa columna como *Texto*. Los números duplicados no impiden la importación, pero la aplicación los indica en el resultado para que pueda corregirlos.
 - Sin más selección, los dispositivos se añaden **además** del inventario existente. Quien vuelva a leer así su propia exportación tendrá después cada dispositivo por duplicado.
 - Con la casilla **«Reemplazar los dispositivos existentes (todos a la papelera, con instantánea previa)»**, todos los dispositivos anteriores van a la papelera antes de leer el archivo. Tras elegir el archivo hay que confirmarlo con **«¿Reemplazar realmente todos los dispositivos?»**.
 
@@ -356,12 +368,12 @@ En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, 
 
 ## Filtro, búsqueda y orden
 
-- **Búsqueda** arriba: busca en nombre, modelo, fabricante, ubicación, MAC, IP, número de serie, integración, función y tipo.
+- **Búsqueda** arriba: busca en nombre, número de inventario, modelo, fabricante, ubicación, MAC, IP, número de serie, integración, función y tipo.
 - **Chips de categoría** debajo de la búsqueda: las categorías integradas solo aparecen si contienen al menos 1 dispositivo; las categorías propias (de *Gestionar categorías*) aparecen siempre desde la 3.1.0, igual que los tipos escritos a mano. Un clic alterna entre *activo* y *desactivado*. Un filtro activo sigue visible aunque desaparezca el último dispositivo de esa categoría, para poder quitarlo.
 - **Vista previa de foto**: si un dispositivo tiene foto, la lista la muestra como miniatura (desde la 3.1.0).
 - Los **gráficos de anillo** y las **listas Top 10** del panel se pueden pulsar: un clic en la barra de un fabricante aplica un filtro por fabricante y salta a la lista de dispositivos.
 - Los **chips de filtro** sobre la lista (p. ej. «Por Fabricante (Top 10): BOSCH ×») muestran el filtro activo; la X lo quita.
-- **Orden**: desplegable a la derecha. Opciones: Editados recientemente (por defecto), Nombre A→Z/Z→A, Tipo, Fabricante, Ubicación, Garantía pronto a vencer (vencimiento más próximo primero). La selección se mantiene durante la sesión.
+- **Orden**: desplegable a la derecha. Opciones: Editados recientemente (por defecto), Nombre A→Z/Z→A, Tipo, Fabricante, Ubicación, Número de inventario (desde 3.2.0; «0002» antes de «0010», dispositivos sin número al final), Garantía pronto a vencer (vencimiento más próximo primero). La selección se mantiene durante la sesión.
 - **Interruptor «Solo principales»**: oculta los hijos (consulte el capítulo Multicanal).
 - **Edición en lote** (Pro): con **Seleccionar** sobre la lista, marque varios dispositivos y cambie juntos el tipo o la integración, o bórrelos. Sin Pro, el botón aparece atenuado y lleva el añadido «(Pro)».
 
