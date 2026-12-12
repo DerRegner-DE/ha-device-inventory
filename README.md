@@ -91,7 +91,7 @@ Most smart home users have dozens or even hundreds of devices spread across thei
 | JSON export | Yes | Yes |
 | 32 built-in device categories + custom categories | Yes | Yes |
 | Network & power source tracking | Yes | Yes |
-| Own inventory numbers (leading zeros kept, asset groups) | Yes | Yes |
+| Own inventory numbers (leading zeros kept, asset groups) | -- | **Yes** |
 | Languages | English | **DE, EN, ES, FR, RU** |
 | One-click HA device import | -- | **Yes** |
 | Smart type detection from HA data | -- | **Yes** |
@@ -251,7 +251,7 @@ Die meisten Smart-Home-Nutzer haben Dutzende oder sogar Hunderte von Geräten im
 | JSON-Export | Ja | Ja |
 | 32 integrierte Gerätekategorien + eigene Kategorien | Ja | Ja |
 | Netzwerk- und Stromquellenerfassung | Ja | Ja |
-| Eigene Inventarnummern (führende Nullen bleiben, Sachgesamtheit) | Ja | Ja |
+| Eigene Inventarnummern (führende Nullen bleiben, Sachgesamtheit) | -- | **Ja** |
 | Sprachen | Englisch | **DE, EN, ES, FR, RU** |
 | HA-Import per Klick | -- | **Ja** |
 | Automatische Typerkennung | -- | **Ja** |
@@ -410,7 +410,7 @@ La plupart des utilisateurs de maison connectée possèdent des dizaines, voire 
 | Export JSON | Oui | Oui |
 | 32 catégories d'appareils intégrées + catégories personnalisées | Oui | Oui |
 | Suivi réseau et alimentation | Oui | Oui |
-| Numéros d'inventaire propres (zéros en tête conservés, ensembles de biens) | Oui | Oui |
+| Numéros d'inventaire propres (zéros en tête conservés, ensembles de biens) | -- | **Oui** |
 | Langues | Anglais | **DE, EN, ES, FR, RU** |
 | Import HA en un clic | -- | **Oui** |
 | Détection automatique du type | -- | **Oui** |
@@ -569,7 +569,7 @@ La mayoría de los usuarios de hogares inteligentes tienen docenas o incluso cie
 | Exportación JSON | Sí | Sí |
 | 32 categorías de dispositivos integradas + categorías personalizadas | Sí | Sí |
 | Seguimiento de red y fuente de alimentación | Sí | Sí |
-| Números de inventario propios (se conservan los ceros iniciales, conjuntos de bienes) | Sí | Sí |
+| Números de inventario propios (se conservan los ceros iniciales, conjuntos de bienes) | -- | **Sí** |
 | Idiomas | Inglés | **DE, EN, ES, FR, RU** |
 | Importación HA con un clic | -- | **Sí** |
 | Detección automática de tipo | -- | **Sí** |
@@ -728,7 +728,7 @@ Cada dispositivo también puede registrar:
 | Экспорт JSON | Да | Да |
 | 32 встроенные категории устройств + собственные категории | Да | Да |
 | Отслеживание сети и питания | Да | Да |
-| Собственные инвентарные номера (ведущие нули сохраняются, комплекты) | Да | Да |
+| Собственные инвентарные номера (ведущие нули сохраняются, комплекты) | -- | **Да** |
 | Языки | Английский | **DE, EN, ES, FR, RU** |
 | Импорт HA одним кликом | -- | **Да** |
 | Автоопределение типа | -- | **Да** |

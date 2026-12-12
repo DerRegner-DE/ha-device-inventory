@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from datetime import datetime
 
 from fastapi import APIRouter, Query
@@ -112,7 +114,23 @@ def _load_rows(sort: str) -> list[dict]:
             # Geraete ohne Etage/Standort ans Ende, nicht an den Anfang.
             return (floor == "", floor, place == "", place, (r.get("bezeichnung") or "").casefold())
         rows.sort(key=key)
+    elif sort == "inventarnummer":
+        # v3.2.0 (Forum #93): nach eigener Inventarnummer, natuerlich sortiert
+        # ("0002" vor "0010" vor "A-01"); Geraete ohne Nummer ans Ende.
+        rows.sort(key=inventarnummer_sort_key)
     return rows
+
+
+_NUM_SPLIT = re.compile(r"(\d+)")
+
+
+def inventarnummer_sort_key(r: dict):
+    nummer = (r.get("inventarnummer") or "").strip()
+    teile = tuple(
+        (0, int(t), "") if t.isdigit() else (1, 0, t.casefold())
+        for t in _NUM_SPLIT.split(nummer) if t
+    )
+    return (nummer == "", teile, nummer, (r.get("bezeichnung") or "").casefold())
 
 
 def _parse_fields(fields: str | None) -> list[str] | None:
@@ -134,7 +152,7 @@ def get_export_presets():
 @router.get("/xlsx")
 def export_xlsx(
     fields: str | None = Query(None, description="Comma-separated field allowlist"),
-    sort: str = Query("nr", description="'nr' (grouped by category) or 'standort' (flat, floor > location > name)"),
+    sort: str = Query("nr", description="'nr' (grouped by category), 'standort' (flat, floor > location > name) or 'inventarnummer' (flat, by own inventory number)"),
 ):
     """Export all devices as formatted Excel. If ``fields`` is given, only
     those columns are rendered (in that order).
@@ -149,7 +167,7 @@ def export_xlsx(
     """
     rows = _load_rows(sort)
     xlsx_bytes = export_devices_to_xlsx(
-        rows, fields=_parse_fields(fields), flat=(sort == "standort"),
+        rows, fields=_parse_fields(fields), flat=(sort in ("standort", "inventarnummer")),
     )
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -172,7 +190,7 @@ def export_pdf(
             "requested fields are exactly the 'rueckbau' preset."
         ),
     ),
-    sort: str = Query("nr", description="'nr' or 'standort' (floor > location > name)"),
+    sort: str = Query("nr", description="'nr', 'standort' (floor > location > name) or 'inventarnummer'"),
     images: str | None = Query(
         None, description="Comma-separated image kinds for the appendix: 'einbauort', 'fotos'",
     ),

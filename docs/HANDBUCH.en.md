@@ -76,6 +76,7 @@ The basic functions are free; a one-time license key unlocks the extended functi
 | Turn off MQTT, "Clean up orphans", "Remove all MQTT entries" | ✓ | ✓ |
 | View existing photos, installation photos, documents and handover details | ✓ | ✓ |
 | HA import, recategorize devices | — | ✓ |
+| Own inventory number with “Asset group” (without Pro: standard running numbering, existing numbers stay visible) | — | ✓ |
 | PDF and Excel export with presets, order and images in the PDF; import Excel | — | ✓ |
 | Camera, QR/barcode scanner, device photo | — | ✓ |
 | Upload, link and delete documents | — | ✓ |
@@ -141,7 +142,7 @@ Create your own device types under *Settings → Manage categories*; they then a
 
 ### Inventory number and asset group
 
-*New in 3.2.0.* If you have already labelled your devices with your own numbers (label printer, inventory stickers), enter that number in the **Inventory number** field under Basic Data. There is no need to relabel anything.
+*New in 3.2.0, Pro.* Without Pro, the standard running numbering is used; numbers already entered stay visible but cannot be changed. If you have already labelled your devices with your own numbers (label printer, inventory stickers), enter that number in the **Inventory number** field under Basic Data. There is no need to relabel anything.
 
 - The number is free-form and is kept exactly as typed: **leading zeros are preserved** (“0001” stays “0001”); letters and hyphens are allowed (“A-01”).
 - Each number may be used **only once**. If it is already taken, the form does not save and names the device that already carries it. Upper/lower case and leading/trailing spaces do not count (“a-01” and “A-01” are the same number). Devices in the trash are ignored.
@@ -350,7 +351,7 @@ The preset **"Emergency folder"** (*new in 3.1.0*) is the folder for the meter c
 
 As a PDF, these four presets produce a compact table in landscape format, about ten pages for 300 devices. You get detail pages per device with **All fields** (also under *Presets*) or if you select the fields manually. Since 3.1.0, the app stores your own field selection on the server — so it also applies on your phone or after clearing the browser data.
 
-**Order** (*new in 3.1.0*): In the export dialog, you can choose between *Grouped by category* (previous behaviour) and **Floor › Location › Name**. For the sheet in the fuse box, the second option is the right one: whoever stands in front of it searches by room, not by device name. In Excel it comes as a continuous table without category subheadings, which can be sorted and filtered freely.
+**Order** (*new in 3.1.0*): In the export dialog, you can choose between *Grouped by category* (previous behaviour) and **Floor › Location › Name**. For the sheet in the fuse box, the second option is the right one: whoever stands in front of it searches by room, not by device name. In Excel it comes as a continuous table without category subheadings, which can be sorted and filtered freely. Since 3.2.0 there is also **Inventory number**: a flat list ordered by your own inventory number (“0002” before “0010”), devices without a number last.
 
 **Images in PDF** (*new in 3.1.0*): Under *Images in PDF* you can add **Installation photos** and **Device photos and image documents**. The images appear as an image appendix at the end of the PDF; in the list, the *Images* column shows the reference for each device (B1, B2 …). An image attached to several devices appears only once, with all associated devices. Excel contains no images.
 

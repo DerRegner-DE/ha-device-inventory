@@ -192,6 +192,10 @@ export function DeviceForm({ device }: DeviceFormProps) {
   // v3.2.0 (Forum #93): Haken "Sachgesamtheit" und Konflikte der Pruefung
   const [sachgesamtheit, setSachgesamtheit] = useState(device?.sachgesamtheit === "yes");
   const [invConflicts, setInvConflicts] = useState<InventoryConflict[]>([]);
+  // v3.2.0: Inventarnummer ist Pro (gleiches Merkmal wie die Uebergabe-Felder).
+  // Ohne Pro bleibt es bei der laufenden Standard-Nummerierung; vorhandene
+  // Nummern bleiben sichtbar, werden aber weder geprueft noch gesendet.
+  const invPro = hasFeature("ha_sync");
 
   const [sections, setSections] = useState({
     basic: true,
@@ -325,7 +329,7 @@ export function DeviceForm({ device }: DeviceFormProps) {
     // v3.2.0 (Forum #93): doppelte Inventarnummer vor dem Speichern abfangen.
     // Der Server lehnt nicht ab (Offline-Warteschlange), deshalb hier.
     const invNr = cleanInventarnummer(form.inventarnummer);
-    if (invNr) {
+    if (invPro && invNr) {
       const conflicts = await checkInventarnummer(invNr, sachgesamtheit, device?.uuid);
       if (conflicts.length > 0) {
         setInvConflicts(conflicts);
@@ -370,8 +374,9 @@ export function DeviceForm({ device }: DeviceFormProps) {
       // v3.2.0: bewusst null statt undefined -- undefined faellt beim
       // Versand weg, dann bliebe eine geloeschte Nummer bzw. ein entfernter
       // Haken auf dem Server stehen.
-      inventarnummer: invNr || null,
-      sachgesamtheit: sachgesamtheit ? "yes" : null,
+      ...(invPro
+        ? { inventarnummer: invNr || null, sachgesamtheit: sachgesamtheit ? "yes" as const : null }
+        : {}),
       created_at: device?.created_at ?? now,
       updated_at: now,
       sync_version: (device?.sync_version ?? 0) + 1,
@@ -386,6 +391,7 @@ export function DeviceForm({ device }: DeviceFormProps) {
     if (isEdit && device) {
       for (const key of Object.keys(form) as (keyof typeof form)[]) {
         if (key === "typ" || key === "bezeichnung") continue;
+        if (key === "inventarnummer" && !invPro) continue;
         const before = (device as any)[key];
         const now = (deviceData as any)[key];
         if ((now === undefined || now === "") && before !== undefined && before !== null && before !== "") {
@@ -614,8 +620,9 @@ export function DeviceForm({ device }: DeviceFormProps) {
               required
             />
           </Field>
-          {/* v3.2.0 (Forum #93): eigene Inventarnummer, z. B. vom Labeldrucker */}
-          <Field label={t("form.inventoryNumber")} hint={t("form.inventoryNumberHint")}>
+          {/* v3.2.0 (Forum #93): eigene Inventarnummer, z. B. vom Labeldrucker. Pro. */}
+          <fieldset disabled={!invPro} class="m-0 p-0 border-0 min-w-0">
+          <Field label={t("form.inventoryNumber") + (invPro ? "" : " (Pro)")} hint={invPro ? t("form.inventoryNumberHint") : t("form.inventoryNumberPro")}>
             <input
               type="text"
               inputMode="text"
@@ -657,6 +664,7 @@ export function DeviceForm({ device }: DeviceFormProps) {
               </div>
             )}
           </Field>
+          </fieldset>
           <Field label={t("form.model")}>
             <input
               type="text"

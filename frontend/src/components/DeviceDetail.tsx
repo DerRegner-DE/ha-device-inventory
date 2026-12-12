@@ -120,7 +120,8 @@ export function DeviceDetail({ uuid }: DeviceDetailProps) {
   // Papierkorb, Bearbeitung offline auf zwei Geraeten).
   const [invConflicts, setInvConflicts] = useState<InventoryConflict[]>([]);
   useEffect(() => {
-    if (!device?.inventarnummer) { setInvConflicts([]); return; }
+    // Ohne Pro kein Hinweis -- beheben koennte man ihn dann ohnehin nicht.
+    if (!device?.inventarnummer || !hasFeature("ha_sync")) { setInvConflicts([]); return; }
     let cancelled = false;
     db.devices.toArray().then((all) => {
       if (!cancelled) setInvConflicts(localConflicts(all, device.inventarnummer || "", device.sachgesamtheit === "yes", device.uuid));

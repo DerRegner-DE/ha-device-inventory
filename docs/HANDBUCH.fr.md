@@ -76,6 +76,7 @@ Les fonctions de base sont gratuites ; les fonctions avancées sont débloquée
 | Désactiver MQTT, « Nettoyer les entrées orphelines », « Supprimer toutes les entrées MQTT » | ✓ | ✓ |
 | Consulter les photos, photos d'installation, documents et informations de remise existants | ✓ | ✓ |
 | Import HA, recatégoriser les appareils | — | ✓ |
+| Numéro d'inventaire propre avec « Ensemble de biens » (sans Pro : numérotation continue standard, les numéros existants restent visibles) | — | ✓ |
 | Export PDF et Excel avec modèles, ordre et images dans le PDF ; importer Excel | — | ✓ |
 | Caméra, scanner QR/codes-barres, photo de l'appareil | — | ✓ |
 | Téléverser, lier et supprimer des documents | — | ✓ |
@@ -141,7 +142,7 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 
 ### Numéro d'inventaire et ensemble de biens
 
-*Nouveau dans 3.2.0.* Si vous avez déjà étiqueté vos appareils avec vos propres numéros (étiqueteuse, autocollants d'inventaire), saisissez ce numéro dans le champ **Numéro d'inventaire** des Données de base. Inutile de tout réétiqueter.
+*Nouveau dans 3.2.0, Pro.* Sans Pro, la numérotation continue standard reste en place ; les numéros déjà saisis restent visibles mais ne peuvent pas être modifiés. Si vous avez déjà étiqueté vos appareils avec vos propres numéros (étiqueteuse, autocollants d'inventaire), saisissez ce numéro dans le champ **Numéro d'inventaire** des Données de base. Inutile de tout réétiqueter.
 
 - Le numéro est libre et reste exactement tel que saisi : **les zéros en tête sont conservés** (« 0001 » reste « 0001 ») ; lettres et tirets sont autorisés (« A-01 »).
 - Chaque numéro ne peut être attribué **qu'une seule fois**. S'il est déjà pris, le formulaire n'enregistre pas et indique l'appareil qui le porte déjà. Majuscules/minuscules et espaces en début ou fin ne comptent pas (« a-01 » et « A-01 » sont le même numéro). Les appareils dans la corbeille ne sont pas pris en compte.
@@ -350,7 +351,7 @@ Le modèle **« Dossier d’urgence »** (*nouveau dans 3.1.0*) est le dossier
 
 En PDF, ces quatre modèles produisent un tableau compact au format paysage, environ dix pages pour 300 appareils. Les pages de détail par appareil existent avec **Tous les champs** (également sous *Modèles*) ou si vous composez les champs à la main. Depuis 3.1.0, l'application mémorise votre sélection de champs sur le serveur — elle s'applique donc aussi sur le smartphone ou après l'effacement des données du navigateur.
 
-**Ordre** (*nouveau dans 3.1.0*) : dans la boîte de dialogue d'export, vous pouvez choisir entre *Groupé par catégorie* (comportement précédent) et **Étage › Emplacement › Nom**. Pour la feuille du tableau électrique, la deuxième variante est la bonne : la personne devant le tableau cherche par pièce, pas par nom d'appareil. En Excel, elle produit un tableau continu sans lignes intermédiaires de catégorie, que vous pouvez trier et filtrer librement.
+**Ordre** (*nouveau dans 3.1.0*) : dans la boîte de dialogue d'export, vous pouvez choisir entre *Groupé par catégorie* (comportement précédent) et **Étage › Emplacement › Nom**. Pour la feuille du tableau électrique, la deuxième variante est la bonne : la personne devant le tableau cherche par pièce, pas par nom d'appareil. En Excel, elle produit un tableau continu sans lignes intermédiaires de catégorie, que vous pouvez trier et filtrer librement. Depuis 3.2.0, il existe aussi **Numéro d'inventaire** : une liste à plat triée par votre propre numéro d'inventaire (« 0002 » avant « 0010 »), les appareils sans numéro à la fin.
 
 **Images dans le PDF** (*nouveau dans 3.1.0*) : sous *Images dans le PDF*, vous pouvez ajouter **Photos d’installation** et **Photos de l’appareil et documents image**. Les images figurent en annexe à la fin du PDF ; dans la liste, la colonne *Images* indique la référence pour chaque appareil (B1, B2 …). Une image rattachée à plusieurs appareils n'apparaît qu'une fois, avec tous les appareils concernés. Excel ne contient pas d'images.
 

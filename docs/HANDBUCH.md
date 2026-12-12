@@ -76,6 +76,7 @@ Die Grundfunktionen sind kostenlos; erweiterte Funktionen schaltet ein einmalig 
 | MQTT ausschalten, „Verwaiste Einträge aufräumen", „Alle MQTT-Einträge entfernen" | ✓ | ✓ |
 | Vorhandene Fotos, Einbauort-Bilder, Dokumente und Übergabe-Angaben ansehen | ✓ | ✓ |
 | HA-Import, Geräte neu kategorisieren | — | ✓ |
+| Eigene Inventarnummer mit „Sachgesamtheit“ (ohne Pro: laufende Nummerierung, vorhandene Nummern bleiben sichtbar) | — | ✓ |
 | PDF- und Excel-Export mit Vorlagen, Reihenfolge und Bildern im PDF; Excel importieren | — | ✓ |
 | Kamera, QR-/Barcode-Scanner, Gerätefoto | — | ✓ |
 | Dokumente hochladen, verlinken, löschen | — | ✓ |
@@ -141,7 +142,7 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 
 ### Inventarnummer und Sachgesamtheit
 
-*Neu in 3.2.0.* Wer seine Geräte schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inventaraufkleber), trägt diese Nummer im Feld **Inventarnummer** in den Grunddaten ein. Neu bekleben muss niemand.
+*Neu in 3.2.0, Pro.* Ohne Pro bleibt es bei der laufenden Nummerierung; bereits eingetragene Nummern bleiben sichtbar, lassen sich aber nicht ändern. Wer seine Geräte schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inventaraufkleber), trägt diese Nummer im Feld **Inventarnummer** in den Grunddaten ein. Neu bekleben muss niemand.
 
 - Die Nummer ist frei wählbar und bleibt genau so stehen, wie sie eingetippt wurde: **führende Nullen bleiben erhalten** („0001“ bleibt „0001“), Buchstaben und Bindestriche sind erlaubt („A-01“).
 - Jede Nummer darf **nur einmal** vergeben sein. Ist sie schon belegt, speichert das Formular nicht und nennt das Gerät, das die Nummer bereits trägt. Groß-/Kleinschreibung und Leerzeichen am Rand zählen dabei nicht („a-01“ und „A-01“ sind dieselbe Nummer). Geräte im Papierkorb zählen nicht mit.
@@ -350,7 +351,7 @@ Die Vorlage **„Notfallmappe"** (*neu in 3.1.0*) ist die Mappe für den Zähler
 
 Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat heraus, rund zehn Seiten bei 300 Geräten. Detailseiten je Gerät gibt es mit **Alle Felder** (ebenfalls unter *Vorlagen*) oder wenn Sie die Felder von Hand zusammenstellen. Die eigene Feldauswahl merkt sich die App seit 3.1.0 auf dem Server — sie gilt also auch auf dem Handy oder nach dem Löschen der Browserdaten.
 
-**Reihenfolge** (*neu in 3.1.0*): Im Export-Dialog lässt sich zwischen *Nach Kategorie gruppiert* (bisheriges Verhalten) und **Etage › Standort › Name** wählen. Für den Zettel im Sicherungskasten ist die zweite Variante die richtige: Wer davorsteht, sucht nach Raum, nicht nach Gerätenamen. In Excel kommt sie als durchgehende Tabelle ohne Kategorie-Zwischenzeilen, die sich frei sortieren und filtern lässt.
+**Reihenfolge** (*neu in 3.1.0*): Im Export-Dialog lässt sich zwischen *Nach Kategorie gruppiert* (bisheriges Verhalten) und **Etage › Standort › Name** wählen. Für den Zettel im Sicherungskasten ist die zweite Variante die richtige: Wer davorsteht, sucht nach Raum, nicht nach Gerätenamen. In Excel kommt sie als durchgehende Tabelle ohne Kategorie-Zwischenzeilen, die sich frei sortieren und filtern lässt. Seit 3.2.0 gibt es zusätzlich **Inventarnummer**: eine durchgehende Liste nach der eigenen Inventarnummer („0002“ vor „0010“), Geräte ohne Nummer am Ende.
 
 **Bilder im PDF** (*neu in 3.1.0*): Unter *Bilder im PDF* lassen sich **Einbauort-Bilder** und **Gerätefotos und Bild-Dokumente** zuwählen. Die Bilder stehen als Bildanhang am Ende des PDFs; in der Liste zeigt die Spalte *Bilder* bei jedem Gerät den Verweis (B1, B2 …). Ein Bild, das bei mehreren Geräten hängt, erscheint nur einmal, mit allen zugehörigen Geräten. Excel enthält keine Bilder.
 

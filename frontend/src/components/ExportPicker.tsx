@@ -22,7 +22,7 @@ const ALL_FIELDS: string[] = [
 ];
 
 // v3.1.0 (Roadmap Nr. 16): "standort" = Etage > Standort > Name, flache Liste.
-type SortKey = "nr" | "standort";
+type SortKey = "nr" | "standort" | "inventarnummer";  // v3.2.0: Inventarnummer
 const SORT_STORAGE_KEY = "gv_export_sort_v1";
 const IMAGES_STORAGE_KEY = "gv_export_images_v1";
 const IMAGE_KINDS = ["einbauort", "fotos"] as const;
@@ -72,7 +72,8 @@ export function ExportPicker({ onClose }: Props) {
 
   const [sort, setSort] = useState<SortKey>(() => {
     try {
-      return localStorage.getItem(SORT_STORAGE_KEY) === "standort" ? "standort" : "nr";
+      const v = localStorage.getItem(SORT_STORAGE_KEY);
+      return v === "standort" || v === "inventarnummer" ? v : "nr";
     } catch {
       return "nr";
     }
@@ -231,6 +232,7 @@ export function ExportPicker({ onClose }: Props) {
             >
               <option value="nr">{t("exportPicker.sort.nr")}</option>
               <option value="standort">{t("exportPicker.sort.standort")}</option>
+              <option value="inventarnummer">{t("exportPicker.sort.inventarnummer")}</option>
             </select>
           </div>
           <div>

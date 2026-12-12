@@ -76,6 +76,7 @@ Las funciones básicas son gratuitas; las funciones avanzadas se desbloquean con
 | Desactivar MQTT, «Limpiar entradas huérfanas», «Eliminar todas las entradas MQTT» | ✓ | ✓ |
 | Ver las fotos, fotos de instalación, documentos y datos de traspaso existentes | ✓ | ✓ |
 | Importación de HA, recategorizar dispositivos | — | ✓ |
+| Número de inventario propio con «Conjunto de bienes» (sin Pro: numeración correlativa estándar, los números existentes siguen visibles) | — | ✓ |
 | Exportación a PDF y Excel con plantillas, orden e imágenes en el PDF; importar Excel | — | ✓ |
 | Cámara, escáner QR/código de barras, foto del dispositivo | — | ✓ |
 | Subir, enlazar y borrar documentos | — | ✓ |
@@ -141,7 +142,7 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 
 ### Número de inventario y conjunto de bienes
 
-*Nuevo en 3.2.0.* Si ya ha etiquetado sus dispositivos con números propios (impresora de etiquetas, pegatinas de inventario), introduzca ese número en el campo **Número de inventario** de los Datos Básicos. No hace falta volver a etiquetar nada.
+*Nuevo en 3.2.0, Pro.* Sin Pro se mantiene la numeración correlativa estándar; los números ya introducidos siguen visibles, pero no se pueden modificar. Si ya ha etiquetado sus dispositivos con números propios (impresora de etiquetas, pegatinas de inventario), introduzca ese número en el campo **Número de inventario** de los Datos Básicos. No hace falta volver a etiquetar nada.
 
 - El número es libre y se guarda tal como se escribe: **los ceros iniciales se conservan** («0001» sigue siendo «0001»); se admiten letras y guiones («A-01»).
 - Cada número solo puede asignarse **una vez**. Si ya está ocupado, el formulario no guarda y muestra el dispositivo que ya lo lleva. No se distinguen mayúsculas y minúsculas ni los espacios al principio o al final («a-01» y «A-01» son el mismo número). Los dispositivos de la papelera no cuentan.
@@ -350,7 +351,7 @@ La plantilla **«Carpeta de emergencia»** (*nuevo en 3.1.0*) es la carpeta para
 
 En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, unas diez páginas para 300 dispositivos. Las páginas de detalle por dispositivo aparecen con **Todos los campos** (también en *Plantillas*) o si compone los campos a mano. Desde la 3.1.0 la app guarda su selección de campos en el servidor, por lo que también vale en el móvil o tras borrar los datos del navegador.
 
-**Orden** (*nuevo en 3.1.0*): en el diálogo de exportación se puede elegir entre *Agrupado por categoría* (comportamiento anterior) y **Planta › Ubicación › Nombre**. Para la hoja del cuadro eléctrico, la segunda opción es la correcta: quien está delante busca por habitación, no por nombre de dispositivo. En Excel sale como tabla continua sin filas intermedias de categoría, que se puede ordenar y filtrar libremente.
+**Orden** (*nuevo en 3.1.0*): en el diálogo de exportación se puede elegir entre *Agrupado por categoría* (comportamiento anterior) y **Planta › Ubicación › Nombre**. Para la hoja del cuadro eléctrico, la segunda opción es la correcta: quien está delante busca por habitación, no por nombre de dispositivo. En Excel sale como tabla continua sin filas intermedias de categoría, que se puede ordenar y filtrar libremente. Desde 3.2.0 existe además **Número de inventario**: una lista plana ordenada por su propio número de inventario («0002» antes de «0010»), con los dispositivos sin número al final.
 
 **Imágenes en el PDF** (*nuevo en 3.1.0*): en *Imágenes en el PDF* se pueden añadir **Fotos de instalación** y **Fotos del dispositivo y documentos de imagen**. Las imágenes aparecen como anexo al final del PDF; en la lista, la columna *Imágenes* muestra para cada dispositivo la referencia (B1, B2 …). Una imagen asociada a varios dispositivos aparece una sola vez, con todos los dispositivos correspondientes. Excel no contiene imágenes.
 

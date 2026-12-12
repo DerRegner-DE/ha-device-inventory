@@ -109,7 +109,9 @@ export function DeviceList() {
     hersteller: activeManufacturer || undefined,
     standort_area_id: activeArea || undefined,
     search: search || undefined,
-    sort: sortKey,
+    // v3.2.0: Sortierung nach Inventarnummer ist Pro; ohne Lizenz zurueck
+    // auf die Standard-Reihenfolge.
+    sort: sortKey === "inventarnummer_asc" && !hasFeature("ha_sync") ? "updated_desc" : sortKey,
     parentsOnly: parentsOnly || undefined,
   });
 
@@ -332,7 +334,7 @@ export function DeviceList() {
                 </button>
               )}
               <select
-                value={sortKey}
+                value={sortKey === "inventarnummer_asc" && !hasFeature("ha_sync") ? "updated_desc" : sortKey}
                 onChange={(e) => setSortKey((e.target as HTMLSelectElement).value as SortKey)}
                 class="text-xs rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2 py-1"
                 title={t("devices.sortBy")}
@@ -343,7 +345,9 @@ export function DeviceList() {
                 <option value="typ_asc">{t("devices.sort.typ_asc")}</option>
                 <option value="hersteller_asc">{t("devices.sort.hersteller_asc")}</option>
                 <option value="standort_asc">{t("devices.sort.standort_asc")}</option>
-                <option value="inventarnummer_asc">{t("devices.sort.inventarnummer_asc")}</option>
+                {hasFeature("ha_sync") && (
+                  <option value="inventarnummer_asc">{t("devices.sort.inventarnummer_asc")}</option>
+                )}
                 <option value="warranty_soonest">{t("devices.sort.warranty_soonest")}</option>
               </select>
             </>

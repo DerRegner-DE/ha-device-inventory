@@ -28,9 +28,9 @@ Wer seine Geraete schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inven
 - Jede Nummer darf nur einmal vergeben sein. Ist sie belegt, speichert das Formular nicht und nennt das Geraet, das sie schon traegt. Gross-/Kleinschreibung und Leerzeichen am Rand zaehlen nicht; Geraete im Papierkorb zaehlen nicht mit.
 - **Sachgesamtheit:** Bilden mehrere Geraete zusammen ein Inventargut (z. B. PC mit Monitor), duerfen sie dieselbe Nummer tragen, wenn bei allen das Haekchen „Sachgesamtheit" gesetzt ist.
 - Nummer und Haekchen lassen sich jederzeit aendern oder leeren; jede Aenderung steht in der Aenderungshistorie.
-- Die Suche findet die Nummer, die Geraeteliste laesst sich danach sortieren („0002" vor „0010"), und PDF/Excel-Export haben die Spalten *Inventarnummer* und *Sachgesamtheit*. In Excel ist die Spalte als Text formatiert, damit die Nullen beim Bearbeiten nicht verloren gehen; der Excel-Import uebernimmt sie und meldet doppelt vergebene Nummern.
+- Die Suche findet die Nummer. Geraeteliste und PDF/Excel-Export lassen sich danach sortieren („0002" vor „0010", Geraete ohne Nummer am Ende; im Export als durchgehende Liste), und PDF/Excel-Export haben die Spalten *Inventarnummer* und *Sachgesamtheit*. In Excel ist die Spalte als Text formatiert, damit die Nullen beim Bearbeiten nicht verloren gehen; der Excel-Import uebernimmt sie und meldet doppelt vergebene Nummern.
 - Ist eine Nummer trotzdem doppelt vergeben (Excel-Import, Wiederherstellen aus dem Papierkorb), zeigt die Detailseite einen Hinweis. Der Import aus Home Assistant ueberschreibt die Nummer nie.
-- Das Feld ist auch ohne Pro-Lizenz nutzbar.
+- Pro-Funktion. Ohne Lizenz bleibt es bei der laufenden Nummerierung; bereits eingetragene Nummern bleiben sichtbar, lassen sich aber nicht aendern, und die Sortierung nach Inventarnummer steht nicht zur Verfuegung.
 
 ### Behoben: Geleerte Felder blieben auf dem Server stehen
 

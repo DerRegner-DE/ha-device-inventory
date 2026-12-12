@@ -235,3 +235,53 @@ def test_merge_and_history_and_ha_protection_lists():
     assert "inventarnummer" in FILLABLE_FIELDS
     assert "inventarnummer" in TRACKED_FIELDS and "sachgesamtheit" in TRACKED_FIELDS
     assert "inventarnummer" in HANDGEPFLEGTE_FELDER
+
+
+def test_export_sort_by_inventarnummer():
+    from app.routers.export import inventarnummer_sort_key
+    rows = [
+        {"bezeichnung": "ohne"},
+        {"bezeichnung": "b", "inventarnummer": "0010"},
+        {"bezeichnung": "c", "inventarnummer": "A-01"},
+        {"bezeichnung": "a", "inventarnummer": "0002"},
+        {"bezeichnung": "d", "inventarnummer": "5667"},
+        {"bezeichnung": "e", "inventarnummer": "a-2"},
+        {"bezeichnung": "f", "inventarnummer": "A-10"},
+    ]
+    rows.sort(key=inventarnummer_sort_key)
+    assert [r["bezeichnung"] for r in rows] == ["a", "b", "d", "c", "e", "f", "ohne"]
+
+
+def test_export_endpoint_sort_inventarnummer(tmp_path, monkeypatch):
+    from app.config import settings
+    monkeypatch.setattr(settings, "DB_PATH", tmp_path / "t.db")
+    monkeypatch.setattr(settings, "PHOTOS_DIR", tmp_path / "photos")
+    from fastapi import FastAPI
+    from app.database import init_db
+    from app.routers import devices, export
+    import io
+    from openpyxl import load_workbook
+
+    init_db()
+    app = FastAPI()
+    app.include_router(devices.router, prefix="/api")
+    app.include_router(export.router, prefix="/api")
+    c = TestClient(app)
+    for name, nr in [("Z", "0010"), ("Y", None), ("X", "0002")]:
+        body = {"typ": "Sonstiges", "bezeichnung": name}
+        if nr:
+            body["inventarnummer"] = nr
+        c.post("/api/devices", json=body)
+    r = c.get("/api/export/xlsx", params={"fields": "inventarnummer,bezeichnung", "sort": "inventarnummer"})
+    assert r.status_code == 200
+    ws = load_workbook(io.BytesIO(r.content)).active
+    assert [ws.cell(row=i, column=2).value for i in (2, 3, 4)] == ["X", "Z", "Y"]
+
+
+@pytest.mark.parametrize("nummer", ["ABC", "INV-0001-X", "PC-Büro-01", "a-b-c", "0001-A"])
+def test_letters_and_hyphen_allowed(client, nummer):
+    d = _create(client, f"Geraet {nummer}", nummer)
+    assert d["inventarnummer"] == nummer
+    assert len(_check(client, nummer)) == 1
+    items = client.get("/api/devices", params={"q": nummer}).json()["items"]
+    assert [i["uuid"] for i in items] == [d["uuid"]]
