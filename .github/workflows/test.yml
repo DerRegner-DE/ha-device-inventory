@@ -25,13 +25,17 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-          cache-dependency-path: backend/requirements.txt
+          cache-dependency-path: backend/requirements*.txt
       - name: Install dependencies
-        run: cd backend && pip install -r requirements.txt
+        run: cd backend && pip install -r requirements-dev.txt
       - name: Run tests
+        # Kein Rueckfall, keine Fehlerunterdrueckung: ein roter oder ein
+        # uebersprungener Test laesst den Lauf scheitern. Bis 13.12.2026 lief
+        # hier gar nichts (pytest fehlte, der Fehler wurde verschluckt).
         run: |
           cd backend
-          python -m pytest tests/ -v --tb=short 2>/dev/null || echo "No tests found yet - skipping"
+          python -m pytest tests/ --tb=short -rs --junitxml=pytest-report.xml
+          python ../.github/scripts/check_pytest_report.py pytest-report.xml
       - name: Verify app imports
         run: |
           cd backend

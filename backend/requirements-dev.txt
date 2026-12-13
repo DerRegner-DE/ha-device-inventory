@@ -1,0 +1,9 @@
+# Nur fuer Tests (lokal und CI). Kommt NICHT ins Add-on-Image:
+# addon/Dockerfile installiert ausschliesslich requirements.txt.
+#
+#   pip install -r requirements.txt -r requirements-dev.txt
+#   python -m pytest tests/
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0          # fastapi.testclient.TestClient
+cryptography==51.0.1   # tests/test_v32_license_offline.py (Schluesselpaar fuer GV2-Tests)

@@ -947,6 +947,14 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 3002
 ```
 
+Tests (needs the extra packages from `requirements-dev.txt`; CI fails on any failed **or skipped** test):
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest tests/
+```
+
 ### Docker (full stack)
 
 ```bash
