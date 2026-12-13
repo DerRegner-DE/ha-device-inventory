@@ -98,6 +98,47 @@ def test_guess_fest_verbaut(typ, power, expected):
     assert guess_fest_verbaut(typ, power) == expected
 
 
+@pytest.mark.parametrize("typ,name,model,expected", [
+    # Box-Test 13.12.2026: die 16 Vorbelegungen der echten Anlage (anonymisiert
+    # auf Typ/Name/Modell). 7 stimmten, 9 nicht.
+    ("Steckdose", "Zwischenstecker kompakt", "PLUG_COMPACT", None),
+    ("Steckdose", "Steckdose Eins", "P110", None),
+    ("Steckdose", "Stehlampe", "ANTELA Smart Plug (bfbcd577)", None),
+    ("Steckdose", "WP Garage", "smart plug (bfc87ac5)", None),
+    ("Aktor/Relais", "Anwesenheitssimulation", "PRESENCE_SIMULATION_SERVICE", None),
+    ("Aktor/Relais", "Zigbee2MQTT Bridge", "Bridge", None),
+    ("Aktor/Relais", "HA-MCP Server", "ha-mcp (in-process server)", None),
+    ("Steckdose", "Steckdose Gast 2 Wand",
+     "Wall-mounted electrical EU/FR/UK socket with power monitoring and USB", "yes"),
+    ("Rollladen", "Rollladen Gast 2", "Curtain/blind switch", "yes"),
+    ("Aktor/Relais", "Licht Gast 2", "Smart light switch - 1 gang", "yes"),
+    ("Aktor/Relais", "Wallbox", "EVC22-3AC-20", "yes"),
+    ("Aktor/Relais", "PV 12,87 kWp", "Shelly Pro 3EM", "yes"),
+    # Weitere gaengige Zwischenstecker
+    ("Steckdose", "Waschmaschine", "FRITZ!DECT 200", None),
+    ("Steckdose", "Trockner", "Shelly Plus Plug S", None),
+    ("Steckdose", "Kaffee", "TRADFRI control outlet", None),
+    ("Steckdose", "Funkstecker Balkon", None, None),
+    ("Aktor/Relais", "Steckdosenleiste Buero", "Power Strip 4", None),
+    # Kein Fehlalarm: "Steckdose" allein ist kein Zwischenstecker.
+    ("Steckdose", "Steckdose Kueche", "Unterputz-Steckdose", "yes"),
+    ("Lichtschalter", "Schalter Flur", "Shelly 1PM", "yes"),
+])
+def test_guess_fest_verbaut_skips_plugs_and_software(typ, name, model, expected):
+    from app.services.ha_import import guess_fest_verbaut
+
+    assert guess_fest_verbaut(typ, None, name, model) == expected
+
+
+def test_recategorize_helper_looks_at_name_and_model():
+    from app.routers.ha_proxy import _classify_fest_verbaut
+
+    plug = {"typ": "Steckdose", "stromversorgung": None, "fest_verbaut": None,
+            "bezeichnung": "Stehlampe", "modell": "Smart Plug"}
+    assert _classify_fest_verbaut(plug, "Steckdose", None) is None
+    assert _classify_fest_verbaut({**plug, "modell": "Wall socket"}, "Steckdose", None) == "yes"
+
+
 def test_recategorize_helper_only_fills_empty_fields():
     from app.routers.ha_proxy import _classify_fest_verbaut
 

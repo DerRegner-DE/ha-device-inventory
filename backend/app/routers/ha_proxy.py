@@ -555,7 +555,10 @@ def _classify_fest_verbaut(row: dict, new_type: Optional[str], new_power: Option
 
     if row.get("fest_verbaut"):
         return None
-    return guess_fest_verbaut(new_type or row.get("typ"), new_power or row.get("stromversorgung"))
+    return guess_fest_verbaut(
+        new_type or row.get("typ"), new_power or row.get("stromversorgung"),
+        row.get("bezeichnung"), row.get("modell"),
+    )
 
 
 def _classify_row(row: dict, ha_device_map: dict, entity_map: dict,

@@ -51,7 +51,7 @@ Marker, Filter und Uebersicht sind kostenlos.
 ### Neu: „Fest verbaut?" und Geraeteliste nach Raum
 
 - Neues Uebergabe-Feld **„Fest verbaut?"** (ja / nein / unbekannt, Pro): Sitzt das Geraet fest in Wand, Dose oder Verteilung, bleibt es beim Auszug im Haus, und der Ausbau ist Elektrikerarbeit.
-- Der Import aus Home Assistant belegt das Feld vor: Steckdose, Lichtschalter, Aktor/Relais und Rollladen bekommen „ja", sofern sie nicht mit Batterie oder Akku laufen. Nur leere Felder, nie „nein". Fuer vorhandene Geraete traegt *Geraete neu kategorisieren → Vorschau & gezielt zuordnen* die Vorbelegung nach. Die Vorbelegung ist ein Vorschlag — bei Zwischensteckern bitte auf „nein" stellen.
+- Der Import aus Home Assistant belegt das Feld vor: Steckdose, Lichtschalter, Aktor/Relais und Rollladen bekommen „ja", sofern sie nicht mit Batterie oder Akku laufen. Nur leere Felder, nie „nein". Fuer vorhandene Geraete traegt *Geraete neu kategorisieren → Vorschau & gezielt zuordnen* die Vorbelegung nach. Leer bleibt das Feld, wenn Name oder Modell auf einen Zwischenstecker hindeuten (z. B. „Plug", „Zwischenstecker", FRITZ!DECT 200, Tapo P110) oder der Eintrag gar kein Geraet ist (Bridge, Dienst, Server). Die Vorbelegung bleibt ein Vorschlag — wo sie nicht stimmt, bitte auf „nein" stellen.
 - Filter *Fest verbaut: ja / nein / unbekannt* ueber der Geraeteliste, Anzeige auf der Detailseite, Aenderungshistorie, Excel-Import.
 - Die Export-Vorlagen *Rueckbau/Elektriker* und *Notfallmappe* enthalten die Spalte „Fest verbaut". Wer eine der Vorlagen schon gewaehlt hatte, klickt sie im Export-Dialog einmal neu an.
 - **Geraeteliste nach Raum:** Die Sortierung *Standort (gruppiert)* zeigt Raum-Ueberschriften mit der Zahl der Geraete; Geraete ohne Raum stehen am Ende.

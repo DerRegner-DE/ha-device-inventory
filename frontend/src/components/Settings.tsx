@@ -310,7 +310,7 @@ export function Settings() {
             || "No HA devices found — check HA connection & token";
         } else {
           const headline = imported > 0
-            ? t("settings.haImportNewHeadline", { imported, total })
+            ? t(imported === 1 ? "settings.haImportNewHeadlineOne" : "settings.haImportNewHeadline", { imported, total })
             : t("settings.haImportNoNewHeadline", { total });
 
           const breakdownParts: string[] = [];

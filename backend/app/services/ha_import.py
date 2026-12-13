@@ -802,16 +802,39 @@ def _guess_power_source(device_entities: list[dict],
 FEST_VERBAUT_TYPES = frozenset({"Steckdose", "Lichtschalter", "Aktor/Relais", "Rollladen"})
 _BATTERY_POWER = frozenset({"batterie", "akku"})
 
+# Box-Test 13.12.2026 (3.2.0-preview.1, echte Anlage): 9 von 16 Vorbelegungen
+# waren falsch. Typ "Steckdose" ist in der Praxis meist ein Zwischenstecker
+# (Bosch PLUG_COMPACT, TP-Link P110, Tuya "Smart Plug"), und als
+# "Aktor/Relais" landen auch Eintraege ganz ohne Hardware (Zigbee2MQTT
+# Bridge, ein Dienst der Bosch-Zentrale, ein Server-Add-on). Beides bleibt
+# leer -- lieber keine Vorbelegung als eine falsche.
+_PLUG_IN_RE = re.compile(
+    r"plug|stecker|steckdosenleiste|mehrfachsteckdose|power\s?strip"
+    r"|control outlet|tretakt|inspelning|eve energy"
+    r"|fritz!?\s?dect\s?2\d\d"
+    r"|\b(?:kp|hs|p)1[0-2]\d\b",
+    re.IGNORECASE,
+)
+_NO_HARDWARE_RE = re.compile(
+    r"bridge|server|service|simulation|add-?on|in-process", re.IGNORECASE,
+)
 
-def guess_fest_verbaut(device_type: str | None, power: str | None) -> str | None:
+
+def guess_fest_verbaut(device_type: str | None, power: str | None,
+                       name: str | None = None, model: str | None = None) -> str | None:
     """"yes" fuer Typen, die in der Wand bzw. Dose sitzen, sonst None.
 
     Batterie-/Akkugeraete bleiben unbekannt: ein Funktaster mit Knopfzelle ist
     als "Lichtschalter" kategorisiert, haengt aber nur an einem Klebepad.
+    Ebenso bleibt leer, was nach Name oder Modell ein Zwischenstecker ist
+    oder gar keine Hardware hat (siehe ``_PLUG_IN_RE``/``_NO_HARDWARE_RE``).
     """
     if not device_type or device_type not in FEST_VERBAUT_TYPES:
         return None
     if (power or "").strip().lower() in _BATTERY_POWER:
+        return None
+    text = f"{name or ''} {model or ''}"
+    if _PLUG_IN_RE.search(text) or _NO_HARDWARE_RE.search(text):
         return None
     return "yes"
 
@@ -1294,7 +1317,7 @@ async def import_ha_devices(
                         mac,
                         str(device_id),
                         str(primary_entity) if primary_entity else None,
-                        guess_fest_verbaut(str(device_type), power),
+                        guess_fest_verbaut(str(device_type), power, str(name), str(model) if model else None),
                     ),
                 )
                 imported += 1

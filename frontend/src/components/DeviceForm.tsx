@@ -336,6 +336,12 @@ export function DeviceForm({ device }: DeviceFormProps) {
         setInvConflicts(conflicts);
         setSections((prev) => ({ ...prev, basic: true }));
         setSaving(false);
+        // Box-Test 13.12.2026: der Speichern-Knopf sitzt am Seitenende, die
+        // Meldung beim Feld ganz oben -- ohne Sprung sah es aus, als passiere
+        // nichts. Erst nach dem Rendern scrollen (Abschnitt klappt ggf. auf).
+        setTimeout(() => {
+          document.getElementById("inv-conflict")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 50);
         return;
       }
     }
@@ -652,7 +658,7 @@ export function DeviceForm({ device }: DeviceFormProps) {
               </span>
             </label>
             {invConflicts.length > 0 && (
-              <div class="mt-2 p-2.5 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300" role="alert">
+              <div id="inv-conflict" class="mt-2 p-2.5 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300" role="alert">
                 <p class="font-medium">{t("form.inventoryNumberTaken", { nummer: cleanInventarnummer(form.inventarnummer) })}</p>
                 <ul class="list-disc ml-4 mt-1">
                   {invConflicts.map((c) => (

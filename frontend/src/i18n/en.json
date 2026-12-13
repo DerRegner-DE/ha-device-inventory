@@ -166,6 +166,7 @@
   "settings.haImportAllDuplicates": "All {total} HA devices are already imported — nothing new.",
   "settings.haImportAllNonPhysical": "All {total} HA entries were non-physical (automations, helpers) and were skipped.",
   "settings.haImportNewHeadline": "{imported} new devices imported ({total} HA devices checked)",
+  "settings.haImportNewHeadlineOne": "1 new device imported ({total} HA devices checked)",
   "settings.haImportNoNewHeadline": "No new devices added — {total} HA devices checked",
   "settings.haImportPartDuplicates": "{count} already known",
   "settings.haImportPartNonPhysical": "{count} non-physical",

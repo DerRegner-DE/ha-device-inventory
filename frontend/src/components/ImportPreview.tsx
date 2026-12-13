@@ -173,7 +173,7 @@ export function ImportPreview({ onClose, onConfirm }: Props) {
                   value={filter}
                   onInput={(e) => setFilter((e.target as HTMLInputElement).value)}
                   placeholder={t("importPreview.filterPlaceholder")}
-                  class="flex-1 px-3 py-1.5 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+                  class="flex-1 px-3 py-1.5 rounded-lg text-sm bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-800 dark:text-gray-200 placeholder:text-gray-400 dark:placeholder:text-gray-400"
                 />
                 <button onClick={toggleAllFiltered} class="text-xs text-gray-600 dark:text-gray-400 hover:underline">
                   {allFilteredChecked ? t("bulk.deselectAll") : t("bulk.selectAll")}
