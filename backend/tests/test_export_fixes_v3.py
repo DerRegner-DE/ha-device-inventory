@@ -215,13 +215,20 @@ def test_power_source_battery_vs_rechargeable():
     assert _guess_power_source([{"entity_id": "sensor.x", "device_class": "Battery"}], None) == "Batterie"
 
 
-def test_rueckbau_field_set_skips_detail_pages_without_an_explicit_flag(monkeypatch):
+def test_rueckbau_field_set_skips_detail_pages_without_an_explicit_flag(monkeypatch, tmp_path):
     """Die Oberflaeche vergass die aktive Vorlage beim Neuoeffnen des Dialogs,
     das PDF hatte deshalb wieder 61 Seiten. Der Server entscheidet jetzt auch
     ohne Flag anhand der Feldliste (Testrunde 05.09.2026)."""
     from fastapi.testclient import TestClient
+    from app.config import settings
+    from app.database import init_db
     from app.main import app
     import app.routers.export as export_module
+
+    # Eigene leere Datenbank: ohne das las der Test die Entwickler-DB unter
+    # backend/data/ und scheiterte ueberall, wo es den Ordner nicht gibt (CI).
+    monkeypatch.setattr(settings, "DB_PATH", tmp_path / "test.db")
+    init_db()
 
     seen: dict = {}
 
@@ -327,60 +334,4 @@ def test_widening_is_a_no_op_when_the_column_is_already_wide_enough():
     pdf.set_font("Helvetica", "", 7)
     base = _compute_col_widths(fields, pdf.w - pdf.l_margin - pdf.r_margin)
     assert _widen_number_column(pdf, fields, list(base), 314) == base
-
-def test_rueckbau_field_set_skips_detail_pages_without_an_explicit_flag(monkeypatch):
-    """Die Oberflaeche vergass die aktive Vorlage beim Neuoeffnen des Dialogs,
-    das PDF hatte deshalb wieder 61 Seiten. Der Server entscheidet jetzt auch
-    ohne Flag anhand der Feldliste (Testrunde 05.09.2026)."""
-    from fastapi.testclient import TestClient
-    from app.main import app
-    import app.routers.export as export_module
-
-    seen: dict = {}
-
-    def fake_pdf(rows, fields=None, detail_pages=True):
-        seen["detail_pages"] = detail_pages
-        return b"%PDF-1.4 fake"
-
-    monkeypatch.setattr(export_module, "export_devices_to_pdf", fake_pdf)
-    client = TestClient(app)
-
-    rueckbau = ",".join(EXPORT_FIELD_PRESETS["rueckbau"])
-    assert client.get(f"/api/export/pdf?fields={rueckbau}").status_code == 200
-    assert seen["detail_pages"] is False
-
-    nachlass = ",".join(EXPORT_FIELD_PRESETS["nachlass"])
-    assert client.get(f"/api/export/pdf?fields={nachlass}").status_code == 200
-    assert seen["detail_pages"] is False
-
-    # Freie Auswahl: Detailseiten bleiben.
-    assert client.get("/api/export/pdf?fields=nr,bezeichnung").status_code == 200
-    assert seen["detail_pages"] is True
-
-    # Ein explizites Flag schlaegt die Automatik.
-    assert client.get(f"/api/export/pdf?fields={rueckbau}&details=true").status_code == 200
-    assert seen["detail_pages"] is True
-
-
-def test_running_number_is_never_truncated():
-    """Ab 100 wurde die laufende Nummer gekuerzt ("10." statt "100"), weil die
-    Nr-Spalte die schmalste ist und derselben Kuerzung unterlag wie Text
-    (Testrunde 05.09.2026)."""
-    from fpdf import FPDF
-    from app.services.pdf_export import _compute_col_widths, _fit, _widen_number_column
-
-    fields = EXPORT_FIELD_PRESETS["rueckbau"]
-    pdf = FPDF(orientation="L")
-    pdf.add_page()
-    pdf.set_font("Helvetica", "", 7)
-    widths = _compute_col_widths(fields, pdf.w - pdf.l_margin - pdf.r_margin)
-    # Wie der Export selbst: Seit 3.2.0 hat die Vorlage 17 Spalten ("fest
-    # verbaut" kam dazu), die Grundbreite allein reicht fuer vier Stellen
-    # nicht mehr -- die Nr-Spalte wird an die Geraetezahl angepasst.
-    widths = _widen_number_column(pdf, fields, widths, 1000)
-    nr_width = widths[fields.index("nr")]
-
-    # Vierstellig muss in die Spalte passen, ohne dass gekuerzt werden muss.
-    assert _fit(pdf, "1000", nr_width) == "1000"
-
 
