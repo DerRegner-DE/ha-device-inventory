@@ -96,7 +96,7 @@ Lo que ya está registrado sigue visible sin licencia, y MQTT se puede desactiva
 
 Sin licencia, los botones Pro aparecen en gris, llevan el añadido «(Pro)» y no reaccionan ni al clic ni al pasar el ratón. En Ajustes, desde la 3.1.1 debajo aparece el aviso «Función Pro: introduzca la clave de licencia en Ajustes → Licencia.» con el enlace **Comprar Pro – 9,99 €**.
 
-**Comprar:** mediante el enlace del README del repositorio de GitHub; la clave llega por correo electrónico con la confirmación de compra. Una clave vale para hasta tres instalaciones y no caduca.
+**Comprar:** en la aplicación, en *Ajustes → Licencia*, con **Comprar Pro**, o mediante el enlace del README del repositorio de GitHub. Se paga con tarjeta, Apple Pay o Google Pay. La clave se muestra justo después del pago y además llega por correo electrónico. Una clave vale para hasta tres instalaciones y no caduca.
 
 **Activar:** *Ajustes → Licencia*, introduzca la clave en el campo *Clave de licencia*, **Activar**. Las funciones Pro quedan disponibles al instante. Desde la 3.2.0 el complemento comprueba la clave por sí mismo y no necesita Internet para ello; las claves compradas antes siguen valiendo sin cambios. Al introducir la clave, el complemento contacta una vez con nuestro servicio de licencias para poder contar las tres instalaciones; si no está accesible, Pro se activa igualmente.
 

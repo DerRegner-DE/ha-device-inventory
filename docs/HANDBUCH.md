@@ -96,7 +96,7 @@ Was schon erfasst ist, bleibt ohne Lizenz sichtbar, und MQTT lässt sich jederze
 
 Ohne Lizenz sind Pro-Knöpfe ausgegraut, tragen den Zusatz „(Pro)" und reagieren weder auf Klick noch auf Überfahren. In den Einstellungen steht seit 3.1.1 darunter der Hinweis „Pro-Funktion – Lizenzschlüssel unter Einstellungen → Lizenz eintragen." mit dem Link **Pro kaufen – 9,99 €**.
 
-**Kaufen:** über den Link im README des GitHub-Repositorys; der Schlüssel kommt mit der Kaufbestätigung per E-Mail. Ein Schlüssel gilt für bis zu drei Installationen und läuft nicht ab.
+**Kaufen:** in der App unter *Einstellungen → Lizenz* über **Pro kaufen** oder über den Link im README des GitHub-Repositorys. Bezahlt wird per Karte, Apple Pay oder Google Pay. Der Schlüssel wird direkt nach der Zahlung angezeigt und kommt zusätzlich per E-Mail. Ein Schlüssel gilt für bis zu drei Installationen und läuft nicht ab.
 
 **Aktivieren:** *Einstellungen → Lizenz*, Schlüssel in das Feld *Lizenzschlüssel* eintragen, **Aktivieren**. Die Pro-Funktionen sind sofort frei. Seit 3.2.0 prüft das Add-on den Schlüssel selbst und braucht dafür kein Internet; früher gekaufte Schlüssel gelten unverändert weiter. Beim Eintragen meldet sich das Add-on einmal kurz bei unserem Lizenzdienst, damit die drei Installationen gezählt werden können — ist er nicht erreichbar, wird trotzdem freigeschaltet.
 

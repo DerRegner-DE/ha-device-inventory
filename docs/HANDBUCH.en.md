@@ -96,7 +96,7 @@ Everything you have already recorded stays visible without a license, and you ca
 
 Without a license, Pro buttons are greyed out, carry the suffix "(Pro)" and react neither to clicks nor to hovering. In Settings, since 3.1.1 they are followed by the note "Pro feature – enter your license key under Settings → License." with the link **Buy Pro – €9.99**.
 
-**Buy:** via the link in the README of the GitHub repository; the key arrives by e-mail with the purchase confirmation. One key is valid for up to three installations and does not expire.
+**Buy:** in the app under *Settings → License* via **Buy Pro**, or via the link in the README of the GitHub repository. Payment is by card, Apple Pay or Google Pay. The key is shown right after payment and is also sent by e-mail. One key is valid for up to three installations and does not expire.
 
 **Activate:** *Settings → License*, enter the key in the *License Key* field, click **Activate**. The Pro functions are unlocked immediately. Since 3.2.0 the add-on verifies the key itself and needs no internet for that; keys bought earlier remain valid unchanged. When you enter a key, the add-on contacts our license service once so that the three installations can be counted — if the service cannot be reached, Pro is unlocked anyway.
 

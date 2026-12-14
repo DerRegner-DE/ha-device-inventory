@@ -96,7 +96,7 @@ Ce qui est déjà saisi reste visible sans licence, et MQTT peut être désactiv
 
 Sans licence, les boutons Pro sont grisés, portent la mention « (Pro) » et ne réagissent ni au clic ni au survol. Dans les Paramètres, depuis 3.1.1, ils sont suivis de la remarque « Fonction Pro – saisissez la clé de licence sous Paramètres → Licence. » avec le lien **Acheter Pro – 9,99 €**.
 
-**Acheter :** via le lien dans le README du dépôt GitHub ; la clé arrive par e-mail avec la confirmation d'achat. Une clé est valable pour trois installations au maximum et n'expire pas.
+**Acheter :** dans l'application, sous *Paramètres → Licence*, via **Acheter Pro**, ou via le lien dans le README du dépôt GitHub. Le paiement se fait par carte, Apple Pay ou Google Pay. La clé s'affiche juste après le paiement et arrive en plus par e-mail. Une clé est valable pour trois installations au maximum et n'expire pas.
 
 **Activer :** *Paramètres → Licence*, saisissez la clé dans le champ *Clé de licence*, cliquez sur **Activer**. Les fonctions Pro sont immédiatement disponibles. Depuis 3.2.0, le module complémentaire vérifie la clé lui-même, sans Internet ; les clés achetées auparavant restent valables sans changement. Lors de la saisie, le module contacte une fois notre service de licences afin de compter les trois installations — s'il est injoignable, Pro est activé quand même.
 

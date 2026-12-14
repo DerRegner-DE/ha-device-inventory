@@ -10,6 +10,7 @@ Unser bisheriger Zahlungsanbieter Lemon Squeezy stellt den Betrieb zum 31.03.202
 - Neue Schluessel (beginnen mit `GV2-`) werden beim Kauf automatisch per Mail verschickt und auf der Bestaetigungsseite angezeigt.
 - Ein Schluessel gilt weiterhin fuer bis zu drei Installationen. Beim Eintragen meldet sich die Geraeteverwaltung einmal kurz bei unserem Lizenzdienst; ist er nicht erreichbar, wird trotzdem freigeschaltet.
 - Der Link *Pro kaufen* fuehrt jetzt auf eine feste eigene Adresse, die zum jeweiligen Zahlungsanbieter weiterleitet.
+- Neuer Zahlungsanbieter ist Stripe. Bezahlt wird per Karte, Apple Pay oder Google Pay; PayPal steht nicht mehr zur Verfuegung. Der Preis bleibt bei 9,99 EUR einschliesslich Steuer.
 
 ### Neu: Folge-Import aus Home Assistant laesst entfernte Geraete draussen (GitHub #28)
 

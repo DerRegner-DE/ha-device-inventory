@@ -193,7 +193,7 @@ Since 3.2.0, devices you deleted or unchecked in the preview stay out of later i
 
 Without a license, existing photos, documents and handover entries stay visible, and MQTT can still be switched off and cleaned up.
 
-**[Buy Pro License](https://derregner.lemonsqueezy.com/checkout/buy/43a72d0b-6948-4ade-909b-6ec216678904)** -- Instant delivery. Your license key will be included in the purchase confirmation email. You can activate it on up to 3 installations.
+**[Buy Pro License](https://geraeteverwaltung-lizenz.pages.dev/kaufen)** -- Instant delivery. Your license key is shown right after payment and sent to you by e-mail. You can activate it on up to 3 installations. Payment by card, Apple Pay or Google Pay.
 
 ### Supported Device Types
 
@@ -360,7 +360,7 @@ Seit 3.2.0 bleiben gelöschte und in der Vorschau abgewählte Geräte bei späte
 
 Ohne Lizenz bleiben vorhandene Fotos, Dokumente und Übergabe-Angaben sichtbar; MQTT lässt sich weiterhin ausschalten und aufräumen.
 
-**[Pro-Lizenz kaufen](https://derregner.lemonsqueezy.com/checkout/buy/43a72d0b-6948-4ade-909b-6ec216678904)** -- Sofortige Auslieferung. Der Lizenzschlüssel ist in der Kaufbestätigungs-E-Mail enthalten. Auf bis zu 3 Installationen aktivierbar.
+**[Pro-Lizenz kaufen](https://geraeteverwaltung-lizenz.pages.dev/kaufen)** -- Sofortige Auslieferung. Der Lizenzschlüssel wird direkt nach der Zahlung angezeigt und zusätzlich per E-Mail verschickt. Auf bis zu 3 Installationen aktivierbar. Zahlung per Karte, Apple Pay oder Google Pay.
 
 ### Unterstützte Gerätetypen
 
@@ -526,7 +526,7 @@ Depuis 3.2.0, les appareils supprimés ou décochés dans l'aperçu restent hors
 
 Sans licence, les photos, documents et champs de remise existants restent visibles ; MQTT peut toujours être désactivé et nettoyé.
 
-**[Acheter la licence Pro](https://derregner.lemonsqueezy.com/checkout/buy/43a72d0b-6948-4ade-909b-6ec216678904)** -- Livraison instantanée par e-mail. Activable sur 3 installations maximum.
+**[Acheter la licence Pro](https://geraeteverwaltung-lizenz.pages.dev/kaufen)** -- Livraison instantanée : la clé s'affiche juste après le paiement et vous est envoyée par e-mail. Activable sur 3 installations maximum. Paiement par carte, Apple Pay ou Google Pay.
 
 ### Types d'appareils pris en charge
 
@@ -692,7 +692,7 @@ Desde la 3.2.0, los dispositivos borrados o desmarcados en la vista previa queda
 
 Sin licencia, las fotos, los documentos y los campos de traspaso existentes siguen visibles; MQTT se puede seguir desactivando y limpiando.
 
-**[Comprar licencia Pro](https://derregner.lemonsqueezy.com/checkout/buy/43a72d0b-6948-4ade-909b-6ec216678904)** -- Entrega instantánea por correo electrónico. Activable en hasta 3 instalaciones.
+**[Comprar licencia Pro](https://geraeteverwaltung-lizenz.pages.dev/kaufen)** -- Entrega instantánea: la clave se muestra justo después del pago y se envía por correo electrónico. Activable en hasta 3 instalaciones. Pago con tarjeta, Apple Pay o Google Pay.
 
 ### Tipos de dispositivos
 
@@ -858,7 +858,7 @@ Cada dispositivo también puede registrar:
 
 Без лицензии существующие фото, документы и поля передачи остаются видимыми; MQTT по-прежнему можно отключить и очистить.
 
-**[Купить лицензию Pro](https://derregner.lemonsqueezy.com/checkout/buy/43a72d0b-6948-4ade-909b-6ec216678904)** -- Мгновенная доставка на e-mail. Активация на 3 установки.
+**[Купить лицензию Pro](https://geraeteverwaltung-lizenz.pages.dev/kaufen)** -- Мгновенная доставка: ключ показывается сразу после оплаты и отправляется на e-mail. Активация на 3 установки. Оплата картой, Apple Pay или Google Pay.
 
 ### Поддерживаемые типы устройств
 
@@ -991,7 +991,7 @@ Please open an issue first for larger changes to discuss the approach.
 
 - [Home Assistant](https://www.home-assistant.io/)
 - [Report Issues](https://github.com/DerRegner-DE/ha-device-inventory/issues)
-- [Buy Pro License](https://derregner.lemonsqueezy.com/checkout/buy/43a72d0b-6948-4ade-909b-6ec216678904)
+- [Buy Pro License](https://geraeteverwaltung-lizenz.pages.dev/kaufen)
 
 ---
 
