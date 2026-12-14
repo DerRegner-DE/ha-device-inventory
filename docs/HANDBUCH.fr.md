@@ -1,6 +1,6 @@
 # Gestion des Appareils — Manuel d'utilisation
 
-Version : v3.2.0 · 2026-12-12
+Version : v3.2.0 · 2026-12-14
 
 Ce manuel décrit l'installation et l'utilisation de la Gestion des Appareils et répond aux questions les plus fréquentes du forum. Vous débutez ? Commencez par le premier chapitre et le démarrage rapide. Si vous connaissez une version antérieure, allez directement au chapitre qui vous pose question.
 
@@ -619,4 +619,4 @@ Bug jusqu'à v2.5.2 — l'import durait plus longtemps que le délai d'attente H
 
 ---
 
-Version v3.2.0 · 2026-12-12. Les questions sans réponse ici sont les bienvenues sous forme d'issue sur GitHub ou par e-mail à support@derregner.info — le manuel est mis à jour à chaque version.
+Version v3.2.0 · 2026-12-14. Les questions sans réponse ici sont les bienvenues sous forme d'issue sur GitHub ou par e-mail à support@derregner.info — le manuel est mis à jour à chaque version.

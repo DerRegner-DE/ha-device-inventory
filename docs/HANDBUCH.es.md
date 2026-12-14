@@ -1,6 +1,6 @@
 # Gestión de Dispositivos — Manual de usuario
 
-Versión: v3.2.0 · 2026-12-12
+Versión: v3.2.0 · 2026-12-14
 
 Este manual describe la instalación y el uso de la Gestión de Dispositivos y responde a las preguntas más frecuentes del foro. ¿Es nuevo? Empiece por el primer capítulo y el inicio rápido. Si ya conoce una versión anterior, vaya directamente al capítulo que le plantee dudas.
 
@@ -619,4 +619,4 @@ Error hasta la v2.5.2: la importación duraba más que el tiempo de espera HTTP 
 
 ---
 
-Versión v3.2.0 · 2026-12-12. Las preguntas que no se respondan aquí pueden enviarse como issue en GitHub o por correo electrónico a support@derregner.info; el manual se actualiza con cada versión.
+Versión v3.2.0 · 2026-12-14. Las preguntas que no se respondan aquí pueden enviarse como issue en GitHub o por correo electrónico a support@derregner.info; el manual se actualiza con cada versión.
