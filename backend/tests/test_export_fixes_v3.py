@@ -79,10 +79,83 @@ def test_versicherung_preset_links_to_the_invoice():
     assert "netzwerk" not in fields
 
 
-def test_versicherung_preset_carries_inventarnummer():
-    fields = EXPORT_FIELD_PRESETS["versicherung"]
-    assert fields.index("inventarnummer") == fields.index("nr") + 1
-    assert "inventarnummer" not in EXPORT_FIELD_PRESETS["rueckbau"]
+def test_every_preset_carries_inventarnummer_right_after_nr():
+    """14.12.2026 (Matthias): die Inventarnummer gehoert in ALLE Vorlagen,
+    nicht nur in die Versicherungsliste."""
+    assert set(EXPORT_FIELD_PRESETS) == {"versicherung", "rueckbau", "notfallmappe", "nachlass"}
+    for name, fields in EXPORT_FIELD_PRESETS.items():
+        assert fields.index("inventarnummer") == fields.index("nr") + 1, name
+
+
+def test_default_exports_carry_inventarnummer():
+    from app.services import excel_export, pdf_export
+
+    for module in (excel_export, pdf_export):
+        fields = module.DEFAULT_FIELDS
+        assert fields.index("inventarnummer") == fields.index("nr") + 1, module.__name__
+
+
+def test_pdf_drops_the_inventarnummer_column_only_when_nobody_has_one():
+    from app.services.pdf_export import _drop_empty_inventarnummer
+
+    fields = EXPORT_FIELD_PRESETS["rueckbau"]
+    ohne = [{"bezeichnung": "A"}, {"bezeichnung": "B", "inventarnummer": "  "}]
+    mit = ohne + [{"bezeichnung": "C", "inventarnummer": "0001"}]
+
+    assert "inventarnummer" not in _drop_empty_inventarnummer(fields, ohne)
+    assert _drop_empty_inventarnummer(fields, ohne) == [f for f in fields if f != "inventarnummer"]
+    assert _drop_empty_inventarnummer(fields, mit) == fields
+    # Wer nur diese eine Spalte waehlt, bekommt sie auch leer.
+    assert _drop_empty_inventarnummer(["inventarnummer"], ohne) == ["inventarnummer"]
+    # Beide Faelle muessen sich als PDF erzeugen lassen.
+    for rows in (ohne, mit):
+        assert export_devices_to_pdf(rows, fields=fields, detail_pages=False)[:5] == b"%PDF-"
+
+
+def test_pdf_never_truncates_a_normal_inventarnummer():
+    """Eine gekuerzte Kennung ist wertlos -- die Spalte waechst mit der
+    laengsten Nummer (bis zur Obergrenze), die Gesamtbreite bleibt gleich."""
+    from fpdf import FPDF
+    from app.services.pdf_export import (
+        MAX_INVENTARNUMMER_WIDTH_MM, _compute_col_widths, _fit, _widen_inventarnummer_column,
+    )
+
+    fields = EXPORT_FIELD_PRESETS["nachlass"]  # die breiteste Vorlage
+    pdf = FPDF(orientation="L")
+    pdf.add_page()
+    usable = pdf.w - pdf.l_margin - pdf.r_margin
+    base = _compute_col_widths(fields, usable)
+    i = fields.index("inventarnummer")
+
+    devices = [{"inventarnummer": "0001"}, {"inventarnummer": "EDV-2024-00017"}, {}]
+    widths = _widen_inventarnummer_column(pdf, fields, list(base), devices)
+    pdf.set_font("Helvetica", "", 7)
+    assert _fit(pdf, "EDV-2024-00017", widths[i]) == "EDV-2024-00017"
+    assert _fit(pdf, "EDV-2024-00017", base[i]) != "EDV-2024-00017"  # ohne Anpassung gekuerzt
+    assert abs(sum(widths) - sum(base)) < 0.01
+    assert widths[fields.index("nr")] == base[fields.index("nr")]
+    assert all(w > 0 for w in widths)
+
+    # Kurze Nummern: nichts aendert sich.
+    assert _widen_inventarnummer_column(pdf, fields, list(base), [{"inventarnummer": "1"}]) == base
+    # Obergrenze: eine ueberlange Nummer verdraengt nicht die Tabelle.
+    lang = _widen_inventarnummer_column(pdf, fields, list(base), [{"inventarnummer": "X" * 80}])
+    assert abs(lang[i] - MAX_INVENTARNUMMER_WIDTH_MM) < 0.01
+
+
+def test_excel_keeps_the_empty_inventarnummer_column():
+    """Excel ist die Liste zum Ausfuellen und Wiedereinlesen -- die Spalte
+    bleibt auch leer stehen."""
+    import io as _io
+    from openpyxl import load_workbook
+    from app.services.excel_export import export_devices_to_xlsx
+
+    data = export_devices_to_xlsx(
+        [{"nr": 1, "bezeichnung": "A", "typ": "Sensor"}],
+        fields=EXPORT_FIELD_PRESETS["rueckbau"], flat=True,
+    )
+    ws = load_workbook(_io.BytesIO(data)).worksheets[0]
+    assert [c.value for c in ws[1]][:2] == ["Nr", "Inventarnummer"]
 
 
 def test_pdf_without_detail_pages_is_smaller():

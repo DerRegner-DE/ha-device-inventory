@@ -473,7 +473,7 @@ export function DeviceList() {
             class={`text-xs px-3 py-1 rounded-lg font-medium border transition-colors disabled:opacity-50 disabled:pointer-events-none ${
               selectMode
                 ? "bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-500 text-gray-700 dark:text-gray-200"
-                : "border-[#1F4E79] text-[#1F4E79] hover:bg-[#1F4E79] hover:text-white"
+                : "border-[#1F4E79] text-[#1F4E79] dark:border-blue-400 dark:text-blue-300 hover:bg-[#1F4E79] hover:text-white dark:hover:text-white"
             }`}
           >
             {selectMode ? t("bulk.cancel") : t("bulk.select")}
@@ -484,7 +484,7 @@ export function DeviceList() {
 
       {selectMode && devices.length > 0 && (
         <div class="px-5 mb-2">
-          <button onClick={selectAll} class="text-xs text-[#1F4E79] font-medium">
+          <button onClick={selectAll} class="text-xs text-[#1F4E79] dark:text-blue-300 font-medium">
             {selected.size === devices.length ? t("bulk.deselectAll") : t("bulk.selectAll")}
           </button>
         </div>
@@ -530,7 +530,7 @@ export function DeviceList() {
                   setActiveFest("");
                   setActiveMissing("");
                 }}
-                class="mt-2 text-[#1F4E79] text-sm font-medium"
+                class="mt-2 text-[#1F4E79] dark:text-blue-300 text-sm font-medium"
               >
                 {t("devices.resetFilter")}
               </button>
@@ -560,7 +560,7 @@ export function DeviceList() {
                     class={`w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors ${
                       selected.has(device.uuid)
                         ? "bg-[#1F4E79] border-[#1F4E79]"
-                        : "border-gray-300"
+                        : "border-gray-300 dark:border-gray-500"
                     }`}
                   >
                     {selected.has(device.uuid) && (
@@ -571,7 +571,13 @@ export function DeviceList() {
                   </button>
                 )}
                 <div class="flex-1 min-w-0">
-                  <DeviceCard device={device} />
+                  {/* Im Auswahlmodus waehlt ein Klick auf die Zeile aus, statt das
+                      Geraet zu oeffnen -- sonst war die Auswahl beim Zurueckkommen weg
+                      (Box-Test 14.12.2026). */}
+                  <DeviceCard
+                    device={device}
+                    onSelect={selectMode ? () => toggleSelect(device.uuid) : undefined}
+                  />
                 </div>
               </div>
               </Fragment>
@@ -686,7 +692,7 @@ export function DeviceList() {
               <button
                 type="button"
                 onClick={() => { setBulkAction(null); setBulkValue(""); setBulkError(false); }}
-                class="px-3 py-2 text-gray-500 text-xs"
+                class="px-3 py-2 text-gray-500 dark:text-gray-300 text-xs"
               >
                 {t("bulk.cancel")}
               </button>

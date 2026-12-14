@@ -167,7 +167,7 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 - Dans la liste des appareils, le numéro apparaît devant le nom ; la liste peut être triée selon ce numéro.
 - Le numéro et la case peuvent être modifiés ou vidés à tout moment. Chaque modification figure dans l'historique et peut y être annulée.
 - Si un numéro est malgré tout attribué en double (p. ex. par un import Excel ou un appareil restauré depuis la corbeille), la page de détail affiche un avertissement jaune avec les appareils concernés.
-- L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), les colonnes *Numéro d'inventaire* et *Ensemble de biens* sont disponibles.
+- L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), le numéro d'inventaire figure juste après le numéro courant dans les quatre modèles et dans la liste standard ; la colonne *Ensemble de biens* peut être ajoutée. Dans le PDF, le numéro n'est jamais tronqué, et la colonne est omise tant qu'aucun appareil ne porte de numéro d'inventaire. Excel conserve la colonne vide afin que vous puissiez y saisir les numéros et les réimporter.
 
 ![Modification d'un appareil avec numéro d'inventaire et case « ensemble de biens » (interface en allemand)](screenshots/de_formular_ausgefuellt.png)
 
@@ -374,7 +374,7 @@ Workflow :
 
 Le modèle *Succession* s'adresse aux proches — de quoi s'agit-il, où se trouve-t-il, la garantie court-elle encore, où sont les documents, fonctionne-t-il sans HA :
 
-- N°, Type, Désignation, Fabricant, Modèle, N° de série, AIN / N° d'article
+- N°, Numéro d'inventaire (depuis 3.2.0), Type, Désignation, Fabricant, Modèle, N° de série, AIN / N° d'article
 - Date d'achat, Garantie jusqu'au
 - Emplacement, Étage
 - Fonctionne sans HA + remarque
@@ -403,7 +403,7 @@ Pour cela, chaque appareil dispose de quatre champs, tout en bas du formulaire d
 
 Le modèle d'export **« Démontage/électricien »** (*Exporter PDF / Excel... → Modèles*, Pro) en fait la feuille à déposer dans le local technique :
 
-- N°, Type, Désignation, Fabricant, Modèle
+- N°, Numéro d'inventaire (depuis 3.2.0), Type, Désignation, Fabricant, Modèle
 - Emplacement, Étage
 - Installation fixe (depuis 3.2.0)
 - Réseau, Alimentation
@@ -426,6 +426,8 @@ Le modèle **« Dossier d’urgence »** (*nouveau dans 3.1.0*) est le dossier
 | Démontage/électricien | Artisan sur place | Appareil, emplacement, réseau, alimentation, fonctionne-sans-HA, interrupteurs pontés, lien — sans données d'achat, installation fixe (depuis 3.2.0) |
 | Succession | Proches | Appareil, numéro de série, date d'achat, garantie, emplacement, fonctionne-sans-HA, lien |
 | Dossier d’urgence | Personne appelée par les proches | Appareil, emplacement, numéro de série, alimentation, fonctionne-sans-HA, interrupteurs pontés, date d'achat, garantie, lien, installation fixe (depuis 3.2.0) |
+
+Depuis 3.2.0, les quatre modèles contiennent en outre votre propre numéro d'inventaire, juste après le numéro courant.
 
 En PDF, ces quatre modèles produisent un tableau compact au format paysage, environ dix pages pour 300 appareils. Les pages de détail par appareil existent avec **Tous les champs** (également sous *Modèles*) ou si vous composez les champs à la main. Depuis 3.1.0, l'application mémorise votre sélection de champs sur le serveur — elle s'applique donc aussi sur le smartphone ou après l'effacement des données du navigateur.
 
@@ -454,7 +456,7 @@ En PDF, ces quatre modèles produisent un tableau compact au format paysage, env
 - Les **puces de filtre** au-dessus de la liste (p. ex. « Par Fabricant (Top 10) : BOSCH × ») indiquent le filtre actif, le X le supprime.
 - **Tri** : liste déroulante à droite. Options : Modifiés récemment (par défaut), Nom A→Z/Z→A, Type, Fabricant, Emplacement, Numéro d'inventaire (depuis 3.2.0 ; « 0002 » avant « 0010 », appareils sans numéro à la fin), Garantie bientôt expirée (expiration la plus proche en premier). Le choix est conservé pendant la session. Avec **Emplacement (groupé)**, la liste affiche depuis 3.2.0 des titres par pièce avec le nombre d'appareils ; les appareils sans pièce figurent à la fin sous « Sans pièce ».
 - **Bouton « Parents uniquement »** : masque les enfants (voir le chapitre sur les appareils multicanaux).
-- **Modification groupée** (Pro) : avec **Sélectionner** au-dessus de la liste, cochez plusieurs appareils et choisissez *Changer le type*, *Changer l'intégration* ou — depuis 3.2.0 — **Marquer** : marquer comme vérifié ou non vérifié, mettre ou retirer de la surveillance, régler « Installation fixe » sur oui, non ou inconnu. **Supprimer** envoie la sélection à la corbeille. Sans Pro, le bouton est grisé et porte la mention « (Pro) ». Corrigé en 3.2.0 : les changements de type et d'intégration faits en groupe arrivent désormais au serveur (voir « Après la mise à jour vers 3.2.0 »).
+- **Modification groupée** (Pro) : avec **Sélectionner** au-dessus de la liste, cochez plusieurs appareils et choisissez *Changer le type*, *Changer l'intégration* ou — depuis 3.2.0 — **Marquer** : marquer comme vérifié ou non vérifié, mettre ou retirer de la surveillance, régler « Installation fixe » sur oui, non ou inconnu. **Supprimer** envoie la sélection à la corbeille. Sans Pro, le bouton est grisé et porte la mention « (Pro) ». Corrigé en 3.2.0 : les changements de type et d'intégration faits en groupe arrivent désormais au serveur (voir « Après la mise à jour vers 3.2.0 »). En mode sélection, un clic sur la ligne sélectionne l'appareil.
 - **État de suivi** (depuis 3.2.0) : la liste déroulante *Suivi : tous* au-dessus de la liste n'affiche que *Non vérifiés*, *Vérifiés* ou *À surveiller* (voir le chapitre « État de suivi »).
 - **Installation fixe** (depuis 3.2.0, Pro) : la liste déroulante *Installation fixe : tous* voisine filtre par oui, non ou inconnu.
 - **Réinitialiser les filtres**, sous une liste vide, supprime tous les filtres d'un coup.

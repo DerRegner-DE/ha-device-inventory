@@ -10,9 +10,11 @@ import { hasFeature } from "../license";
 
 interface DeviceCardProps {
   device: Device;
+  /** Auswahlmodus der Liste: Klick auf die Karte waehlt aus, statt zu oeffnen. */
+  onSelect?: () => void;
 }
 
-export function DeviceCard({ device }: DeviceCardProps) {
+export function DeviceCard({ device, onSelect }: DeviceCardProps) {
   useLanguage();
   // Sofortige Rueckmeldung beim Klick; danach gilt wieder der Datensatz
   // (auch wenn ein anderer Browser das Haekchen gesetzt hat).
@@ -33,7 +35,7 @@ export function DeviceCard({ device }: DeviceCardProps) {
 
   return (
     <div
-      onClick={() => navigate(`/devices/${device.uuid}`)}
+      onClick={() => (onSelect ? onSelect() : navigate(`/devices/${device.uuid}`))}
       class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 flex gap-3 active:bg-gray-50 dark:active:bg-gray-700 cursor-pointer transition-colors"
     >
       <div class="relative w-14 h-14 shrink-0">

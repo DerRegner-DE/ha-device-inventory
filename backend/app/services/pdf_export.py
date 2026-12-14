@@ -90,7 +90,7 @@ FIELD_LABELS_DE: dict[str, str] = {
     "ohne_ha_hinweis": "Hinweis ohne HA",
     "schalter_gebrueckt": "Schalter gebrückt",
     "schalter_gebrueckt_hinweis": "Hinweis Schalter",
-    "inventarnummer": "Inventarnr.",
+    "inventarnummer": "Inv.-Nr.",
     "sachgesamtheit": "Sachgesamtheit",
     "fest_verbaut": "Fest verbaut",
 }
@@ -144,7 +144,7 @@ FIELD_WEIGHTS: dict[str, float] = {
 }
 
 DEFAULT_FIELDS: list[str] = [
-    "nr", "bezeichnung", "typ", "hersteller",
+    "nr", "inventarnummer", "bezeichnung", "typ", "hersteller",
     "seriennummer", "standort_name",
     "anschaffungsdatum", "garantie_bis",
 ]
@@ -213,6 +213,56 @@ def _widen_number_column(
     ]
 
 
+# Mehr als das bekommt die Inventarnummer-Spalte nicht -- eine einzelne
+# ueberlange Nummer soll nicht die halbe Tabelle verdraengen.
+MAX_INVENTARNUMMER_WIDTH_MM = 30.0
+
+
+def _widen_inventarnummer_column(
+    pdf: FPDF, fields: list[str], col_widths: list[float], devices: list[dict]
+) -> list[float]:
+    """Der Inventarnummer-Spalte den Platz der laengsten Nummer geben.
+
+    Die Nummer ist eine Kennung: "EDV-2024-00." findet am Aufkleber niemand
+    wieder. Deshalb bekommt die Spalte, was die laengste Nummer braucht (bis
+    MAX_INVENTARNUMMER_WIDTH_MM); der Mehrbedarf wird den uebrigen Spalten
+    anteilig abgezogen -- die Nr-Spalte bleibt unangetastet.
+    """
+    if "inventarnummer" not in fields:
+        return col_widths
+
+    i_inv = fields.index("inventarnummer")
+    pdf.set_font("Helvetica", "", 7)
+    longest = max(
+        (pdf.get_string_width(_safe_text(str(d.get("inventarnummer") or ""))) for d in devices),
+        default=0.0,
+    )
+    needed = min(longest + 2.0, MAX_INVENTARNUMMER_WIDTH_MM)
+    missing = needed - col_widths[i_inv]
+    if missing <= 0:
+        return col_widths
+
+    fixed = {i_inv} | ({fields.index("nr")} if "nr" in fields else set())
+    rest = sum(w for i, w in enumerate(col_widths) if i not in fixed) or 1.0
+    return [
+        needed if i == i_inv else (w if i in fixed else w - missing * (w / rest))
+        for i, w in enumerate(col_widths)
+    ]
+
+
+def _drop_empty_inventarnummer(selected: list[str], devices: list[dict]) -> list[str]:
+    """v3.2.0: Die Inventarnummer gehoert zu jeder Vorlage. Traegt aber kein
+    Geraet eine, waere das eine leere Spalte, die den uebrigen die Breite
+    nimmt -- dann faellt sie im PDF weg (Tabelle und Detailseiten). Excel
+    behaelt die Spalte: dort traegt man die Nummern ein und liest sie wieder ein.
+    """
+    if "inventarnummer" not in selected or len(selected) == 1:
+        return selected
+    if any(str(d.get("inventarnummer") or "").strip() for d in devices):
+        return selected
+    return [f for f in selected if f != "inventarnummer"]
+
+
 def export_devices_to_pdf(
     devices: list[dict],
     fields: list[str] | None = None,
@@ -239,6 +289,7 @@ def export_devices_to_pdf(
     selected = [f for f in (fields or DEFAULT_FIELDS) if f in field_labels]
     if not selected:
         selected = DEFAULT_FIELDS
+    selected = _drop_empty_inventarnummer(selected, devices)
     # v3.1.0 (GitHub #26): Verweisspalte auf den Bildanhang.
     image_refs = image_refs or {}
     images = images or []
@@ -286,6 +337,7 @@ def export_devices_to_pdf(
     col_widths = _compute_col_widths(selected, usable)
 
     col_widths = _widen_number_column(pdf, selected, col_widths, len(devices))
+    col_widths = _widen_inventarnummer_column(pdf, selected, col_widths, devices)
     headers = [field_labels[f] for f in selected]
     # Per-column truncation proportional to column width (~2mm per char).
     # Kopfzeile kleiner setzen als die Daten, damit lange Beschriftungen

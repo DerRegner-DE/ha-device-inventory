@@ -167,7 +167,7 @@ Create your own device types under *Settings → Manage categories*; they then a
 - In the device list the number appears in front of the device name; the list can be sorted by it.
 - Number and checkbox can be changed or cleared at any time. Every change appears in the change history and can be undone there.
 - If a number still ends up duplicated (e.g. through an Excel import or a device restored from the trash), the detail page shows a yellow notice listing the devices concerned.
-- The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the columns *Inventory number* and *Asset group* are available.
+- The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the inventory number sits right after the running number in all four presets and in the default list; the column *Asset group* can be added. In the PDF the number is never truncated, and the column is left out as long as no device has an inventory number. Excel keeps the empty column so you can fill in the numbers there and import them again.
 
 ![Editing a device with inventory number and “asset group” checkbox (German interface)](screenshots/de_formular_ausgefuellt.png)
 
@@ -374,7 +374,7 @@ Workflow:
 
 The preset *Estate planning* is aimed at relatives — what is it, where is it, is there still a warranty, where are the documents, does it keep working without HA:
 
-- #, Type, Name, Manufacturer, Model, Serial No., AIN / Article No.
+- #, Inventory No. (since 3.2.0), Type, Name, Manufacturer, Model, Serial No., AIN / Article No.
 - Purchase Date, Warranty Until
 - Location, Floor
 - Works without HA + note
@@ -403,7 +403,7 @@ For this, each device has four fields, at the very bottom of the edit form under
 
 The export preset **"Removal/electrician"** (*Export PDF / Excel... → Presets*, Pro) turns this into the sheet you put in the utility room:
 
-- #, Type, Name, Manufacturer, Model
+- #, Inventory No. (since 3.2.0), Type, Name, Manufacturer, Model
 - Location, Floor
 - Permanently installed (since 3.2.0)
 - Network, Power
@@ -426,6 +426,8 @@ The preset **"Emergency folder"** (*new in 3.1.0*) is the folder for the meter c
 | Removal/electrician | Tradesperson on site | Device, location, network, power, works-without-HA, bridged switches, link — no purchase data, permanently installed (since 3.2.0) |
 | Estate planning | Relatives | Device, serial number, purchase date, warranty, location, works-without-HA, link |
 | Emergency folder | Helper called in by relatives | Device, location, serial number, power, works-without-HA, bridged switches, purchase date, warranty, link, permanently installed (since 3.2.0) |
+
+Since 3.2.0 all four presets also contain your own inventory number, right after the running number.
 
 As a PDF, these four presets produce a compact table in landscape format, about ten pages for 300 devices. You get detail pages per device with **All fields** (also under *Presets*) or if you select the fields manually. Since 3.1.0, the app stores your own field selection on the server — so it also applies on your phone or after clearing the browser data.
 
@@ -454,7 +456,7 @@ As a PDF, these four presets produce a compact table in landscape format, about 
 - **Filter chips** above the list (e.g. "By Manufacturer (Top 10): BOSCH ×") show the active filter; the X removes it.
 - **Sorting**: dropdown on the right. Options: Recently edited (default), Name A→Z/Z→A, Type, Manufacturer, Location, Inventory number (since 3.2.0; “0002” before “0010”, devices without a number last), Warranty expiring soon (nearest expiry first). The selection persists for the session. With **Location (grouped)**, the list shows room headings with the number of devices per room since 3.2.0; devices without a room are listed at the end under "No room".
 - **"Parents only" toggle**: hides children (see chapter Multi-channel).
-- **Bulk editing** (Pro): use **Select** above the list to mark several devices and choose *Change type*, *Change integration* or — since 3.2.0 — **Mark**: mark as reviewed or not reviewed, put into or remove from focus, set "Permanently installed" to yes, no or unknown. **Delete** moves the selection to the trash. Without Pro the button is greyed out and labelled "(Pro)". Fixed in 3.2.0: type and integration changes made by bulk editing now reach the server (see "After updating to 3.2.0").
+- **Bulk editing** (Pro): use **Select** above the list to mark several devices and choose *Change type*, *Change integration* or — since 3.2.0 — **Mark**: mark as reviewed or not reviewed, put into or remove from focus, set "Permanently installed" to yes, no or unknown. **Delete** moves the selection to the trash. Without Pro the button is greyed out and labelled "(Pro)". Fixed in 3.2.0: type and integration changes made by bulk editing now reach the server (see "After updating to 3.2.0"). In selection mode, a click on a row selects the device.
 - **Review status** (since 3.2.0): the select box *Review status: all* above the list shows only *Not reviewed*, *Reviewed* or *In focus* (see chapter "Review status").
 - **Permanently installed** (since 3.2.0, Pro): the select box *Permanently installed: all* next to it filters by yes, no or unknown.
 - **Reset filters** below an empty result list clears all filters at once.

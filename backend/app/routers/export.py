@@ -28,9 +28,12 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
     #
     # Versicherung -- Leser ist ein Sachbearbeiter im Schadensfall: Was ist es,
     # was hat es gekostet, wo stand es, wo liegt der Beleg.
+    # v3.2.0: Die eigene Inventarnummer (Pro) steht in JEDER Vorlage direkt
+    # hinter der laufenden Nummer -- sie klebt als Aufkleber am Geraet, und
+    # damit findet jeder Leser (Sachbearbeiter, Handwerker, Angehoerige) das
+    # Geraet zur Zeile. Hat kein Geraet eine Nummer, laesst das PDF die Spalte
+    # weg (pdf_export), Excel behaelt sie zum Ausfuellen und Wiedereinlesen.
     "versicherung": [
-        # v3.2.0: die eigene Inventarnummer (Pro) steht auf dem Aufkleber am
-        # Geraet -- damit ordnet der Sachbearbeiter Liste und Foto zu.
         "nr", "inventarnummer", "typ", "bezeichnung", "hersteller", "modell",
         "seriennummer", "ain_artikelnr",
         "anschaffungsdatum", "garantie_bis",
@@ -43,7 +46,7 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
     # Kaufdaten, und ohne "Integration": das ist ein HA-Interna und sagt einem
     # Elektriker nichts.
     "rueckbau": [
-        "nr", "typ", "bezeichnung", "hersteller", "modell",
+        "nr", "inventarnummer", "typ", "bezeichnung", "hersteller", "modell",
         "standort_name", "standort_floor_id",
         # v3.2.0 (Roadmap Nr. 26): fest verbaut = bleibt im Haus, Ausbau ist
         # Elektrikerarbeit. Steht direkt beim Ort.
@@ -62,7 +65,7 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
     # es gebaut, wo liegt die Anleitung, laeuft es ohne HA. Bewusst OHNE
     # Kennwoerter (gibt es in der App nicht) und ohne Netzwerkdetails.
     "notfallmappe": [
-        "nr", "typ", "bezeichnung", "hersteller", "modell",
+        "nr", "inventarnummer", "typ", "bezeichnung", "hersteller", "modell",
         "seriennummer",
         "standort_floor_id", "standort_name",
         "fest_verbaut",
@@ -77,7 +80,7 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
     # noch Garantie, wo liegen die Unterlagen, laeuft es ohne HA weiter.
     # Netzwerkdetails (MAC, IP, Firmware, Integration) interessieren dort nicht.
     "nachlass": [
-        "nr", "typ", "bezeichnung", "hersteller", "modell",
+        "nr", "inventarnummer", "typ", "bezeichnung", "hersteller", "modell",
         "seriennummer", "ain_artikelnr",
         "anschaffungsdatum", "garantie_bis",
         "standort_name", "standort_floor_id",

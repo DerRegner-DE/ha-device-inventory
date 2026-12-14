@@ -167,7 +167,7 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 - En la lista de dispositivos el número aparece delante del nombre; la lista puede ordenarse por él.
 - El número y la casilla pueden cambiarse o vaciarse en cualquier momento. Cada cambio aparece en el historial de cambios y puede deshacerse allí.
 - Si aun así un número queda duplicado (p. ej. por una importación de Excel o un dispositivo recuperado de la papelera), la página de detalle muestra un aviso amarillo con los dispositivos afectados.
-- La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel) están disponibles las columnas *Número de inventario* y *Conjunto de bienes*.
+- La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel), el número de inventario figura justo después del número correlativo en las cuatro plantillas y en la lista estándar; la columna *Conjunto de bienes* se puede añadir. En el PDF el número nunca se recorta, y la columna se omite mientras ningún dispositivo tenga número de inventario. Excel conserva la columna vacía para que pueda rellenar los números allí e importarlos de nuevo.
 
 ![Edición de un dispositivo con número de inventario y casilla «conjunto de bienes» (interfaz en alemán)](screenshots/de_formular_ausgefuellt.png)
 
@@ -374,7 +374,7 @@ Flujo de trabajo:
 
 La plantilla *Herencia* está pensada para los familiares: qué es, dónde está, si tiene garantía, dónde están los documentos, si funciona sin HA:
 
-- Nº, Tipo, Nombre, Fabricante, Modelo, Nº de serie, AIN / Nº de artículo
+- Nº, Número de inventario (desde 3.2.0), Tipo, Nombre, Fabricante, Modelo, Nº de serie, AIN / Nº de artículo
 - Fecha de compra, Garantía hasta
 - Ubicación, Planta
 - Funciona sin HA + nota
@@ -403,7 +403,7 @@ Para ello hay cuatro campos por dispositivo, al final del formulario de edición
 
 La plantilla de exportación **«Desmontaje/electricista»** (*Exportar PDF / Excel... → Plantillas*, Pro) genera la hoja que se deja en el cuarto de la acometida:
 
-- Nº, Tipo, Nombre, Fabricante, Modelo
+- Nº, Número de inventario (desde 3.2.0), Tipo, Nombre, Fabricante, Modelo
 - Ubicación, Planta
 - Instalación fija (desde 3.2.0)
 - Red, Alimentación
@@ -426,6 +426,8 @@ La plantilla **«Carpeta de emergencia»** (*nuevo en 3.1.0*) es la carpeta para
 | Desmontaje/electricista | Técnico in situ | Dispositivo, ubicación, red, alimentación, funciona-sin-HA, interruptores puenteados, enlace; sin datos de compra, instalación fija (desde 3.2.0) |
 | Herencia | Familiares | Dispositivo, número de serie, fecha de compra, garantía, ubicación, funciona-sin-HA, enlace |
 | Carpeta de emergencia | Ayudante al que llaman los familiares | Dispositivo, ubicación, número de serie, alimentación, funciona-sin-HA, interruptores puenteados, fecha de compra, garantía, enlace, instalación fija (desde 3.2.0) |
+
+Desde 3.2.0, las cuatro plantillas incluyen además su propio número de inventario, justo después del número correlativo.
 
 En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, unas diez páginas para 300 dispositivos. Las páginas de detalle por dispositivo aparecen con **Todos los campos** (también en *Plantillas*) o si compone los campos a mano. Desde la 3.1.0 la app guarda su selección de campos en el servidor, por lo que también vale en el móvil o tras borrar los datos del navegador.
 
@@ -454,7 +456,7 @@ En PDF, estas cuatro plantillas generan una tabla compacta en formato apaisado, 
 - Los **chips de filtro** sobre la lista (p. ej. «Por Fabricante (Top 10): BOSCH ×») muestran el filtro activo; la X lo quita.
 - **Orden**: desplegable a la derecha. Opciones: Editados recientemente (por defecto), Nombre A→Z/Z→A, Tipo, Fabricante, Ubicación, Número de inventario (desde 3.2.0; «0002» antes de «0010», dispositivos sin número al final), Garantía pronto a vencer (vencimiento más próximo primero). La selección se mantiene durante la sesión. Con **Ubicación (agrupado)**, la lista muestra desde la 3.2.0 encabezados por estancia con el número de dispositivos; los que no tienen estancia aparecen al final en «Sin estancia».
 - **Interruptor «Solo principales»**: oculta los hijos (consulte el capítulo Multicanal).
-- **Edición en lote** (Pro): con **Seleccionar** sobre la lista marque varios dispositivos y elija *Cambiar tipo*, *Cambiar integración* o, desde la 3.2.0, **Marcar**: marcar como revisado o sin revisar, poner o quitar el seguimiento, fijar «Instalación fija» en sí, no o desconocido. **Eliminar** mueve la selección a la papelera. Sin Pro el botón aparece en gris con el añadido «(Pro)». Corregido en 3.2.0: los cambios de tipo e integración hechos en lote llegan ahora al servidor (vea «Tras la actualización a 3.2.0»).
+- **Edición en lote** (Pro): con **Seleccionar** sobre la lista marque varios dispositivos y elija *Cambiar tipo*, *Cambiar integración* o, desde la 3.2.0, **Marcar**: marcar como revisado o sin revisar, poner o quitar el seguimiento, fijar «Instalación fija» en sí, no o desconocido. **Eliminar** mueve la selección a la papelera. Sin Pro el botón aparece en gris con el añadido «(Pro)». Corregido en 3.2.0: los cambios de tipo e integración hechos en lote llegan ahora al servidor (vea «Tras la actualización a 3.2.0»). En el modo de selección, un clic en la fila selecciona el dispositivo.
 - **Estado de revisión** (desde 3.2.0): el desplegable *Revisión: todos* sobre la lista muestra solo *Sin revisar*, *Revisados* o *En seguimiento* (vea el capítulo «Estado de revisión»).
 - **Instalación fija** (desde 3.2.0, Pro): el desplegable *Instalación fija: todos* contiguo filtra por sí, no o desconocido.
 - **Restablecer filtros**, bajo una lista vacía, quita todos los filtros a la vez.

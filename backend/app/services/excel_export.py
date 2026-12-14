@@ -125,7 +125,7 @@ FIELD_WIDTHS: dict[str, int] = {
 }
 
 DEFAULT_FIELDS: list[str] = [
-    "nr", "typ", "bezeichnung", "modell", "hersteller", "standort_name",
+    "nr", "inventarnummer", "typ", "bezeichnung", "modell", "hersteller", "standort_name",
     "seriennummer", "mac_adresse", "ip_adresse", "firmware",
     "integration", "netzwerk", "stromversorgung", "ain_artikelnr",
     "funktion", "anmerkungen",

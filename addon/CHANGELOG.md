@@ -29,7 +29,7 @@ Wer seine Geraete schon mit eigenen Nummern beschriftet hat (Labeldrucker, Inven
 - Die Nummer bleibt genau so stehen, wie sie eingetippt wurde: fuehrende Nullen bleiben erhalten („0001"), Buchstaben und Bindestriche sind erlaubt.
 - Jede Nummer darf nur einmal vergeben sein. Ist sie belegt, speichert das Formular nicht und nennt das Geraet, das sie schon traegt. Gross-/Kleinschreibung und Leerzeichen am Rand zaehlen nicht; Geraete im Papierkorb zaehlen nicht mit.
 - **Sachgesamtheit:** Bilden mehrere Geraete zusammen ein Inventargut (z. B. PC mit Monitor), duerfen sie dieselbe Nummer tragen, wenn bei allen das Haekchen „Sachgesamtheit" gesetzt ist.
-- Die Export-Vorlage *Versicherung* enthaelt die Inventarnummer jetzt gleich hinter der laufenden Nummer. Wer die Vorlage schon gewaehlt hatte, klickt sie im Export-Dialog einmal neu an.
+- Alle vier Export-Vorlagen (*Versicherung*, *Rueckbau/Elektriker*, *Nachlass*, *Notfallmappe*) und die Standardliste enthalten die Inventarnummer jetzt gleich hinter der laufenden Nummer. Im PDF wird die Nummer nie gekuerzt; traegt kein Geraet eine Inventarnummer, entfaellt die Spalte dort. Excel behaelt die leere Spalte zum Ausfuellen und Wiedereinlesen. Wer eine Vorlage schon gewaehlt hatte, klickt sie im Export-Dialog einmal neu an.
 - Nummer und Haekchen lassen sich jederzeit aendern oder leeren; jede Aenderung steht in der Aenderungshistorie.
 - Mit Pro steht die Nummer in der Geraeteliste vor dem Namen. Die Suche findet die Nummer. Geraeteliste und PDF/Excel-Export lassen sich danach sortieren („0002" vor „0010", Geraete ohne Nummer am Ende; im Export als durchgehende Liste), und PDF/Excel-Export haben die Spalten *Inventarnummer* und *Sachgesamtheit*. In Excel ist die Spalte als Text formatiert, damit die Nullen beim Bearbeiten nicht verloren gehen; der Excel-Import uebernimmt sie und meldet doppelt vergebene Nummern.
 - Ist eine Nummer trotzdem doppelt vergeben (Excel-Import, Wiederherstellen aus dem Papierkorb), zeigt die Detailseite einen Hinweis. Der Import aus Home Assistant ueberschreibt die Nummer nie.
@@ -70,6 +70,11 @@ Neues Kapitel fuer alles, was im Haus dokumentiert gehoert, aber nicht an Home A
 Wer in der Geraeteliste ueber *Auswaehlen* den Typ oder die Integration mehrerer Geraete aenderte, sah die Aenderung in der Liste — der Server hat sie aber nie erhalten. PDF- und Excel-Export, andere Browser und die Angaben in Home Assistant zeigten weiter den alten Stand. Die Sammelbearbeitung speichert jetzt auf dem Server; lehnt der Server ab, bleibt die Liste unveraendert und zeigt eine Meldung.
 
 Fuer aeltere Faelle: *Einstellungen → Cache leeren* zeigt, was der Server hat. Die Sammelbearbeitung dann bei Bedarf wiederholen.
+
+### Verbessert: Auswahlmodus der Geraeteliste
+
+- Im Auswahlmodus waehlt ein Klick auf die Zeile das Geraet aus. Bisher oeffnete er das Geraet, und die Auswahl war danach weg.
+- Im Dark Mode sind *Auswaehlen*, *Alle auswaehlen* und *Abbrechen* jetzt lesbar; der Knopf *Auswaehlen* wirkte dort wie gesperrt.
 
 ### Behoben: Sortierung der Geraeteliste hinkte einen Schritt hinterher
 

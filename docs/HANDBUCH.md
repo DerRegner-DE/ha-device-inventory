@@ -167,7 +167,7 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 - In der Geräteliste steht die Nummer vor dem Gerätenamen; die Liste lässt sich danach sortieren.
 - Nummer und Häkchen lassen sich jederzeit ändern oder leeren. Jede Änderung steht in der Änderungshistorie und lässt sich dort zurücknehmen.
 - Ist eine Nummer trotzdem doppelt vergeben (z. B. durch einen Excel-Import oder ein aus dem Papierkorb geholtes Gerät), zeigt die Detailseite einen gelben Hinweis mit den betroffenen Geräten.
-- Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) gibt es die Spalten *Inventarnummer* und *Sachgesamtheit* zum Auswählen.
+- Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) steht die Inventarnummer in allen vier Vorlagen und in der Standardliste direkt hinter der laufenden Nummer; die Spalte *Sachgesamtheit* gibt es zum Auswählen. Im PDF wird die Nummer nie gekürzt, und die Spalte entfällt, solange kein Gerät eine Inventarnummer trägt. Excel behält die leere Spalte, damit Sie die Nummern dort eintragen und wieder einlesen können.
 
 ![Gerät bearbeiten mit Inventarnummer und Häkchen „Sachgesamtheit“](screenshots/de_formular_ausgefuellt.png)
 
@@ -374,7 +374,7 @@ Workflow:
 
 Die Vorlage *Nachlass* richtet sich an Angehörige — was ist es, wo steht es, gibt es noch Garantie, wo liegen die Unterlagen, läuft es ohne HA weiter:
 
-- Nr, Typ, Bezeichnung, Hersteller, Modell, Seriennummer, AIN-Artikelnr
+- Nr, Inventarnummer (seit 3.2.0), Typ, Bezeichnung, Hersteller, Modell, Seriennummer, AIN-Artikelnr
 - Anschaffungsdatum, Garantie-bis
 - Standort, Etage
 - Funktioniert ohne HA + Hinweis
@@ -403,7 +403,7 @@ Dafür gibt es vier Felder pro Gerät, ganz unten im Bearbeiten-Formular unter *
 
 Die Export-Vorlage **„Rückbau/Elektriker"** (*PDF / Excel exportieren... → Vorlagen*, Pro) macht daraus das Blatt, das man in den Hausanschlussraum legt:
 
-- Nr, Typ, Bezeichnung, Hersteller, Modell
+- Nr, Inventarnummer (seit 3.2.0), Typ, Bezeichnung, Hersteller, Modell
 - Standort, Etage
 - Fest verbaut (seit 3.2.0)
 - Netzwerk, Stromversorgung
@@ -426,6 +426,8 @@ Die Vorlage **„Notfallmappe"** (*neu in 3.1.0*) ist die Mappe für den Zähler
 | Rückbau/Elektriker | Handwerker vor Ort | Gerät, Standort, Netz, Strom, läuft-ohne-HA, überbrückte Schalter, Link — keine Kaufdaten, fest verbaut (seit 3.2.0) |
 | Nachlass | Angehörige | Gerät, Seriennummer, Kaufdatum, Garantie, Standort, läuft-ohne-HA, Link |
 | Notfallmappe | Helfer, den Angehörige holen | Gerät, Standort, Seriennummer, Strom, läuft-ohne-HA, überbrückte Schalter, Kaufdatum, Garantie, Link, fest verbaut (seit 3.2.0) |
+
+Alle vier Vorlagen enthalten seit 3.2.0 außerdem die eigene Inventarnummer, direkt hinter der laufenden Nummer.
 
 Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat heraus, rund zehn Seiten bei 300 Geräten. Detailseiten je Gerät gibt es mit **Alle Felder** (ebenfalls unter *Vorlagen*) oder wenn Sie die Felder von Hand zusammenstellen. Die eigene Feldauswahl merkt sich die App seit 3.1.0 auf dem Server — sie gilt also auch auf dem Handy oder nach dem Löschen der Browserdaten.
 
@@ -454,7 +456,7 @@ Als PDF kommt bei diesen vier Vorlagen eine kompakte Tabelle im Querformat herau
 - **Filter-Chips** über der Liste (z.B. „Nach Hersteller (Top 10): BOSCH ×") zeigen den aktiven Filter, das X entfernt ihn.
 - **Sortierung**: Dropdown rechts. Optionen: Zuletzt geändert (Default), Name A-Z/Z-A, Typ, Hersteller, Standort, Inventarnummer (seit 3.2.0; „0002“ vor „0010“, Geräte ohne Nummer am Ende), Garantie (am dichtesten Ablauf zuerst). Auswahl ist Session-persistent. Bei **Standort (gruppiert)** zeigt die Liste seit 3.2.0 Raum-Überschriften mit der Zahl der Geräte je Raum; Geräte ohne Raum stehen am Ende unter „Ohne Raum“.
 - **„Nur Hauptgeräte"-Toggle**: blendet Children aus (siehe Kapitel Multi-Channel).
-- **Sammelbearbeitung** (Pro): Mit **Auswählen** über der Liste mehrere Geräte markieren und gemeinsam *Typ ändern*, *Integration ändern* oder — seit 3.2.0 — **Markieren** wählen: als geprüft oder ungeprüft markieren, in den Fokus nehmen oder daraus entfernen, „Fest verbaut“ auf ja, nein oder unbekannt setzen. **Löschen** verschiebt die Auswahl in den Papierkorb. Ohne Pro ist der Knopf ausgegraut und trägt den Zusatz „(Pro)“. Behoben in 3.2.0: Typ- und Integrationswechsel per Sammelbearbeitung kommen jetzt auf dem Server an (siehe „Nach dem Update auf 3.2.0“).
+- **Sammelbearbeitung** (Pro): Mit **Auswählen** über der Liste mehrere Geräte markieren und gemeinsam *Typ ändern*, *Integration ändern* oder — seit 3.2.0 — **Markieren** wählen: als geprüft oder ungeprüft markieren, in den Fokus nehmen oder daraus entfernen, „Fest verbaut“ auf ja, nein oder unbekannt setzen. **Löschen** verschiebt die Auswahl in den Papierkorb. Ohne Pro ist der Knopf ausgegraut und trägt den Zusatz „(Pro)“. Behoben in 3.2.0: Typ- und Integrationswechsel per Sammelbearbeitung kommen jetzt auf dem Server an (siehe „Nach dem Update auf 3.2.0“). Im Auswahlmodus wählt ein Klick auf die Zeile das Gerät aus.
 - **Pflegestand** (seit 3.2.0): Das Auswahlfeld *Pflegestand: alle* über der Liste zeigt nur *Ungeprüft*, *Geprüft* oder *Im Fokus* (siehe Kapitel „Pflegestand“).
 - **Fest verbaut** (seit 3.2.0, Pro): Das Auswahlfeld *Fest verbaut: alle* daneben filtert nach ja, nein oder unbekannt.
 - **Filter zurücksetzen** unter einer leeren Trefferliste hebt alle Filter auf einmal auf.
