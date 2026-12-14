@@ -167,7 +167,7 @@ Create your own device types under *Settings → Manage categories*; they then a
 - In the device list the number appears in front of the device name; the list can be sorted by it.
 - Number and checkbox can be changed or cleared at any time. Every change appears in the change history and can be undone there.
 - If a number still ends up duplicated (e.g. through an Excel import or a device restored from the trash), the detail page shows a yellow notice listing the devices concerned.
-- The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the inventory number sits right after the running number in all four presets and in the default list; the column *Asset group* can be added. In the PDF the number is never truncated, and the column is left out as long as no device has an inventory number. Excel keeps the empty column so you can fill in the numbers there and import them again.
+- The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the inventory number sits right after the running number in all four presets and in the default list; the column *Asset group* can be added. In the PDF the number is never truncated. The column is always there, even if no device has an inventory number yet; in Excel you can fill in the numbers there and import them again.
 
 ![Editing a device with inventory number and “asset group” checkbox (German interface)](screenshots/de_formular_ausgefuellt.png)
 

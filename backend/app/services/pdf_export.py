@@ -250,19 +250,6 @@ def _widen_inventarnummer_column(
     ]
 
 
-def _drop_empty_inventarnummer(selected: list[str], devices: list[dict]) -> list[str]:
-    """v3.2.0: Die Inventarnummer gehoert zu jeder Vorlage. Traegt aber kein
-    Geraet eine, waere das eine leere Spalte, die den uebrigen die Breite
-    nimmt -- dann faellt sie im PDF weg (Tabelle und Detailseiten). Excel
-    behaelt die Spalte: dort traegt man die Nummern ein und liest sie wieder ein.
-    """
-    if "inventarnummer" not in selected or len(selected) == 1:
-        return selected
-    if any(str(d.get("inventarnummer") or "").strip() for d in devices):
-        return selected
-    return [f for f in selected if f != "inventarnummer"]
-
-
 def export_devices_to_pdf(
     devices: list[dict],
     fields: list[str] | None = None,
@@ -289,7 +276,6 @@ def export_devices_to_pdf(
     selected = [f for f in (fields or DEFAULT_FIELDS) if f in field_labels]
     if not selected:
         selected = DEFAULT_FIELDS
-    selected = _drop_empty_inventarnummer(selected, devices)
     # v3.1.0 (GitHub #26): Verweisspalte auf den Bildanhang.
     image_refs = image_refs or {}
     images = images or []

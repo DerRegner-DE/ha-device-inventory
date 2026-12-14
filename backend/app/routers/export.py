@@ -31,8 +31,8 @@ EXPORT_FIELD_PRESETS: dict[str, list[str]] = {
     # v3.2.0: Die eigene Inventarnummer (Pro) steht in JEDER Vorlage direkt
     # hinter der laufenden Nummer -- sie klebt als Aufkleber am Geraet, und
     # damit findet jeder Leser (Sachbearbeiter, Handwerker, Angehoerige) das
-    # Geraet zur Zeile. Hat kein Geraet eine Nummer, laesst das PDF die Spalte
-    # weg (pdf_export), Excel behaelt sie zum Ausfuellen und Wiedereinlesen.
+    # Geraet zur Zeile. Die Spalte steht immer da, auch wenn noch kein Geraet
+    # eine Nummer traegt (Matthias 14.12.2026: "immer anzeigen").
     "versicherung": [
         "nr", "inventarnummer", "typ", "bezeichnung", "hersteller", "modell",
         "seriennummer", "ain_artikelnr",

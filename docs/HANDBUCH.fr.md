@@ -167,7 +167,7 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 - Dans la liste des appareils, le numéro apparaît devant le nom ; la liste peut être triée selon ce numéro.
 - Le numéro et la case peuvent être modifiés ou vidés à tout moment. Chaque modification figure dans l'historique et peut y être annulée.
 - Si un numéro est malgré tout attribué en double (p. ex. par un import Excel ou un appareil restauré depuis la corbeille), la page de détail affiche un avertissement jaune avec les appareils concernés.
-- L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), le numéro d'inventaire figure juste après le numéro courant dans les quatre modèles et dans la liste standard ; la colonne *Ensemble de biens* peut être ajoutée. Dans le PDF, le numéro n'est jamais tronqué, et la colonne est omise tant qu'aucun appareil ne porte de numéro d'inventaire. Excel conserve la colonne vide afin que vous puissiez y saisir les numéros et les réimporter.
+- L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), le numéro d'inventaire figure juste après le numéro courant dans les quatre modèles et dans la liste standard ; la colonne *Ensemble de biens* peut être ajoutée. Dans le PDF, le numéro n'est jamais tronqué. La colonne est toujours présente, même si aucun appareil ne porte encore de numéro d'inventaire ; dans Excel, vous pouvez y saisir les numéros et les réimporter.
 
 ![Modification d'un appareil avec numéro d'inventaire et case « ensemble de biens » (interface en allemand)](screenshots/de_formular_ausgefuellt.png)
 

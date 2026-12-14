@@ -95,21 +95,29 @@ def test_default_exports_carry_inventarnummer():
         assert fields.index("inventarnummer") == fields.index("nr") + 1, module.__name__
 
 
-def test_pdf_drops_the_inventarnummer_column_only_when_nobody_has_one():
-    from app.services.pdf_export import _drop_empty_inventarnummer
+def test_pdf_always_shows_the_inventarnummer_column(monkeypatch):
+    """Matthias 14.12.2026: "immer anzeigen" -- die Spalte steht auch dann im
+    PDF, wenn noch kein Geraet eine Inventarnummer traegt."""
+    import app.services.pdf_export as pdf_export
+
+    seen: list[list[str]] = []
+    original = pdf_export._compute_col_widths
+
+    def spy(fields, usable_width_mm=pdf_export.USABLE_WIDTH_MM):
+        seen.append(list(fields))
+        return original(fields, usable_width_mm)
+
+    monkeypatch.setattr(pdf_export, "_compute_col_widths", spy)
 
     fields = EXPORT_FIELD_PRESETS["rueckbau"]
     ohne = [{"bezeichnung": "A"}, {"bezeichnung": "B", "inventarnummer": "  "}]
     mit = ohne + [{"bezeichnung": "C", "inventarnummer": "0001"}]
-
-    assert "inventarnummer" not in _drop_empty_inventarnummer(fields, ohne)
-    assert _drop_empty_inventarnummer(fields, ohne) == [f for f in fields if f != "inventarnummer"]
-    assert _drop_empty_inventarnummer(fields, mit) == fields
-    # Wer nur diese eine Spalte waehlt, bekommt sie auch leer.
-    assert _drop_empty_inventarnummer(["inventarnummer"], ohne) == ["inventarnummer"]
-    # Beide Faelle muessen sich als PDF erzeugen lassen.
     for rows in (ohne, mit):
         assert export_devices_to_pdf(rows, fields=fields, detail_pages=False)[:5] == b"%PDF-"
+    assert len(seen) == 2
+    for columns in seen:
+        assert columns == fields
+        assert columns.index("inventarnummer") == columns.index("nr") + 1
 
 
 def test_pdf_never_truncates_a_normal_inventarnummer():

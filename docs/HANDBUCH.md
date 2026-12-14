@@ -167,7 +167,7 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 - In der Geräteliste steht die Nummer vor dem Gerätenamen; die Liste lässt sich danach sortieren.
 - Nummer und Häkchen lassen sich jederzeit ändern oder leeren. Jede Änderung steht in der Änderungshistorie und lässt sich dort zurücknehmen.
 - Ist eine Nummer trotzdem doppelt vergeben (z. B. durch einen Excel-Import oder ein aus dem Papierkorb geholtes Gerät), zeigt die Detailseite einen gelben Hinweis mit den betroffenen Geräten.
-- Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) steht die Inventarnummer in allen vier Vorlagen und in der Standardliste direkt hinter der laufenden Nummer; die Spalte *Sachgesamtheit* gibt es zum Auswählen. Im PDF wird die Nummer nie gekürzt, und die Spalte entfällt, solange kein Gerät eine Inventarnummer trägt. Excel behält die leere Spalte, damit Sie die Nummern dort eintragen und wieder einlesen können.
+- Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) steht die Inventarnummer in allen vier Vorlagen und in der Standardliste direkt hinter der laufenden Nummer; die Spalte *Sachgesamtheit* gibt es zum Auswählen. Im PDF wird die Nummer nie gekürzt. Die Spalte steht immer da, auch wenn noch kein Gerät eine Inventarnummer trägt; in Excel können Sie die Nummern dort eintragen und wieder einlesen.
 
 ![Gerät bearbeiten mit Inventarnummer und Häkchen „Sachgesamtheit“](screenshots/de_formular_ausgefuellt.png)
 

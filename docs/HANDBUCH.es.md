@@ -167,7 +167,7 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 - En la lista de dispositivos el número aparece delante del nombre; la lista puede ordenarse por él.
 - El número y la casilla pueden cambiarse o vaciarse en cualquier momento. Cada cambio aparece en el historial de cambios y puede deshacerse allí.
 - Si aun así un número queda duplicado (p. ej. por una importación de Excel o un dispositivo recuperado de la papelera), la página de detalle muestra un aviso amarillo con los dispositivos afectados.
-- La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel), el número de inventario figura justo después del número correlativo en las cuatro plantillas y en la lista estándar; la columna *Conjunto de bienes* se puede añadir. En el PDF el número nunca se recorta, y la columna se omite mientras ningún dispositivo tenga número de inventario. Excel conserva la columna vacía para que pueda rellenar los números allí e importarlos de nuevo.
+- La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel), el número de inventario figura justo después del número correlativo en las cuatro plantillas y en la lista estándar; la columna *Conjunto de bienes* se puede añadir. En el PDF el número nunca se recorta. La columna aparece siempre, aunque ningún dispositivo tenga todavía número de inventario; en Excel puede rellenar los números allí e importarlos de nuevo.
 
 ![Edición de un dispositivo con número de inventario y casilla «conjunto de bienes» (interfaz en alemán)](screenshots/de_formular_ausgefuellt.png)
 
