@@ -551,7 +551,7 @@ Home Assistant n'affiche les modules complémentaires dans la barre latérale qu
 
 ### « Quelles langues ? »
 
-DE, EN, ES, FR, RU. Changement sous *Paramètres → Langue*. La version Free est limitée à EN et démarre directement en anglais — Pro débloque toutes les langues.
+DE, EN, ES, FR, RU. Changement sous *Paramètres → Langue*. La version Free est limitée à EN et démarre directement en anglais — Pro débloque toutes les langues. La langue choisie reste mémorisée : dès qu’une clé est activée, elle s’applique de nouveau, y compris après un changement de clé. À la première activation, l’interface passe à la langue du navigateur si elle fait partie des cinq.
 
 ---
 

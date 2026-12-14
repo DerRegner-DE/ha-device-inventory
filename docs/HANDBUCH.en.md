@@ -551,7 +551,7 @@ Home Assistant shows add-ons in the sidebar only to users with administrator rig
 
 ### "Which languages?"
 
-DE, EN, ES, FR, RU. Change it under *Settings → Language*. The Free tier is limited to EN and starts directly in English — Pro unlocks all languages.
+DE, EN, ES, FR, RU. Change it under *Settings → Language*. The Free tier is limited to EN and starts directly in English — Pro unlocks all languages. Your chosen language is remembered: as soon as a key is activated it applies again, also after you replace a key. On the first activation the interface switches to your browser language if it is one of the five.
 
 ---
 

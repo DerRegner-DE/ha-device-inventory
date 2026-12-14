@@ -1,11 +1,60 @@
 type Translations = Record<string, string>;
 const translations: Record<string, Translations> = {};
-let currentLang = localStorage.getItem('gv_language') || 'de';
+const STORAGE_LANG = 'gv_language';
+// v3.2.0: Die ohne Lizenz erzwungene Sprache (Englisch) darf die Wahl des Nutzers
+// nicht ueberschreiben. Die Wahl steht getrennt in STORAGE_PREF, STORAGE_FORCED
+// merkt, dass gerade nur die erzwungene Sprache gilt.
+const STORAGE_PREF = 'gv_language_pref';
+const STORAGE_FORCED = 'gv_language_forced';
+const FREE_LANGUAGE = 'en';
+const LANGUAGE_CODES = ['de', 'en', 'es', 'fr', 'ru'];
 
-export function setLanguage(lang: string) {
+let currentLang = localStorage.getItem(STORAGE_LANG) || 'de';
+
+function applyLanguage(lang: string) {
   currentLang = lang;
-  localStorage.setItem('gv_language', lang);
+  localStorage.setItem(STORAGE_LANG, lang);
   window.dispatchEvent(new CustomEvent('languagechange'));
+}
+
+/** Sprache auf Wunsch des Nutzers setzen (Auswahl in den Einstellungen). */
+export function setLanguage(lang: string) {
+  localStorage.setItem(STORAGE_PREF, lang);
+  applyLanguage(lang);
+}
+
+/** Erste Sprache des Browsers, die die App anbietet -- sonst null. */
+function browserLanguage(): string | null {
+  const nav = typeof navigator !== 'undefined' ? navigator : undefined;
+  const wanted = [...(nav?.languages ?? []), nav?.language ?? ''];
+  for (const entry of wanted) {
+    const code = String(entry).slice(0, 2).toLowerCase();
+    if (LANGUAGE_CODES.includes(code)) return code;
+  }
+  return null;
+}
+
+/**
+ * Sprache an den Lizenzstand anpassen. Beim Start und bei jeder Lizenzaenderung aufrufen.
+ *
+ * Ohne das Merkmal "multilingual" gilt Englisch; die bisherige Wahl bleibt gemerkt.
+ * Kommt das Merkmal (wieder) dazu, gilt die gemerkte Wahl. Gab es noch keine
+ * (Neuinstallation, erster Kauf), gilt die Sprache des Browsers, sofern die App sie anbietet.
+ */
+export function applyLicenseLanguage(multilingual: boolean) {
+  if (!multilingual) {
+    localStorage.setItem(STORAGE_FORCED, '1');
+    if (currentLang !== FREE_LANGUAGE) applyLanguage(FREE_LANGUAGE);
+    return;
+  }
+  if (localStorage.getItem(STORAGE_FORCED) === '1') {
+    localStorage.removeItem(STORAGE_FORCED);
+    const wanted = localStorage.getItem(STORAGE_PREF) || browserLanguage();
+    if (wanted && LANGUAGE_CODES.includes(wanted) && wanted !== currentLang) applyLanguage(wanted);
+  }
+  // Mit Lizenz ist die aktuelle Sprache die Wahl des Nutzers -- auch die aus aelteren
+  // Versionen, die noch keine getrennte Wahl gespeichert haben.
+  localStorage.setItem(STORAGE_PREF, currentLang);
 }
 
 export function getLanguage(): string {

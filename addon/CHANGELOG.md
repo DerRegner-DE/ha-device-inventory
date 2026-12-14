@@ -12,6 +12,14 @@ Unser bisheriger Zahlungsanbieter Lemon Squeezy stellt den Betrieb zum 31.03.202
 - Der Link *Pro kaufen* fuehrt jetzt auf eine feste eigene Adresse, die zum jeweiligen Zahlungsanbieter weiterleitet.
 - Neuer Zahlungsanbieter ist Stripe. Bezahlt wird per Karte, Apple Pay oder Google Pay; PayPal steht nicht mehr zur Verfuegung. Der Preis bleibt bei 9,99 EUR einschliesslich Steuer.
 
+### Behoben: Oberflaeche blieb nach dem Aktivieren englisch
+
+Ohne Lizenz ist die Oberflaeche englisch. Bisher blieb sie das auch, nachdem ein Schluessel eingetragen war — die Sprache musste von Hand zurueckgestellt werden, auch nach jedem Schluesselwechsel.
+
+- Die gewaehlte Sprache bleibt jetzt gemerkt und gilt wieder, sobald ein Schluessel aktiviert ist.
+- Beim ersten Aktivieren stellt sich die Oberflaeche auf die Sprache des Browsers (Deutsch, Englisch, Spanisch, Franzoesisch oder Russisch); andere Browsersprachen bleiben bei Englisch.
+- Die Sprachauswahl in den Einstellungen wechselt sofort mit, ohne Neuladen.
+
 ### Neu: Folge-Import aus Home Assistant laesst entfernte Geraete draussen (GitHub #28)
 
 Ein weiterer Import holte bisher alles wieder herein, was man nach dem ersten Import bewusst geloescht hatte. Ab 3.2.0 merkt sich die Geraeteverwaltung solche Geraete:

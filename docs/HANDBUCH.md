@@ -551,7 +551,7 @@ Home Assistant zeigt Add-ons in der Seitenleiste nur Benutzern mit Administrator
 
 ### „Welche Sprachen?"
 
-DE, EN, ES, FR, RU. Umstellung unter *Einstellungen → Sprache*. Free-Tier ist auf EN beschränkt und startet direkt auf Englisch — Pro schaltet alle Sprachen frei.
+DE, EN, ES, FR, RU. Umstellung unter *Einstellungen → Sprache*. Free-Tier ist auf EN beschränkt und startet direkt auf Englisch — Pro schaltet alle Sprachen frei. Ihre gewählte Sprache bleibt dabei gemerkt: Sobald ein Schlüssel aktiviert ist, gilt sie wieder, auch nach einem Schlüsselwechsel. Beim ersten Aktivieren stellt sich die Oberfläche auf die Sprache Ihres Browsers, sofern sie angeboten wird.
 
 ---
 

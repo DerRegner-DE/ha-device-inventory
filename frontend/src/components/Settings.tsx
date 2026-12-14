@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { db } from "../db/schema";
 import { syncPendingQueue, getPendingCount, apiPost, apiGet, syncFromServer } from "../api/client";
-import { t, setLanguage, getLanguage, getAvailableLanguages } from "../i18n";
+import { t, setLanguage, getAvailableLanguages } from "../i18n";
 import { useLanguage } from "../i18n";
 import { LicenseSettings } from "./LicenseSettings";
 import { DiagnosticPanel } from "./DiagnosticPanel";
@@ -21,13 +21,14 @@ import { getApiBase } from "../utils/navigate";
 import { downloadFile } from "../utils/download";
 
 export function Settings() {
-  useLanguage();
+  // v3.2.0: Die Auswahl folgt der tatsaechlichen Sprache -- sie wechselt auch von
+  // aussen, wenn eine Lizenz aktiviert oder deaktiviert wird.
+  const currentLang = useLanguage();
   const license = useLicense();
   const [darkMode, toggleDarkMode] = useDarkMode();
   const [syncing, setSyncing] = useState(false);
   const [syncResult, setSyncResult] = useState<string | null>(null);
   const [clearing, setClearing] = useState(false);
-  const [currentLang, setCurrentLang] = useState(getLanguage());
 
   const isPro = license.valid && license.tier === "pro";
   const hasMultilingual = hasFeature("multilingual");
@@ -102,7 +103,6 @@ export function Settings() {
 
   const handleLanguageChange = (lang: string) => {
     setLanguage(lang);
-    setCurrentLang(lang);
   };
 
   const handleSync = async () => {
@@ -499,11 +499,6 @@ export function Settings() {
   const languages = hasMultilingual
     ? allLanguages
     : allLanguages.filter((l) => l.code === "en");
-
-  // If current language is not available in free tier, reset to English
-  if (!hasMultilingual && currentLang !== "en") {
-    handleLanguageChange("en");
-  }
 
   return (
     <div class="p-4 space-y-6">

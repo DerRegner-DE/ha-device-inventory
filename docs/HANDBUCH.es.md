@@ -551,7 +551,7 @@ Home Assistant solo muestra los complementos en la barra lateral a los usuarios 
 
 ### «¿Qué idiomas?»
 
-DE, EN, ES, FR, RU. Se cambia en *Ajustes → Idioma*. La versión Free está limitada a EN y arranca directamente en inglés; Pro desbloquea todos los idiomas.
+DE, EN, ES, FR, RU. Se cambia en *Ajustes → Idioma*. La versión Free está limitada a EN y arranca directamente en inglés; Pro desbloquea todos los idiomas. El idioma elegido se conserva: en cuanto se activa una clave vuelve a aplicarse, también tras cambiar de clave. En la primera activación la interfaz pasa al idioma del navegador, si es uno de los cinco.
 
 ---
 
