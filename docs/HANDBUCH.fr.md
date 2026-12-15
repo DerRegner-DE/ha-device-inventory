@@ -1,6 +1,6 @@
 # Gestion des Appareils — Manuel d'utilisation
 
-Version : v3.2.0 · 2026-12-14
+Version : v3.2.1 · 2026-12-15
 
 Ce manuel décrit l'installation et l'utilisation de la Gestion des Appareils et répond aux questions les plus fréquentes du forum. Vous débutez ? Commencez par le premier chapitre et le démarrage rapide. Si vous connaissez une version antérieure, allez directement au chapitre qui vous pose question.
 
@@ -173,7 +173,7 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 
 ### Caméra et scanner
 
-Avec Pro, vous pouvez prendre des photos directement et scanner des codes QR/codes-barres. Une adresse MAC contenue dans le code est reconnue et saisie ; sinon, le contenu est placé comme numéro de série dans le formulaire. Les codes structurés (p. ex. `SN:…|MAC:…|MODEL:…`) remplissent plusieurs champs à la fois. Les navigateurs n'autorisent la caméra que via une connexion chiffrée : via Home Assistant Cloud (Nabu Casa), un certificat propre ou un reverse proxy. En accès via `http://<IP>:8123`, la sélection d'une image existante reste possible, la caméra non.
+Avec Pro, vous pouvez prendre des photos directement et scanner des codes QR/codes-barres. Une adresse MAC contenue dans le code est reconnue et saisie ; sinon, le contenu est placé comme numéro de série dans le formulaire. Les codes structurés (p. ex. `SN:…|MAC:…|MODEL:…`) remplissent plusieurs champs à la fois. Les navigateurs n'autorisent la caméra que via une connexion chiffrée : via Home Assistant Cloud (Nabu Casa), un certificat propre ou un reverse proxy. En accès via `http://<IP>:8123`, la sélection d'une image existante reste possible, la caméra non. Si la caméra ne démarre pas lors du scan, la fenêtre en indique la raison depuis la 3.2.1 : aucune caméra trouvée, accès non autorisé dans le navigateur ou caméra déjà utilisée.
 
 ---
 
@@ -619,4 +619,4 @@ Bug jusqu'à v2.5.2 — l'import durait plus longtemps que le délai d'attente H
 
 ---
 
-Version v3.2.0 · 2026-12-14. Les questions sans réponse ici sont les bienvenues sous forme d'issue sur GitHub ou par e-mail à support@derregner.info — le manuel est mis à jour à chaque version.
+Version v3.2.1 · 2026-12-15. Les questions sans réponse ici sont les bienvenues sous forme d'issue sur GitHub ou par e-mail à support@derregner.info — le manuel est mis à jour à chaque version.

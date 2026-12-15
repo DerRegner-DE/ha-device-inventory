@@ -1,6 +1,6 @@
 # Geräteverwaltung — Benutzerhandbuch
 
-Stand: v3.2.0 · 2026-12-14
+Stand: v3.2.1 · 2026-12-15
 
 Dieses Handbuch beschreibt Einrichtung und Bedienung der Geräteverwaltung und beantwortet die häufigsten Fragen aus dem Forum. Neu dabei? Dann am besten mit dem ersten Kapitel und dem Schnellstart beginnen. Wer eine ältere Version kennt, springt direkt zum Kapitel, das gerade Fragen aufwirft.
 
@@ -173,7 +173,7 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 
 ### Kamera und Scanner
 
-Mit Pro lassen sich Fotos direkt aufnehmen und QR-/Barcodes scannen. Eine MAC-Adresse im Code wird erkannt und eingetragen, sonst landet der Inhalt als Seriennummer im Formular; strukturierte Codes (z. B. `SN:…|MAC:…|MODEL:…`) füllen mehrere Felder auf einmal. Browser geben die Kamera nur über eine verschlüsselte Verbindung frei: über Home Assistant Cloud (Nabu Casa), ein eigenes Zertifikat oder einen Reverse Proxy. Bei Zugriff über `http://<IP>:8123` bleibt die Auswahl eines vorhandenen Bildes möglich, die Kamera nicht.
+Mit Pro lassen sich Fotos direkt aufnehmen und QR-/Barcodes scannen. Eine MAC-Adresse im Code wird erkannt und eingetragen, sonst landet der Inhalt als Seriennummer im Formular; strukturierte Codes (z. B. `SN:…|MAC:…|MODEL:…`) füllen mehrere Felder auf einmal. Browser geben die Kamera nur über eine verschlüsselte Verbindung frei: über Home Assistant Cloud (Nabu Casa), ein eigenes Zertifikat oder einen Reverse Proxy. Bei Zugriff über `http://<IP>:8123` bleibt die Auswahl eines vorhandenen Bildes möglich, die Kamera nicht. Startet die Kamera beim Scannen nicht, nennt das Fenster seit 3.2.1 den Grund: keine Kamera gefunden, Zugriff im Browser nicht erlaubt oder Kamera anderweitig belegt.
 
 ---
 
@@ -619,4 +619,4 @@ Bug bis v2.5.2 — der Import lief länger als das HA-Ingress-HTTP-Timeout. Ab v
 
 ---
 
-Stand v3.2.0 · 2026-12-14. Fragen, die hier nicht beantwortet sind, gern als Issue auf GitHub oder per E-Mail an support@derregner.info — das Handbuch wird mit jeder Version nachgezogen.
+Stand v3.2.1 · 2026-12-15. Fragen, die hier nicht beantwortet sind, gern als Issue auf GitHub oder per E-Mail an support@derregner.info — das Handbuch wird mit jeder Version nachgezogen.

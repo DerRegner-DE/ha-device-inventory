@@ -1,6 +1,6 @@
 # Device Management — User Manual
 
-Version: v3.2.0 · 2026-12-14
+Version: v3.2.1 · 2026-12-15
 
 This manual describes how to set up and use Device Management and answers the most common questions from the forum. New to the app? Start with the first chapter and the quick start. If you know an older version, go straight to the chapter that raises questions.
 
@@ -173,7 +173,7 @@ Create your own device types under *Settings → Manage categories*; they then a
 
 ### Camera and scanner
 
-With Pro, you can take photos directly and scan QR codes and barcodes. A MAC address in the code is detected and entered; otherwise the content goes into the form as the serial number. Structured codes (e.g. `SN:…|MAC:…|MODEL:…`) fill several fields at once. Browsers allow the camera only over an encrypted connection: via Home Assistant Cloud (Nabu Casa), your own certificate or a reverse proxy. With access via `http://<IP>:8123`, you can still select an existing image, but not use the camera.
+With Pro, you can take photos directly and scan QR codes and barcodes. A MAC address in the code is detected and entered; otherwise the content goes into the form as the serial number. Structured codes (e.g. `SN:…|MAC:…|MODEL:…`) fill several fields at once. Browsers allow the camera only over an encrypted connection: via Home Assistant Cloud (Nabu Casa), your own certificate or a reverse proxy. With access via `http://<IP>:8123`, you can still select an existing image, but not use the camera. If the camera does not start when scanning, the window states the reason since 3.2.1: no camera found, access not allowed in the browser, or camera in use elsewhere.
 
 ---
 
@@ -619,4 +619,4 @@ Bug up to v2.5.2 — the import ran longer than the HA Ingress HTTP timeout. Fro
 
 ---
 
-Version v3.2.0 · 2026-12-14. For questions not answered here, open an issue on GitHub or send an e-mail to support@derregner.info — the manual is updated with every version.
+Version v3.2.1 · 2026-12-15. For questions not answered here, open an issue on GitHub or send an e-mail to support@derregner.info — the manual is updated with every version.

@@ -1,6 +1,6 @@
 # Gestión de Dispositivos — Manual de usuario
 
-Versión: v3.2.0 · 2026-12-14
+Versión: v3.2.1 · 2026-12-15
 
 Este manual describe la instalación y el uso de la Gestión de Dispositivos y responde a las preguntas más frecuentes del foro. ¿Es nuevo? Empiece por el primer capítulo y el inicio rápido. Si ya conoce una versión anterior, vaya directamente al capítulo que le plantee dudas.
 
@@ -173,7 +173,7 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 
 ### Cámara y escáner
 
-Con Pro se pueden tomar fotos directamente y escanear códigos QR y de barras. Una dirección MAC en el código se reconoce y se introduce; si no, el contenido va al formulario como número de serie. Los códigos estructurados (p. ej. `SN:…|MAC:…|MODEL:…`) rellenan varios campos a la vez. Los navegadores solo permiten la cámara a través de una conexión cifrada: mediante Home Assistant Cloud (Nabu Casa), un certificado propio o un proxy inverso. Con acceso mediante `http://<IP>:8123` se puede seguir eligiendo una imagen existente, pero no usar la cámara.
+Con Pro se pueden tomar fotos directamente y escanear códigos QR y de barras. Una dirección MAC en el código se reconoce y se introduce; si no, el contenido va al formulario como número de serie. Los códigos estructurados (p. ej. `SN:…|MAC:…|MODEL:…`) rellenan varios campos a la vez. Los navegadores solo permiten la cámara a través de una conexión cifrada: mediante Home Assistant Cloud (Nabu Casa), un certificado propio o un proxy inverso. Con acceso mediante `http://<IP>:8123` se puede seguir eligiendo una imagen existente, pero no usar la cámara. Si la cámara no se inicia al escanear, la ventana indica el motivo desde la 3.2.1: no se encontró ninguna cámara, acceso no permitido en el navegador o cámara en uso por otro programa.
 
 ---
 
@@ -619,4 +619,4 @@ Error hasta la v2.5.2: la importación duraba más que el tiempo de espera HTTP 
 
 ---
 
-Versión v3.2.0 · 2026-12-14. Las preguntas que no se respondan aquí pueden enviarse como issue en GitHub o por correo electrónico a support@derregner.info; el manual se actualiza con cada versión.
+Versión v3.2.1 · 2026-12-15. Las preguntas que no se respondan aquí pueden enviarse como issue en GitHub o por correo electrónico a support@derregner.info; el manual se actualiza con cada versión.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.1
+
+### Behoben: Barcode-Scanner liess sich nicht schliessen
+
+- Startete die Kamera nicht, blieb das schwarze Fenster „Scanner konnte nicht gestartet werden" stehen: *Schliessen* tat nichts, erst ein Wechsel in ein anderes Home-Assistant-Menue half. Dasselbe galt fuer das Kreuz oben rechts, solange der Browser noch nach der Kamera-Freigabe fragte. Beides schliesst jetzt sofort.
+- Wird das Fenster waehrend der Freigabe-Frage geschlossen und die Kamera danach erlaubt, bleibt sie nicht mehr im Hintergrund an.
+- Das Fenster nennt jetzt den Grund: keine Kamera gefunden, Zugriff im Browser nicht erlaubt oder Kamera anderweitig belegt.
+
 ## 3.2.0
 
 ### Wichtig: Lizenz funktioniert kuenftig ohne Lemon Squeezy
