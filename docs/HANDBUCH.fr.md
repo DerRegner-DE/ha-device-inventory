@@ -82,7 +82,7 @@ Les fonctions de base sont gratuites ; les fonctions avancées sont débloquée
 | Désactiver MQTT, « Nettoyer les entrées orphelines », « Supprimer toutes les entrées MQTT » | ✓ | ✓ |
 | Consulter les photos, photos d'installation, documents et informations de remise existants | ✓ | ✓ |
 | Import HA, recatégoriser les appareils | — | ✓ |
-| Numéro d'inventaire propre avec « Ensemble de biens » (sans Pro : numérotation continue standard, les numéros existants restent visibles) | — | ✓ |
+| Numéro d'inventaire propre avec « Prochain numéro libre » et « Ensemble de biens » (sans Pro : numérotation continue standard, les numéros existants restent visibles) | — | ✓ |
 | Export PDF et Excel avec modèles, ordre et images dans le PDF ; importer Excel | — | ✓ |
 | Caméra, scanner QR/codes-barres, photo de l'appareil | — | ✓ |
 | Téléverser, lier et supprimer des documents | — | ✓ |
@@ -136,7 +136,7 @@ Ajoutez de nouveaux appareils via **Ajouter** dans la barre inférieure, modifie
 
 | Section | Champs |
 |---|---|
-| Données de base | Type d'appareil, Désignation, Numéro d'inventaire avec la case « Ensemble de biens », Modèle, Fabricant, Firmware |
+| Données de base | Type d'appareil, Désignation, Numéro d'inventaire avec le bouton « Prochain numéro libre » et la case « Ensemble de biens », Modèle, Fabricant, Firmware |
 | Emplacement | Zone issue de Home Assistant (l'étage en découle) |
 | Réseau & Alimentation | Réseau, Alimentation, Adresse IP, Adresse MAC |
 | Détails | Numéro de Série, AIN / N° Article, Date d'Achat, Garantie jusqu'au |
@@ -170,7 +170,7 @@ Vous créez vos propres types d'appareils sous *Paramètres → Gérer les caté
 - Si un numéro est malgré tout attribué en double (p. ex. par un import Excel ou un appareil restauré depuis la corbeille), la page de détail affiche un avertissement jaune avec les appareils concernés.
 - L'import depuis Home Assistant n'écrase jamais le numéro d'inventaire. Dans l'export (PDF/Excel), le numéro d'inventaire figure juste après le numéro courant dans les quatre modèles et dans la liste standard ; la colonne *Ensemble de biens* peut être ajoutée. Dans le PDF, le numéro n'est jamais tronqué. La colonne est toujours présente, même si aucun appareil ne porte encore de numéro d'inventaire ; dans Excel, vous pouvez y saisir les numéros et les réimporter.
 
-![Modification d'un appareil avec numéro d'inventaire et case « ensemble de biens » (interface en allemand)](screenshots/de_formular_ausgefuellt.png)
+![Modification d'un appareil avec numéro d'inventaire, bouton « Prochain numéro libre » et case « ensemble de biens » (interface en allemand)](screenshots/de_formular_ausgefuellt.png)
 
 ### Caméra et scanner
 

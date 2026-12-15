@@ -82,7 +82,7 @@ Die Grundfunktionen sind kostenlos; erweiterte Funktionen schaltet ein einmalig 
 | MQTT ausschalten, „Verwaiste Einträge aufräumen", „Alle MQTT-Einträge entfernen" | ✓ | ✓ |
 | Vorhandene Fotos, Einbauort-Bilder, Dokumente und Übergabe-Angaben ansehen | ✓ | ✓ |
 | HA-Import, Geräte neu kategorisieren | — | ✓ |
-| Eigene Inventarnummer mit „Sachgesamtheit“ (ohne Pro: laufende Nummerierung, vorhandene Nummern bleiben sichtbar) | — | ✓ |
+| Eigene Inventarnummer mit „Nächste freie Nummer“ und „Sachgesamtheit“ (ohne Pro: laufende Nummerierung, vorhandene Nummern bleiben sichtbar) | — | ✓ |
 | PDF- und Excel-Export mit Vorlagen, Reihenfolge und Bildern im PDF; Excel importieren | — | ✓ |
 | Kamera, QR-/Barcode-Scanner, Gerätefoto | — | ✓ |
 | Dokumente hochladen, verlinken, löschen | — | ✓ |
@@ -136,7 +136,7 @@ Neue Geräte über **Hinzufügen** in der unteren Leiste, vorhandene über die D
 
 | Bereich | Felder |
 |---|---|
-| Grunddaten | Gerätetyp, Bezeichnung, Inventarnummer mit Häkchen „Sachgesamtheit“, Modell, Hersteller, Firmware |
+| Grunddaten | Gerätetyp, Bezeichnung, Inventarnummer mit Knopf „Nächste freie Nummer“ und Häkchen „Sachgesamtheit“, Modell, Hersteller, Firmware |
 | Standort | Bereich aus Home Assistant (die Etage ergibt sich daraus) |
 | Netzwerk & Strom | Netzwerk, Stromversorgung, IP-Adresse, MAC-Adresse |
 | Details | Seriennummer, AIN/Artikelnummer, Anschaffungsdatum, Garantie bis |
@@ -170,7 +170,7 @@ Eigene Gerätetypen legt man unter *Einstellungen → Kategorien verwalten* an; 
 - Ist eine Nummer trotzdem doppelt vergeben (z. B. durch einen Excel-Import oder ein aus dem Papierkorb geholtes Gerät), zeigt die Detailseite einen gelben Hinweis mit den betroffenen Geräten.
 - Die Inventarnummer wird beim Import aus Home Assistant nie überschrieben. Im Export (PDF/Excel) steht die Inventarnummer in allen vier Vorlagen und in der Standardliste direkt hinter der laufenden Nummer; die Spalte *Sachgesamtheit* gibt es zum Auswählen. Im PDF wird die Nummer nie gekürzt. Die Spalte steht immer da, auch wenn noch kein Gerät eine Inventarnummer trägt; in Excel können Sie die Nummern dort eintragen und wieder einlesen.
 
-![Gerät bearbeiten mit Inventarnummer und Häkchen „Sachgesamtheit“](screenshots/de_formular_ausgefuellt.png)
+![Gerät bearbeiten mit Inventarnummer, Knopf „Nächste freie Nummer“ und Häkchen „Sachgesamtheit“](screenshots/de_formular_ausgefuellt.png)
 
 ### Kamera und Scanner
 

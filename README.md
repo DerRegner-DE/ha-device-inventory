@@ -30,7 +30,7 @@
 
 ## What's new
 
-**v3.2** — Tidying up after the import, and a license that no longer depends on a payment provider. A further import no longer brings back devices you removed: a preview lists what is new, you uncheck what you don't want, and *Excluded from import* shows what stays out. The new **review status** shows how far you are with 200–400 imported devices — tick devices off as reviewed, keep some in focus, and see on the dashboard which details are still missing. *Permanently installed?* joins the handover fields (prefilled for sockets, wall switches, actuators and shutters), the device list groups by room, and you can enter your own **inventory numbers** with leading zeros. Bulk editing now actually reaches the server, and the license is verified offline — existing keys keep working after Lemon Squeezy shuts down.
+**v3.2** — Tidying up after the import, and a license that no longer depends on a payment provider. A further import no longer brings back devices you removed: a preview lists what is new, you uncheck what you don't want, and *Excluded from import* shows what stays out. The new **review status** shows how far you are with 200–400 imported devices — tick devices off as reviewed, keep some in focus, and see on the dashboard which details are still missing. *Permanently installed?* joins the handover fields (prefilled for sockets, wall switches, actuators and shutters), the device list groups by room, and you can enter your own **inventory numbers** with leading zeros. Bulk editing now actually reaches the server, and the license is verified offline — existing keys keep working after Lemon Squeezy shuts down. **3.2.1** adds a *Next free number* button for inventory numbers and fixes a barcode scanner window that could not be closed when the camera did not start.
 
 **v3.1** (October 2026) — Duplicates and a smarter import. Since HA 2026.8, Home Assistant often creates several entries for one device — a Shelly via its own integration and again via the FRITZ!Box. The import now merges these twins automatically, *Settings → Possible duplicates* lists the ones already imported, and *Merge with another device …* on the detail page handles the rest by hand. The auto-categorisation was reworked from the ground up: HA device classes never actually reached it before, so smoke detectors, plugs and TVs are now recognised properly, and routers (FRITZ!Box/UPnP) are no longer treated as parent devices. A new per-device field *Wall switch bridged?* and a new export template **Emergency folder** cover the fuse-box binder; exports can be sorted by floor › location › name and carry images in the PDF. The import now brings serial number, MAC address and power source along, and the device list shows a photo thumbnail. Devices published via MQTT get a *Visit* link on their HA device page that opens them directly in the app (needs MQTT; a dedicated HA user for the Mosquitto broker is only needed if the Supervisor does not supply the MQTT credentials — see the manual). *Import Excel* reads the add-on's own Excel export back in, matching columns by their heading, and either adds the devices or replaces the existing ones (snapshot first). Without a Pro license the Pro features are now actually locked — languages other than English, HA import and recategorization, Excel import/export and PDF export, camera, scanner and device photo, installation photos and documents, the handover fields, bulk edit and switching MQTT on — while existing photos, documents and entries stay visible and MQTT can still be switched off and cleaned up. Deleted devices now stay in the trash for 30 days and are then removed automatically (a snapshot is taken first); *Empty trash* clears it by hand, and *Create snapshot now* under *Settings → Database snapshots* takes a snapshot on demand.
 
@@ -94,7 +94,7 @@ Most smart home users have dozens or even hundreds of devices spread across thei
 | JSON export | Yes | Yes |
 | 32 built-in device categories + custom categories | Yes | Yes |
 | Network & power source tracking | Yes | Yes |
-| Own inventory numbers (leading zeros kept, asset groups) | -- | **Yes** |
+| Own inventory numbers (leading zeros kept, next free number at a click, asset groups) | -- | **Yes** |
 | Languages | English | **DE, EN, ES, FR, RU** |
 | One-click HA device import | -- | **Yes** |
 | Smart type detection from HA data | -- | **Yes** |
@@ -261,7 +261,7 @@ Die meisten Smart-Home-Nutzer haben Dutzende oder sogar Hunderte von Geräten im
 | JSON-Export | Ja | Ja |
 | 32 integrierte Gerätekategorien + eigene Kategorien | Ja | Ja |
 | Netzwerk- und Stromquellenerfassung | Ja | Ja |
-| Eigene Inventarnummern (führende Nullen bleiben, Sachgesamtheit) | -- | **Ja** |
+| Eigene Inventarnummern (führende Nullen bleiben, nächste freie Nummer per Knopf, Sachgesamtheit) | -- | **Ja** |
 | Sprachen | Englisch | **DE, EN, ES, FR, RU** |
 | HA-Import per Klick | -- | **Ja** |
 | Automatische Typerkennung | -- | **Ja** |
@@ -427,7 +427,7 @@ La plupart des utilisateurs de maison connectée possèdent des dizaines, voire 
 | Export JSON | Oui | Oui |
 | 32 catégories d'appareils intégrées + catégories personnalisées | Oui | Oui |
 | Suivi réseau et alimentation | Oui | Oui |
-| Numéros d'inventaire propres (zéros en tête conservés, ensembles de biens) | -- | **Oui** |
+| Numéros d'inventaire propres (zéros en tête conservés, prochain numéro libre en un clic, ensembles de biens) | -- | **Oui** |
 | Langues | Anglais | **DE, EN, ES, FR, RU** |
 | Import HA en un clic | -- | **Oui** |
 | Détection automatique du type | -- | **Oui** |
@@ -593,7 +593,7 @@ La mayoría de los usuarios de hogares inteligentes tienen docenas o incluso cie
 | Exportación JSON | Sí | Sí |
 | 32 categorías de dispositivos integradas + categorías personalizadas | Sí | Sí |
 | Seguimiento de red y fuente de alimentación | Sí | Sí |
-| Números de inventario propios (se conservan los ceros iniciales, conjuntos de bienes) | -- | **Sí** |
+| Números de inventario propios (se conservan los ceros iniciales, siguiente número libre con un clic, conjuntos de bienes) | -- | **Sí** |
 | Idiomas | Inglés | **DE, EN, ES, FR, RU** |
 | Importación HA con un clic | -- | **Sí** |
 | Detección automática de tipo | -- | **Sí** |
@@ -759,7 +759,7 @@ Cada dispositivo también puede registrar:
 | Экспорт JSON | Да | Да |
 | 32 встроенные категории устройств + собственные категории | Да | Да |
 | Отслеживание сети и питания | Да | Да |
-| Собственные инвентарные номера (ведущие нули сохраняются, комплекты) | -- | **Да** |
+| Собственные инвентарные номера (ведущие нули сохраняются, следующий свободный номер одной кнопкой, комплекты) | -- | **Да** |
 | Языки | Английский | **DE, EN, ES, FR, RU** |
 | Импорт HA одним кликом | -- | **Да** |
 | Автоопределение типа | -- | **Да** |
@@ -908,7 +908,7 @@ Cada dispositivo también puede registrar:
 |:---------:|
 | ![Export](docs/screenshots/de_export.png) |
 
-*Screenshots: Version 3.2.0 mit Demo-Daten.*
+*Screenshots: Version 3.2.1 (Formulare) und 3.2.0 mit Demo-Daten.*
 
 ---
 

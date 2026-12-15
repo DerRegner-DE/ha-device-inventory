@@ -82,7 +82,7 @@ The basic functions are free; a one-time license key unlocks the extended functi
 | Turn off MQTT, "Clean up orphans", "Remove all MQTT entries" | ✓ | ✓ |
 | View existing photos, installation photos, documents and handover details | ✓ | ✓ |
 | HA import, recategorize devices | — | ✓ |
-| Own inventory number with “Asset group” (without Pro: standard running numbering, existing numbers stay visible) | — | ✓ |
+| Own inventory number with “Next free number” and “Asset group” (without Pro: standard running numbering, existing numbers stay visible) | — | ✓ |
 | PDF and Excel export with presets, order and images in the PDF; import Excel | — | ✓ |
 | Camera, QR/barcode scanner, device photo | — | ✓ |
 | Upload, link and delete documents | — | ✓ |
@@ -136,7 +136,7 @@ Add new devices via **Add** in the bottom bar; edit existing ones via the detail
 
 | Section | Fields |
 |---|---|
-| Basic Data | Device Type, Name, Inventory number with the “Asset group” checkbox, Model, Manufacturer, Firmware |
+| Basic Data | Device Type, Name, Inventory number with the “Next free number” button and the “Asset group” checkbox, Model, Manufacturer, Firmware |
 | Location | Area from Home Assistant (the floor follows from it) |
 | Network & Power | Network, Power Supply, IP Address, MAC Address |
 | Details | Serial Number, AIN / Article No., Purchase Date, Warranty Until |
@@ -170,7 +170,7 @@ Create your own device types under *Settings → Manage categories*; they then a
 - If a number still ends up duplicated (e.g. through an Excel import or a device restored from the trash), the detail page shows a yellow notice listing the devices concerned.
 - The Home Assistant import never overwrites the inventory number. In the export (PDF/Excel) the inventory number sits right after the running number in all four presets and in the default list; the column *Asset group* can be added. In the PDF the number is never truncated. The column is always there, even if no device has an inventory number yet; in Excel you can fill in the numbers there and import them again.
 
-![Editing a device with inventory number and “asset group” checkbox (German interface)](screenshots/de_formular_ausgefuellt.png)
+![Editing a device with inventory number, “Next free number” button and “asset group” checkbox (German interface)](screenshots/de_formular_ausgefuellt.png)
 
 ### Camera and scanner
 

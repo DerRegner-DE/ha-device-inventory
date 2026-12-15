@@ -82,7 +82,7 @@ Las funciones básicas son gratuitas; las funciones avanzadas se desbloquean con
 | Desactivar MQTT, «Limpiar entradas huérfanas», «Eliminar todas las entradas MQTT» | ✓ | ✓ |
 | Ver las fotos, fotos de instalación, documentos y datos de traspaso existentes | ✓ | ✓ |
 | Importación de HA, recategorizar dispositivos | — | ✓ |
-| Número de inventario propio con «Conjunto de bienes» (sin Pro: numeración correlativa estándar, los números existentes siguen visibles) | — | ✓ |
+| Número de inventario propio con «Siguiente número libre» y «Conjunto de bienes» (sin Pro: numeración correlativa estándar, los números existentes siguen visibles) | — | ✓ |
 | Exportación a PDF y Excel con plantillas, orden e imágenes en el PDF; importar Excel | — | ✓ |
 | Cámara, escáner QR/código de barras, foto del dispositivo | — | ✓ |
 | Subir, enlazar y borrar documentos | — | ✓ |
@@ -136,7 +136,7 @@ Los dispositivos nuevos se crean con **Añadir** en la barra inferior; los exist
 
 | Sección | Campos |
 |---|---|
-| Datos Básicos | Tipo de Dispositivo, Nombre, Número de inventario con la casilla «Conjunto de bienes», Modelo, Fabricante, Firmware |
+| Datos Básicos | Tipo de Dispositivo, Nombre, Número de inventario con el botón «Siguiente número libre» y la casilla «Conjunto de bienes», Modelo, Fabricante, Firmware |
 | Ubicación | Área de Home Assistant (la planta se deduce de ella) |
 | Red y Energía | Red, Alimentación, Dirección IP, Dirección MAC |
 | Detalles | Número de Serie, AIN / Nº Artículo, Fecha de Compra, Garantía hasta |
@@ -170,7 +170,7 @@ Los tipos de dispositivo propios se crean en *Ajustes → Gestionar categorías*
 - Si aun así un número queda duplicado (p. ej. por una importación de Excel o un dispositivo recuperado de la papelera), la página de detalle muestra un aviso amarillo con los dispositivos afectados.
 - La importación desde Home Assistant nunca sobrescribe el número de inventario. En la exportación (PDF/Excel), el número de inventario figura justo después del número correlativo en las cuatro plantillas y en la lista estándar; la columna *Conjunto de bienes* se puede añadir. En el PDF el número nunca se recorta. La columna aparece siempre, aunque ningún dispositivo tenga todavía número de inventario; en Excel puede rellenar los números allí e importarlos de nuevo.
 
-![Edición de un dispositivo con número de inventario y casilla «conjunto de bienes» (interfaz en alemán)](screenshots/de_formular_ausgefuellt.png)
+![Edición de un dispositivo con número de inventario, botón «Siguiente número libre» y casilla «conjunto de bienes» (interfaz en alemán)](screenshots/de_formular_ausgefuellt.png)
 
 ### Cámara y escáner
 
