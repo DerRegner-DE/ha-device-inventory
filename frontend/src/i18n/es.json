@@ -554,6 +554,8 @@
   "form.inventoryNumberHint": "Su propio número, p. ej. de la etiqueta de su impresora de etiquetas. Los ceros iniciales se conservan.",
   "form.inventoryNumberPro": "Los números de inventario propios son una función Pro. Sin Pro se mantiene la numeración correlativa estándar; los números existentes siguen visibles.",
   "form.inventoryNumberPlaceholder": "p. ej. 0001",
+  "form.inventoryNumberNext": "Siguiente número libre",
+  "form.inventoryNumberNextTitle": "Introducir el número más alto asignado más uno",
   "form.assetGroup": "Conjunto de bienes",
   "form.assetGroupHint": "Varios dispositivos forman juntos un bien inventariado (p. ej. PC con monitor) y pueden llevar el mismo número. Marque la casilla en cada uno de ellos.",
   "form.inventoryNumberTaken": "El número de inventario «{nummer}» ya está asignado:",

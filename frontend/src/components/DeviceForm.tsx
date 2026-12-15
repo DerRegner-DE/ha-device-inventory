@@ -19,7 +19,7 @@ import { t } from "../i18n";
 import { useLanguage } from "../i18n";
 import { hasFeature, canAddDevice } from "../license";
 import { LicenseGate } from "./LicenseGate";
-import { checkInventarnummer, cleanInventarnummer, type InventoryConflict } from "../utils/inventory";
+import { checkInventarnummer, cleanInventarnummer, suggestInventarnummer, type InventoryConflict } from "../utils/inventory";
 
 interface DeviceFormProps {
   device?: Device;
@@ -256,6 +256,18 @@ export function DeviceForm({ device }: DeviceFormProps) {
 
   const updateField = (field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  // v3.2.1 (Forum #93): naechste freie Inventarnummer eintragen.
+  const [suggesting, setSuggesting] = useState(false);
+  const fillNextNumber = async () => {
+    setSuggesting(true);
+    try {
+      updateField("inventarnummer", await suggestInventarnummer(form.inventarnummer, device?.uuid));
+      setInvConflicts([]);
+    } finally {
+      setSuggesting(false);
+    }
   };
 
   const handleScan = (data: string) => {
@@ -631,17 +643,32 @@ export function DeviceForm({ device }: DeviceFormProps) {
           {/* v3.2.0 (Forum #93): eigene Inventarnummer, z. B. vom Labeldrucker. Pro. */}
           <fieldset disabled={!invPro} class="p-0 border-0 min-w-0">
           <Field label={t("form.inventoryNumber") + (invPro ? "" : " (Pro)")} hint={invPro ? t("form.inventoryNumberHint") : t("form.inventoryNumberPro")}>
-            <input
-              type="text"
-              inputMode="text"
-              value={form.inventarnummer}
-              onInput={(e) => {
-                updateField("inventarnummer", (e.target as HTMLInputElement).value);
-                if (invConflicts.length) setInvConflicts([]);
-              }}
-              class={inputClass + (invConflicts.length ? " border-red-400 dark:border-red-500" : "")}
-              placeholder={t("form.inventoryNumberPlaceholder")}
-            />
+            <div class="flex flex-wrap gap-2">
+              <div class="flex-1 min-w-[9rem]">
+                <input
+                  type="text"
+                  inputMode="text"
+                  value={form.inventarnummer}
+                  onInput={(e) => {
+                    updateField("inventarnummer", (e.target as HTMLInputElement).value);
+                    if (invConflicts.length) setInvConflicts([]);
+                  }}
+                  class={inputClass + (invConflicts.length ? " border-red-400 dark:border-red-500" : "")}
+                  placeholder={t("form.inventoryNumberPlaceholder")}
+                />
+              </div>
+              {invPro && (
+                <button
+                  type="button"
+                  onClick={fillNextNumber}
+                  disabled={suggesting}
+                  title={t("form.inventoryNumberNextTitle")}
+                  class="px-3 py-2.5 rounded-xl text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer disabled:opacity-50"
+                >
+                  {t("form.inventoryNumberNext")}
+                </button>
+              )}
+            </div>
             <label class="flex items-start gap-2 mt-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
               <input
                 type="checkbox"

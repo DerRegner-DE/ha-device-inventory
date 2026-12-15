@@ -20,6 +20,7 @@ Eintrag bliebe dort fuer immer haengen. Was trotzdem doppelt hereinkommt
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 
@@ -72,6 +73,52 @@ def find_conflicts(
             "sachgesamtheit": r["sachgesamtheit"],
         })
     return out
+
+
+# Nummer = beliebiger Text + Ziffern am Ende: "0041", "EDV-2024-00017".
+_SERIES_RE = re.compile(r"^(.*?)([0-9]+)$", re.DOTALL)
+_DEFAULT_WIDTH = 4  # erste Nummer einer Serie: 0001
+
+
+def next_number(numbers: list[str], current: str | None = None) -> str:
+    """Hoechste vergebene Nummer der Serie + 1, Stellenzahl bleibt (0041 -> 0042).
+
+    Serie = der Text vor den Ziffern am Ende. Steht schon etwas im Feld
+    (``current``), gilt dessen Serie, sonst die haeufigste im Bestand. Luecken
+    werden nicht aufgefuellt: Das alte Etikett kann noch irgendwo kleben.
+    """
+    series: dict[str, dict[str, Any]] = {}
+    for raw in numbers:
+        m = _SERIES_RE.match(raw.strip())
+        if not m:
+            continue
+        s = series.setdefault(m[1].lower(), {"prefix": m[1], "count": 0, "max": -1, "width": 0})
+        s["count"] += 1
+        s["width"] = max(s["width"], len(m[2]))
+        if int(m[2]) > s["max"]:
+            s["max"], s["prefix"] = int(m[2]), m[1]
+
+    current = (current or "").strip()
+    if current:
+        m = _SERIES_RE.match(current)
+        prefix = m[1] if m else current
+        chosen = series.get(prefix.lower())
+    else:
+        prefix = ""
+        chosen = min(series.values(), key=lambda s: (-s["count"], s["prefix"].lower()), default=None)
+    if chosen is None:
+        return prefix + "1".zfill(_DEFAULT_WIDTH)
+    return chosen["prefix"] + str(chosen["max"] + 1).zfill(chosen["width"])
+
+
+def suggest_next(conn, current: str | None = None, exclude_uuid: str | None = None) -> str:
+    """v3.2.1 (Forum #93): naechste freie Nummer. Geraete im Papierkorb zaehlen
+    hier mit -- sonst waere die Nummer nach dem Wiederherstellen doppelt."""
+    rows = conn.execute(
+        "SELECT inventarnummer FROM devices WHERE inventarnummer IS NOT NULL AND uuid != ?",
+        (exclude_uuid or "",),
+    ).fetchall()
+    return next_number([r["inventarnummer"] for r in rows], current)
 
 
 def all_conflicts(conn) -> list[dict[str, Any]]:

@@ -554,6 +554,8 @@
   "form.inventoryNumberHint": "Ihre eigene Nummer, z. B. vom Etikett des Labeldruckers. Führende Nullen bleiben erhalten.",
   "form.inventoryNumberPro": "Eigene Inventarnummern sind eine Pro-Funktion. Ohne Pro bleibt es bei der laufenden Nummerierung; vorhandene Nummern bleiben sichtbar.",
   "form.inventoryNumberPlaceholder": "z. B. 0001",
+  "form.inventoryNumberNext": "Nächste freie Nummer",
+  "form.inventoryNumberNextTitle": "Höchste vergebene Nummer plus eins eintragen",
   "form.assetGroup": "Sachgesamtheit",
   "form.assetGroupHint": "Mehrere Geräte bilden zusammen ein Inventargut (z. B. PC mit Monitor) und dürfen dieselbe Nummer tragen. Den Haken bei jedem dieser Geräte setzen.",
   "form.inventoryNumberTaken": "Die Inventarnummer „{nummer}“ ist schon vergeben:",

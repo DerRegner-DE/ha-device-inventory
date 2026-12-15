@@ -2,6 +2,11 @@
 
 ## 3.2.1
 
+### Neu: Naechste freie Inventarnummer
+
+- Knopf *Naechste freie Nummer* neben dem Feld *Inventarnummer* (Pro): traegt die hoechste vergebene Nummer plus eins ein und behaelt die Stellenzahl (0041 → 0042, EDV-2024-00017 → EDV-2024-00018).
+- Bei mehreren Nummernkreisen zuerst den Anfang eintippen, z. B. „EDV-"; bei leerem Feld gilt der Kreis mit den meisten Geraeten. Luecken werden nicht aufgefuellt, Nummern aus dem Papierkorb nicht erneut vergeben.
+
 ### Behoben: Barcode-Scanner liess sich nicht schliessen
 
 - Startete die Kamera nicht, blieb das schwarze Fenster „Scanner konnte nicht gestartet werden" stehen: *Schliessen* tat nichts, erst ein Wechsel in ein anderes Home-Assistant-Menue half. Dasselbe galt fuer das Kreuz oben rechts, solange der Browser noch nach der Kamera-Freigabe fragte. Beides schliesst jetzt sofort.

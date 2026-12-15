@@ -285,3 +285,44 @@ def test_letters_and_hyphen_allowed(client, nummer):
     assert len(_check(client, nummer)) == 1
     items = client.get("/api/devices", params={"q": nummer}).json()["items"]
     assert [i["uuid"] for i in items] == [d["uuid"]]
+
+
+# --- v3.2.1 (Forum #93): naechste freie Nummer -----------------------------
+
+@pytest.mark.parametrize("numbers, current, expected", [
+    ([], "", "0001"),
+    (["0001", "0002", "0003", "5667"], "", "5668"),
+    (["0041"], "", "0042"),
+    (["0009", "0010"], "", "0011"),
+    (["9999"], "", "10000"),
+    (["1", "2", "10"], "", "11"),
+    (["0041", "42"], "", "0043"),
+    (["EDV-2024-00017"], "", "EDV-2024-00018"),
+    (["0001", "EDV-01", "EDV-02"], "", "EDV-03"),
+    (["0001", "EDV-01", "EDV-02"], "0007", "0002"),
+    (["0001", "edv-01"], "EDV-", "edv-02"),
+    (["0001"], "PC-", "PC-0001"),
+    (["Keller", " 0004 "], "", "0005"),
+])
+def test_next_number(numbers, current, expected):
+    from app.services.inventory import next_number
+
+    assert next_number(numbers, current) == expected
+
+
+def _next(client, **params):
+    r = client.get("/api/devices/inventory-next", params=params)
+    assert r.status_code == 200, r.text
+    return r.json()["nummer"]
+
+
+def test_next_number_endpoint_counts_trash_and_skips_own_device(client):
+    assert _next(client) == "0001"
+    _create(client, "A", "0001")
+    b = _create(client, "B", "0002")
+    assert _next(client) == "0003"
+    # Das bearbeitete Geraet selbst zaehlt nicht: seine Nummer bleibt.
+    assert _next(client, current="0002", exclude=b["uuid"]) == "0002"
+    # Papierkorb zaehlt mit: die Nummer klebt evtl. noch am Geraet.
+    assert client.delete(f"/api/devices/{b['uuid']}").status_code in (200, 204)
+    assert _next(client) == "0003"

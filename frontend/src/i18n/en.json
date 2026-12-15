@@ -554,6 +554,8 @@
   "form.inventoryNumberHint": "Your own number, e.g. from your label printer. Leading zeros are kept.",
   "form.inventoryNumberPro": "Own inventory numbers are a Pro feature. Without Pro, the standard running numbering is used; existing numbers stay visible.",
   "form.inventoryNumberPlaceholder": "e.g. 0001",
+  "form.inventoryNumberNext": "Next free number",
+  "form.inventoryNumberNextTitle": "Enter the highest number in use plus one",
   "form.assetGroup": "Asset group",
   "form.assetGroupHint": "Several devices form one inventory item together (e.g. PC with monitor) and may share the same number. Tick this box on each of these devices.",
   "form.inventoryNumberTaken": "Inventory number “{nummer}” is already in use:",

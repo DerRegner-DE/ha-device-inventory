@@ -132,6 +132,16 @@ def inventory_check(
         return {"conflicts": inventory.find_conflicts(conn, nummer, sachgesamtheit, exclude)}
 
 
+@router.get("/inventory-next")
+def inventory_next(
+    current: str = Query("", description="Inhalt des Feldes; bestimmt die Nummernserie"),
+    exclude: str | None = Query(None, description="UUID des bearbeiteten Geraets"),
+):
+    """v3.2.1 (Forum #93): naechste freie Inventarnummer vorschlagen."""
+    with get_db() as conn:
+        return {"nummer": inventory.suggest_next(conn, current, exclude)}
+
+
 @router.get("/inventory-conflicts")
 def inventory_conflicts():
     """Alle Nummern, die gegen die Regel mehrfach vergeben sind."""
